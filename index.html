@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LineQR Studio — Free custom LINE QR codes</title>
+<meta name="description" content="Create a custom LINE QR code with 64 illustrated themes. Free, no ads, never expires.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+Thai:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheat code de jeu vidéo, fun et direct — ton QR LINE à ton image en 30 secondes
+   IDEA: un écran de sélection de skins comme dans un jeu : catégories, vignettes, aperçu qui brille
+   PICTURE: le carré QR rendu en direct dans un écran lumineux, badge « scannable » dessous
+   COLOUR+TYPE: nuit bleue profonde, cyan électrique, vert LINE pour l'action ; Fredoka + Nunito (+ Noto thaï/coréen)
+   LAYOUT: barre du haut avec langues ; réglages à gauche, aperçu sticky à droite ; mobile : aperçu en haut */
+:root{color-scheme:dark;--bg:#050816;--panel:#0c1330;--panel2:#0a1028;--line:#1f2b61;--ink:#eef2ff;--mute:#97a3d4;--blue:#2f6bff;--cyan:#38e1ff;--green:#06c755;--ok:#3ef0a0;--warn:#ffb648;--ff:Nunito,"Noto Sans Thai","Noto Sans KR",system-ui,sans-serif;--fd:Fredoka,Nunito,"Noto Sans Thai","Noto Sans KR",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ff);overflow-x:clip;background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 72% 9%,#9cf8 50%,transparent 51%),radial-gradient(1px 1px at 40% 62%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 86% 74%,#9fe8 50%,transparent 51%),radial-gradient(1000px 520px at 85% -12%,#1b3cff4d,transparent 70%),radial-gradient(800px 520px at -12% 110%,#06c7552a,transparent 70%);background-attachment:fixed}
+h1,h2{font-family:var(--fd);line-height:1.05;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:#050816c7;border-bottom:1px solid #ffffff10}
+.topin{max-width:1240px;margin:auto;padding:10px max(4vw,14px);display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:700;font-size:20px;white-space:nowrap}
+.brand svg{width:34px;height:34px;flex:none}
+.brand span{background:linear-gradient(90deg,#fff,var(--cyan) 55%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.langs{margin-left:auto;display:flex;gap:4px;padding:4px;border-radius:999px;background:#0b1230;border:1px solid var(--line)}
+.lang{min-height:36px;min-width:44px;padding:0 12px;border-radius:999px;border:0;background:transparent;color:var(--mute);font-weight:800;font-size:14px;cursor:pointer}
+.lang[aria-pressed=true]{background:var(--cyan);color:#041021}
+@media(max-width:520px){.brand b{display:none}.lang{padding:0 9px;min-width:40px}}
+.hero{max-width:1240px;margin:auto;padding:26px max(4vw,14px) 4px}
+.hero h1{font-size:clamp(28px,4.6vw,46px)}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p{margin:10px 0 0;color:var(--mute);max-width:62ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#0e1738;border:1px solid var(--line);font-size:13px;font-weight:800;color:#cfd8ff}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+</style>
+<div class="top"><div class="topin">
+  <div class="brand"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="12" fill="#06c755"/><rect x="9" y="9" width="11" height="11" rx="3" fill="#fff"/><rect x="26" y="9" width="11" height="11" rx="3" fill="#fff"/><rect x="9" y="26" width="11" height="11" rx="3" fill="#fff"/><circle cx="31.5" cy="31.5" r="5" fill="#38e1ff"/></svg><b><span>LineQR Studio</span></b></div>
+  <div class="langs" id="langs" role="group" aria-label="Language">
+    <button class="lang" data-l="en" type="button">EN</button>
+    <button class="lang" data-l="th" type="button">ไทย</button>
+    <button class="lang" data-l="ko" type="button">한국어</button>
+    <button class="lang" data-l="fr" type="button">FR</button>
+  </div>
+</div></div>
+<header class="hero">
+  <h1 data-i="h1">Your LINE QR, <em>your style</em></h1>
+  <p data-i="tag">Pick one of 64 themes, add your logo, download. Free, no ads, never expires.</p>
+  <div class="pills"><span class="pill"><i></i><span data-i="p1">Free forever</span></span><span class="pill"><i></i><span data-i="p2">No ads</span></span><span class="pill"><i></i><span data-i="p3">100% in your browser</span></span></div>
+</header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:20px max(4vw,14px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px;align-items:start}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px #0006}
+.card h2{font-size:21px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.num{width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#041021;font-size:16px;flex:none}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#0a1029;cursor:pointer;font-weight:800;white-space:nowrap;transition:.15s}
+.chip:hover{border-color:#3a4ea8}
+.chip[aria-pressed=true]{border-color:var(--cyan);background:#10204f;box-shadow:inset 0 0 0 1px var(--cyan),0 0 18px #38e1ff33}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+input[type=text],select{width:100%;min-height:50px;font-size:16px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#060b22;transition:.15s}
+input[type=text]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #38e1ff22;outline:0}
+input[type=file]{max-width:100%;font-size:14px;color:var(--mute)}
+input[type=file]::file-selector-button{min-height:42px;padding:0 14px;margin-right:10px;border-radius:12px;border:1px solid var(--line);background:#10194a;color:var(--ink);font-weight:800;cursor:pointer}
+input[type=color]{width:52px;height:44px;border:0;border-radius:12px;background:none;padding:0;cursor:pointer;flex:none}
+input[type=range]{width:100%;accent-color:var(--cyan);min-height:32px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.url{margin:12px 0 0;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.url b{color:var(--green)}
+.cats{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
+.cats .chip{scroll-snap-align:start}
+@media(min-width:901px){.cats{flex-wrap:wrap;overflow:visible}}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.skin{aspect-ratio:1;border-radius:16px;border:2px solid transparent;cursor:pointer;padding:0;position:relative;overflow:hidden;background:#000 center/cover;transition:transform .15s}
+.skin:hover{transform:translateY(-2px)}
+.skin b{position:absolute;left:6px;right:6px;bottom:6px;padding:4px 6px;border-radius:8px;background:#000b;font-size:13px;line-height:1.15;color:#fff;text-align:center}
+.skin[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--cyan),0 0 24px #38e1ff55}
+details.card>summary{list-style:none;cursor:pointer}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary h2{margin:0}
+details.card>summary .chev{margin-left:auto;transition:.2s;color:var(--mute)}
+details.card[open]>summary .chev{transform:rotate(180deg)}
+details.card[open]>summary{margin-bottom:6px}
+.tog{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700;cursor:pointer;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--cyan)}
+.col{display:flex;align-items:center;gap:12px}
+.col small{color:var(--mute);font-size:13px;line-height:1.3}
+.sub{font-family:var(--fd);font-size:15px;color:#cfd8ff;margin:18px 0 0;padding-top:14px;border-top:1px solid #ffffff10}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.screen{order:-1;position:static!important}#out{max-height:52vh!important}}
+</style>
+<main>
+<div>
+  <section class="card">
+    <h2><span class="num">1</span><span data-i="s1">Your LINE</span></h2>
+    <div class="seg" id="modes">
+      <button class="chip" data-m="id" aria-pressed="true" type="button" data-i="mId">I have my ID</button>
+      <button class="chip" data-m="img" aria-pressed="false" type="button" data-i="mImg">I have my LINE QR</button>
+    </div>
+    <div id="m_id">
+      <label for="lid" data-i="idL">LINE ID</label>
+      <input type="text" id="lid" data-ph="idPh" placeholder="alexbear or @myshop" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="hint" data-i="idH">Personal ID: type it as is. Official account: it starts with @.</p>
+    </div>
+    <div id="m_img" hidden>
+      <label for="limg" data-i="imgL">Screenshot of your LINE QR (Profile → QR code)</label>
+      <input type="file" id="limg" accept="image/*">
+      <p class="hint" id="imgMsg" data-i="imgH">We read the link inside, then you customise it.</p>
+    </div>
+    <p class="url" id="urlOut"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span><span data-i="s2">Your theme</span></h2>
+    <div class="seg cats" id="cats"></div>
+    <div class="skins" id="skins"></div>
+  </section>
+
+  <details class="card" id="adv">
+    <summary><h2><span class="num">3</span><span data-i="s3">Your touch</span><svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2></summary>
+    <div class="row">
+      <div><label for="c1" data-i="c1L">QR colour</label><div class="col"><input type="color" id="c1"><small data-i="c1H">The dots and the 3 big corner squares</small></div></div>
+      <div><label for="bgc" data-i="bgL">QR background</label><div class="col"><input type="color" id="bgc"><small data-i="bgH">The square behind the dots. Keep it light.</small></div></div>
+    </div>
+    <label class="tog"><input type="checkbox" id="gradOn"> <span data-i="grL">Colour gradient</span></label>
+    <div id="gradBox"><div class="col"><input type="color" id="c2"><small data-i="grH">End colour: the QR fades diagonally from the QR colour to this one</small></div></div>
+    <div class="row">
+      <div><label for="dots" data-i="dotL">Dot shape</label>
+        <select id="dots"><option value="rounded" data-i="d1">Rounded</option><option value="dots" data-i="d2">Round</option><option value="classy-rounded" data-i="d3">Classy</option><option value="extra-rounded" data-i="d4">Bubbles</option><option value="square" data-i="d5">Pixels</option></select></div>
+      <div><label for="corner" data-i="corL">Corner shape</label>
+        <select id="corner"><option value="extra-rounded" data-i="k1">Rounded</option><option value="dot" data-i="k2">Round</option><option value="square" data-i="k3">Square</option></select></div>
+    </div>
+    <label class="tog"><input type="checkbox" id="border" checked> <span data-i="bdL">Border with the theme artwork</span></label>
+    <p class="sub" data-i="lgT">Logo or photo in the centre (optional)</p>
+    <input type="file" id="avatar" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Logo">
+    <div id="logoBox" hidden>
+      <label for="logoSize"><span data-i="lsL">Logo size</span> : <span id="logoPct">22 %</span></label>
+      <input type="range" id="logoSize" min="14" max="30" step="1" value="22">
+      <p class="hint" data-i="lgH">A square logo works best (PNG, JPG). It is cropped into a circle. Max 30% of the QR width, beyond that it becomes unreadable. If the badge turns orange, go smaller.</p>
+      <button class="chip" id="avDel" type="button" style="margin-top:10px" data-i="lgDel">Remove logo</button>
+    </div>
+  </details>
+</div>
+
+<style>
+.screen{position:sticky;top:76px}
+.tv{background:linear-gradient(160deg,#18287a,#0a1236);border-radius:28px;padding:16px;border:1px solid #3150c8;box-shadow:0 0 0 6px #0a1030,0 0 70px #2f6bff55}
+.stage{border-radius:18px;overflow:hidden;display:grid;place-items:center;background:repeating-conic-gradient(#18214d 0 25%,#111a3f 0 50%) 0 0/24px 24px}
+#out{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
+.badge{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;background:#08102a;border:1px solid #ffffff10;font-weight:800;font-size:15px}
+.badge i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--mute)}
+.badge.ok{border-color:#3ef0a055}
+.badge.ok i{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.badge.bad{border-color:#ffb64855}
+.badge.bad i{background:var(--warn);box-shadow:0 0 12px var(--warn)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{min-height:50px;border-radius:14px;border:1px solid var(--line);background:#0d1640;font-weight:800;cursor:pointer;transition:.15s}
+.btn:hover{border-color:#3a4ea8}
+.btn.main{grid-column:1/-1;font-size:17px;background:linear-gradient(90deg,#05b04b,var(--green) 60%,#2fe07a);border:0;box-shadow:0 8px 28px #06c75566;color:#fff}
+.btn.main:hover{filter:brightness(1.08)}
+.toast{min-height:22px;margin:10px 0 0;font-size:14px;color:var(--cyan);text-align:center}
+</style>
+<aside class="screen">
+  <div class="tv">
+    <div class="stage"><canvas id="out" width="1080" height="1080" aria-label="QR preview"></canvas></div>
+    <div class="badge" id="badge"><i></i><span data-i="enter">Enter your LINE ID to start</span></div>
+    <div class="btns">
+      <button class="btn main" id="dl" type="button" data-i="dl">Download HD PNG</button>
+      <button class="btn" id="copy" type="button" data-i="copy">Copy link</button>
+      <button class="btn" id="tune" type="button" data-i="tune">Customise</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+  </div>
+</aside>
+</main>
+
+<style>
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 40px}
+footer b{color:var(--ink)}
+</style>
+<footer><span data-i="foot1">Made by</span> <b>Bear</b> · <span data-i="foot2">100% local, nothing is sent anywhere · Static QR codes never expire · Not affiliated with LINE</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const R=(x,a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else{x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}};
+const loadImg=src=>new Promise((ok,ko)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ko(new Error('image illisible'));im.src=src});
+async function toBitmap(blob){const u=URL.createObjectURL(blob);try{return await loadImg(u)}finally{setTimeout(()=>URL.revokeObjectURL(u),2000)}}
+const W0=1080,P=Math.PI;
+
+/* ---------- petits dessins (repère 1080×1080) ---------- */
+const at=(x,cx,cy,a,f)=>{x.save();x.translate(cx,cy);x.rotate(a);f();x.restore()};
+const circ=(x,cx,cy,r)=>{x.beginPath();x.arc(cx,cy,r,0,P*2);x.fill()};
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function star(x,cx,cy,r,n=5,k=.45){x.beginPath();for(let i=0;i<n*2;i++){const rr=i%2?r*k:r,a=i*P/n-P/2;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
+function heart(x,cx,cy,s){x.beginPath();x.moveTo(cx,cy+s*.35);x.bezierCurveTo(cx-s*1.1,cy-s*.4,cx-s*.45,cy-s*1.05,cx,cy-s*.45);x.bezierCurveTo(cx+s*.45,cy-s*1.05,cx+s*1.1,cy-s*.4,cx,cy+s*.35);x.fill()}
+function petal(x,cx,cy,s,a){at(x,cx,cy,a,()=>{x.beginPath();x.moveTo(0,-s);x.bezierCurveTo(s*.9,-s*.6,s*.7,s*.6,0,s);x.bezierCurveTo(-s*.7,s*.6,-s*.9,-s*.6,0,-s);x.fill()})}
+function paw(x,cx,cy,s,a){at(x,cx,cy,a,()=>{x.beginPath();x.ellipse(0,s*.35,s*.55,s*.45,0,0,P*2);x.fill();[[-.62,-.25],[-.22,-.62],[.22,-.62],[.62,-.25]].forEach(([i,j])=>{x.beginPath();x.ellipse(i*s,j*s,s*.2,s*.26,0,0,P*2);x.fill()})})}
+function leaf(x,cx,cy,s,a){at(x,cx,cy,a,()=>{x.beginPath();x.ellipse(0,0,s,s*.28,0,0,P*2);x.fill()})}
+function cloud(x,cx,cy,s){[[0,0,1],[-1.05,.3,.68],[1.05,.3,.72],[.45,-.5,.8],[-.45,-.4,.7]].forEach(([i,j,k])=>circ(x,cx+i*s,cy+j*s,s*k))}
+const HEART=['01100110','11111111','11111111','11111111','01111110','00111100','00011000'];
+function pix(x,map,cx,cy,s){map.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='1')x.fillRect(cx+i*s,cy+j*s,s,s)}))}
+function grad(x,a,b,rot){const g=rot?x.createLinearGradient(0,0,W0,W0):x.createLinearGradient(0,0,0,W0);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W0,W0)}
+
+/* motifs réutilisables : c = couleurs */
+const M={
+ speed(x,c){x.fillStyle=c[0];for(let i=0;i<160;i++){const a=i/160*P*2+rnd()*.02,w=.004+rnd()*.012;x.beginPath();x.moveTo(540+Math.cos(a)*300,540+Math.sin(a)*300);x.lineTo(540+Math.cos(a-w)*1300,540+Math.sin(a-w)*1300);x.lineTo(540+Math.cos(a+w)*1300,540+Math.sin(a+w)*1300);x.fill()}},
+ petals(x,c,n=60){for(let i=0;i<n;i++){x.fillStyle=pick(c);petal(x,rnd()*W0,rnd()*W0,9+rnd()*12,rnd()*6)}},
+ tone(x,c,step=16,r=3){x.fillStyle=c[0];for(let j=0;j<W0;j+=step)for(let i=(j/step%2)*step/2;i<W0;i+=step)circ(x,i,j,r)},
+ splat(x,c,n=12){for(let k=0;k<n;k++){const cx=rnd()*W0,cy=rnd()*W0,r=18+rnd()*40;x.fillStyle=pick(c);circ(x,cx,cy,r);for(let i=0;i<14;i++){const a=rnd()*7,d=r*(1+rnd()*1.4);circ(x,cx+Math.cos(a)*d,cy+Math.sin(a)*d,3+rnd()*r*.2)}}},
+ stars(x,c,n=60,min=7,max=18,k=.45){for(let i=0;i<n;i++){x.fillStyle=pick(c);star(x,rnd()*W0,rnd()*W0,min+rnd()*(max-min),5,k)}},
+ sparks(x,c,n=320){for(let i=0;i<n;i++){x.globalAlpha=.35+rnd()*.65;x.fillStyle=pick(c);circ(x,rnd()*W0,rnd()*W0,.8+rnd()*2.6)}x.globalAlpha=1},
+ hearts(x,c,n=50){for(let i=0;i<n;i++){x.fillStyle=pick(c);heart(x,rnd()*W0,rnd()*W0,12+rnd()*16)}},
+ paws(x,c,n=40){for(let i=0;i<n;i++){x.fillStyle=pick(c);paw(x,rnd()*W0,rnd()*W0,16+rnd()*10,rnd()*6)}},
+ leaves(x,c,n=60){for(let i=0;i<n;i++){x.fillStyle=pick(c);leaf(x,rnd()*W0,rnd()*W0,22+rnd()*18,rnd()*6)}},
+ clouds(x,c,n=14){for(let i=0;i<n;i++){x.fillStyle=pick(c);cloud(x,rnd()*W0,rnd()*W0,22+rnd()*22)}},
+ bubbles(x,c,n=70){x.lineWidth=3;for(let i=0;i<n;i++){x.strokeStyle=pick(c);x.beginPath();x.arc(rnd()*W0,rnd()*W0,5+rnd()*18,0,P*2);x.stroke()}},
+ waves(x,c){x.lineWidth=8;for(let j=0;j<W0+40;j+=44){x.strokeStyle=c[(j/44)%c.length|0];x.beginPath();for(let i=0;i<=W0;i+=20)x.lineTo(i,j+Math.sin(i/60+j)*12);x.stroke()}},
+ tiger(x,c){x.fillStyle=c[0];for(let i=0;i<34;i++){const y=rnd()*W0,side=rnd()<.5,len=120+rnd()*200,t=14+rnd()*16;x.beginPath();const sx=side?0:W0,d=side?1:-1;x.moveTo(sx,y-t);x.quadraticCurveTo(sx+d*len*.5,y-t*.2+rnd()*30,sx+d*len,y);x.quadraticCurveTo(sx+d*len*.5,y+t*.4,sx,y+t);x.fill()}for(let i=0;i<34;i++){const xx=rnd()*W0,side=rnd()<.5,len=120+rnd()*200,t=14+rnd()*16;x.beginPath();const sy=side?0:W0,d=side?1:-1;x.moveTo(xx-t,sy);x.quadraticCurveTo(xx-t*.2+rnd()*30,sy+d*len*.5,xx,sy+d*len);x.quadraticCurveTo(xx+t*.4,sy+d*len*.5,xx+t,sy);x.fill()}},
+ spots(x,c,n=110){for(let i=0;i<n;i++){const cx=rnd()*W0,cy=rnd()*W0,s=10+rnd()*14;x.fillStyle=c[0];x.beginPath();x.ellipse(cx,cy,s*1.3,s,rnd()*3,0,P*2);x.fill();x.fillStyle=c[1];x.beginPath();x.ellipse(cx,cy,s*.7,s*.5,rnd()*3,0,P*2);x.fill()}},
+ candy(x,c){at(x,540,540,P/4,()=>{for(let i=-1600,k=0;i<1600;i+=46,k++){x.fillStyle=c[k%c.length];x.fillRect(i,-1600,46,3200)}})},
+ cybergrid(x,c){const hz=430;x.strokeStyle=c[0];x.lineWidth=3;for(let i=-20;i<=20;i++){x.beginPath();x.moveTo(540+i*20,hz);x.lineTo(540+i*140,W0);x.stroke()}for(let k=0;k<14;k++){const y=hz+Math.pow(k/14,2)*(W0-hz);x.beginPath();x.moveTo(0,y);x.lineTo(W0,y);x.stroke()}
+   x.fillStyle=c[1];circ(x,540,330,170);x.fillStyle=c[2];for(let k=0;k<6;k++)x.fillRect(360,300+k*28,360,6+k*2);
+   x.strokeStyle=c[0];x.globalAlpha=.6;for(let j=0;j<hz;j+=40){x.beginPath();x.moveTo(0,j);x.lineTo(W0,j);x.stroke()}x.globalAlpha=1},
+ matrix(x,c){x.font='800 26px monospace';x.textAlign='center';const ch='01アイウエオカキクケコサシスセソ<>/#$';for(let i=0;i<W0;i+=26){let y=rnd()*-400;const len=8+rnd()*30;for(let k=0;k<len&&y<W0+30;k++,y+=28){x.fillStyle=k===len-1|0?c[1]:c[0];x.globalAlpha=.25+k/len*.75;x.fillText(ch[Math.floor(rnd()*ch.length)],i,y)}}x.globalAlpha=1},
+ circuit(x,c){x.lineWidth=5;x.lineCap='round';for(let i=0;i<70;i++){let px=Math.round(rnd()*36)*30,py=Math.round(rnd()*36)*30;x.strokeStyle=pick(c);x.beginPath();x.moveTo(px,py);for(let s=0;s<4;s++){const d=Math.floor(rnd()*4),l=(1+Math.floor(rnd()*4))*30;if(d===0)px+=l;else if(d===1)px-=l;else if(d===2)py+=l;else py-=l;if(rnd()<.5){px+=d<2?0:30;py+=d<2?30:0}x.lineTo(px,py)}x.stroke();x.fillStyle=x.strokeStyle;circ(x,px,py,9)}},
+ glitch(x,c){for(let i=0;i<70;i++){x.fillStyle=pick(c);x.globalAlpha=.4+rnd()*.6;x.fillRect(rnd()*W0-100,rnd()*W0,60+rnd()*420,4+rnd()*26)}x.globalAlpha=1;x.fillStyle='#ffffff0d';for(let j=0;j<W0;j+=6)x.fillRect(0,j,W0,2)},
+ pixels(x,c,n=150){for(let i=0;i<n;i++){x.fillStyle=pick(c);const s=6+Math.floor(rnd()*2)*6;x.fillRect(Math.floor(rnd()*W0/6)*6,Math.floor(rnd()*W0/6)*6,s,s)}},
+ grid(x,c,step=30){x.strokeStyle=c[0];x.lineWidth=2;for(let i=0;i<=W0;i+=step){x.beginPath();x.moveTo(i,0);x.lineTo(i,W0);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(W0,i);x.stroke()}},
+ shuriken(x,c,n=40){for(let i=0;i<n;i++){x.fillStyle=pick(c);at(x,rnd()*W0,rnd()*W0,rnd()*P,()=>{star(x,0,0,16+rnd()*12,4,.3);x.fillStyle='#0006';circ(x,0,0,4)})}},
+ burst(x,c,n=10){for(let i=0;i<n;i++){x.fillStyle=pick(c);star(x,rnd()*W0,rnd()*W0,40+rnd()*40,12,.6)}},
+ bamboo(x,c){for(let i=0;i<12;i++){const px=rnd()*W0;x.fillStyle=c[0];x.fillRect(px,0,22,W0);x.fillStyle=c[1];for(let j=rnd()*80;j<W0;j+=90)x.fillRect(px-3,j,28,7)}},
+ rainbow(x){const cs=['#ff9aa2','#ffb7b2','#ffdac1','#e2f0cb','#b5ead7','#c7ceea'];for(let k=0;k<cs.length;k++){x.strokeStyle=cs[k];x.lineWidth=40;x.beginPath();x.arc(540,1180,820-k*40,P,0);x.stroke()}}
+};
+
+/* ---------- les thèmes ---------- */
+const CATS=[['manga','Manga & anime'],['animal','Animaux'],['pays','Pays'],['cute','Cute'],['cyber','Cyber & futur'],['jeux','Jeux vidéo'],['bouffe','Bouffe'],['voitures','Voitures'],['sport','Sport'],['voyage','Voyage'],['classic','Classique']];
+const T=(k,cat,n,bg,qr,img)=>({k,cat,n,bg,qr,img});
+const I=(k,cat,n,qr)=>({k,cat,n,qr,img:'bg/'+k+'.webp',bg:x=>{x.fillStyle=qr.c1;x.fillRect(0,0,W0,W0)}});
+const q=(c1,c2,bg,dots,corner)=>({c1,c2,bg,dots,corner});
+const SKINS=[
+ I('sakura','manga','Sakura',q('#ff2f87','#7a2cff','#ffffff','rounded','extra-rounded')),
+ I('requin-ocean','animal','Requin',q('#0c4a6e','#1e40af','#ffffff','rounded','extra-rounded')),
+ I('plage-tropicale','voyage','Plage',q('#0f766e','#c2410c','#fffcf3','rounded','extra-rounded')),
+ I('chat','animal','Chat',q('#9a3412','#be185d','#ffffff','extra-rounded','extra-rounded')),
+ I('licorne','cute','Licorne',q('#7c3aed','#db2777','#ffffff','dots','dot')),
+ I('neon-cheat-code','cyber','Néon cheat code',q('#1d4ed8','#0891b2','#ffffff','rounded','extra-rounded')),
+ I('coree','pays','Corée',q('#1e3a8a','#b91c1c','#ffffff','rounded','extra-rounded')),
+ I('perroquets','animal','Perroquets',q('#14532d','#b91c1c','#ffffff','rounded','extra-rounded')),
+ I('panda','animal','Panda',q('#111111','#2f6d1f','#ffffff','rounded','extra-rounded')),
+ I('shonen-action','manga','Shōnen',q('#1a1a1a','#c2410c','#fffbea','classy-rounded','square')),
+ I('shojo-romance','manga','Shōjo romance',q('#c2185b','#7b1fa2','#ffffff','extra-rounded','extra-rounded')),
+ I('espagne','pays','Espagne',q('#991b1b','#9a3412','#fffbf0','classy-rounded','extra-rounded')),
+ I('montagne','voyage','Montagne',q('#14532d','#1e3a8a','#ffffff','rounded','extra-rounded')),
+ I('ski','voyage','Ski',q('#1e3a8a','#b91c1c','#ffffff','rounded','extra-rounded')),
+ I('elephant-thai','animal','Éléphant thaï',q('#7f1d1d','#14532d','#fffbf0','classy-rounded','extra-rounded')),
+ I('glitch','cyber','Glitch',q('#111827','#7c3aed','#ffffff','square','square')),
+ I('lion','animal','Lion',q('#78350f','#9a3412','#fffbf0','classy-rounded','extra-rounded')),
+ I('gaming-setup-rgb','jeux','Setup RGB',q('#4c1d95','#0e7490','#ffffff','rounded','extra-rounded')),
+ I('street-food-thai','bouffe','Street food thaï',q('#14532d','#b91c1c','#fffbf0','rounded','extra-rounded')),
+ I('moto-racing','voitures','Moto racing',q('#991b1b','#111111','#ffffff','classy-rounded','square')),
+ I('football','sport','Football',q('#14532d','#111111','#ffffff','rounded','extra-rounded')),
+ I('synthwave','cyber','Synthwave',q('#6b21a8','#be185d','#ffffff','rounded','extra-rounded')),
+ I('italie','pays','Italie',q('#166534','#b91c1c','#fffdf5','rounded','extra-rounded')),
+ I('jdm-drift','voitures','JDM drift',q('#4c1d95','#1e3a8a','#ffffff','rounded','extra-rounded')),
+ I('samourai-ukiyo-e','manga','Samouraï',q('#1e3a8a','#991b1b','#fbf7ee','classy-rounded','square')),
+ I('argentine','pays','Argentine',q('#1e40af','#0c4a6e','#ffffff','rounded','extra-rounded')),
+ I('circuit','cyber','Circuit',q('#064e3b','#0e7490','#ffffff','square','square')),
+ I('france','pays','France',q('#1e3a8a','#b91c1c','#ffffff','rounded','extra-rounded')),
+ I('tigre','animal','Tigre',q('#1a1a1a','#9a3412','#fffaf0','classy-rounded','extra-rounded')),
+ I('fantasy-rpg','jeux','Fantasy RPG',q('#3b0764','#14532d','#fffaf0','classy-rounded','square')),
+ I('manga-horreur','manga','Manga horreur',q('#111111','#8a0000','#f4f1ea','classy-rounded','square')),
+ I('pizza','bouffe','Pizza',q('#991b1b','#166534','#fffbf0','rounded','extra-rounded')),
+ I('ours','animal','Ours',q('#3b2314','#14532d','#fffaf2','rounded','extra-rounded')),
+ I('yokai-festival','manga','Festival yokai',q('#7f1d1d','#1e3a8a','#fffaf0','rounded','extra-rounded')),
+ I('chine','pays','Chine',q('#991b1b','#7c2d12','#fffbf0','classy-rounded','extra-rounded')),
+ I('rallye','voitures','Rallye',q('#1e3a8a','#9a3412','#fffbf3','rounded','extra-rounded')),
+ I('supercar','voitures','Supercar',q('#111111','#991b1b','#ffffff','classy-rounded','square')),
+ I('ninja','manga','Ninja',q('#1e1b4b','#9f1239','#fbf8f1','classy-rounded','square')),
+ I('gym-fitness','sport','Gym',q('#111111','#3f6212','#ffffff','square','square')),
+ I('nuage','cute','Nuage',q('#0369a1','#7c3aed','#ffffff','extra-rounded','extra-rounded')),
+ I('mecha-robot','manga','Mecha',q('#1e3a8a','#b91c1c','#ffffff','square','square')),
+ I('basketball','sport','Basketball',q('#c2410c','#4c1d95','#ffffff','rounded','extra-rounded')),
+ I('retro-90s-anime','manga','Rétro 90s',q('#7e22ce','#be185d','#fff7f0','rounded','extra-rounded')),
+ I('tennis','sport','Tennis',q('#14532d','#c2410c','#ffffff','rounded','extra-rounded')),
+ I('battle-royale','jeux','Battle royale',q('#1a2e05','#9a3412','#fbfaf3','square','square')),
+ I('chien','animal','Chien',q('#1e40af','#991b1b','#ffffff','rounded','extra-rounded')),
+ I('burger','bouffe','Burger',q('#991b1b','#78350f','#fffdf0','rounded','extra-rounded')),
+ I('sushi','bouffe','Sushi',q('#1f2937','#9f1239','#fffdf8','rounded','extra-rounded')),
+ I('japon','pays','Japon',q('#b91c1c','#1f2937','#ffffff','rounded','extra-rounded')),
+ I('space-shooter','jeux','Space shooter',q('#1e3a8a','#c2410c','#ffffff','rounded','extra-rounded')),
+ I('desserts','bouffe','Desserts',q('#4a2c1a','#be185d','#fffaf0','extra-rounded','extra-rounded')),
+ I('magical-girl','manga','Magical girl',q('#9d174d','#6d28d9','#ffffff','dots','dot')),
+ I('leopard','animal','Léopard',q('#3b2412','#7c4a1e','#fffaf0','dots','dot')),
+ I('muay-thai','sport','Muay Thai',q('#991b1b','#1e3a8a','#fffbf0','classy-rounded','square')),
+ I('muscle-car','voitures','Muscle car',q('#7f1d1d','#111111','#fffbf0','classy-rounded','square')),
+ I('ville-la-nuit','voyage','Ville la nuit',q('#312e81','#9d174d','#ffffff','rounded','extra-rounded')),
+ I('bresil','pays','Brésil',q('#14532d','#1e3a8a','#ffffff','rounded','extra-rounded')),
+ I('matrix','cyber','Matrix',q('#064e3b','#047857','#f4fff8','square','square')),
+ I('coeurs','cute','Cœurs',q('#be123c','#9d174d','#ffffff','rounded','extra-rounded')),
+ I('thailande','pays','Thaïlande',q('#1e3a8a','#991b1b','#ffffff','rounded','extra-rounded')),
+ I('bonbon','cute','Bonbon',q('#be185d','#0f766e','#ffffff','extra-rounded','extra-rounded')),
+ I('suisse','pays','Suisse',q('#b91c1c','#7f1d1d','#ffffff','rounded','extra-rounded')),
+ I('jungle-cascade','voyage','Jungle',q('#14532d','#9d174d','#ffffff','rounded','extra-rounded')),
+ I('kawaii','cute','Kawaii',q('#7c3aed','#db2777','#ffffff','extra-rounded','extra-rounded')),
+ T('line','classic','LINE classique',x=>{x.fillStyle='#06c755';x.fillRect(0,0,W0,W0)},q('#111111','#111111','#ffffff','rounded','extra-rounded')),
+ T('noir','classic','Noir & blanc',x=>{x.fillStyle='#000';x.fillRect(0,0,W0,W0)},q('#000000','#000000','#ffffff','square','square')),
+ T('gold','classic','Luxe or',x=>{grad(x,'#111','#3a2a05',1);M.sparks(x,['#f5d27a','#fff2c2','#b8892b'],380)},q('#1c1407','#8a6a1c','#fffaf0','classy-rounded','extra-rounded'))
+];
+/* ---------- langues ---------- */
+const L={
+en:{h1:'Your LINE QR, <em>your style</em>',tag:'Pick one of 64 themes, add your logo, download. Free, no ads, never expires.',p1:'Free forever',p2:'No ads',p3:'100% in your browser',
+ s1:'Your LINE',mId:'I have my ID',mImg:'I have my LINE QR',idL:'LINE ID',idPh:'alexbear or @myshop',idH:'Personal ID: type it as is. Official account: it starts with @.',imgL:'Screenshot of your LINE QR (Profile → QR code)',imgH:'We read the link inside, then you customise it.',
+ s2:'Your theme',s3:'Your touch',c1L:'QR colour',c1H:'The dots and the 3 big corner squares',bgL:'QR background',bgH:'The square behind the dots. Keep it light.',grL:'Colour gradient',grH:'End colour: the QR fades diagonally from the QR colour to this one',
+ dotL:'Dot shape',d1:'Rounded',d2:'Round',d3:'Classy',d4:'Bubbles',d5:'Pixels',corL:'Corner shape',k1:'Rounded',k2:'Round',k3:'Square',bdL:'Border with the theme artwork',
+ lgT:'Logo or photo in the centre (optional)',lsL:'Logo size',lgH:'A square logo works best (PNG, JPG). It is cropped into a circle. Max 30% of the QR width, beyond that it becomes unreadable. If the badge turns orange, go smaller.',lgDel:'Remove logo',
+ enter:'Enter your LINE ID to start',dl:'Download HD PNG',copy:'Copy link',tune:'Customise',foot1:'Made by',foot2:'100% local, nothing is sent anywhere · Static QR codes never expire · Not affiliated with LINE',
+ link:'QR link:',notLine:"This doesn't look like a LINE link, but the QR will still work.",checking:'Checking…',ok:'Scannable: tested and approved',badLogo:'Risky: make the logo smaller',badCt:'Risky: add more contrast between the QR colour and the background',
+ err:'Error:',errEnd:'Remove the logo or try again.',reading:'Reading…',noQr:'No QR found. Try a sharper screenshot showing the whole QR.',qrLine:'LINE QR read, now customise it!',qrNot:"QR read, but it isn't a LINE link.",
+ imgBad:'Unreadable image: try a PNG or JPG',saved:'Saved:',cancel:'Download cancelled',noDl:'Download not possible here',dled:'Downloaded:',first:'Enter your LINE ID first',copied:'Link copied',here:'Your QR appears here',slow:'the QR is taking too long',
+ cats:{manga:'Manga & anime',animal:'Animals',pays:'Countries',cute:'Cute',cyber:'Cyber & future',jeux:'Video games',bouffe:'Food',voitures:'Cars',sport:'Sport',voyage:'Travel',classic:'Classic'}},
+th:{h1:'QR LINE ของคุณ <em>ในสไตล์คุณ</em>',tag:'เลือกธีมจาก 64 แบบ ใส่โลโก้ แล้วดาวน์โหลด ฟรี ไม่มีโฆษณา ไม่มีวันหมดอายุ',p1:'ฟรีตลอดไป',p2:'ไม่มีโฆษณา',p3:'ทำงานในเบราว์เซอร์ 100%',
+ s1:'LINE ของคุณ',mId:'ฉันมีไอดี',mImg:'ฉันมี QR LINE',idL:'ไอดี LINE',idPh:'alexbear หรือ @myshop',idH:'ไอดีส่วนตัว: พิมพ์ตามที่เป็น บัญชีทางการ: ขึ้นต้นด้วย @',imgL:'ภาพหน้าจอ QR LINE ของคุณ (โปรไฟล์ → คิวอาร์โค้ด)',imgH:'เราจะอ่านลิงก์ในนั้น แล้วคุณปรับแต่งได้เลย',
+ s2:'ธีมของคุณ',s3:'ปรับแต่งเพิ่มเติม',c1L:'สี QR',c1H:'จุด และสี่เหลี่ยมใหญ่ 3 มุม',bgL:'พื้นหลัง QR',bgH:'สี่เหลี่ยมด้านหลังจุด ควรใช้สีอ่อน',grL:'ไล่เฉดสี',grH:'สีปลายทาง: QR จะไล่สีแนวทแยงจากสี QR มาเป็นสีนี้',
+ dotL:'รูปทรงจุด',d1:'มน',d2:'กลม',d3:'คลาสสิก',d4:'ฟองสบู่',d5:'พิกเซล',corL:'รูปทรงมุม',k1:'มน',k2:'กลม',k3:'เหลี่ยม',bdL:'กรอบลายตามธีม',
+ lgT:'โลโก้หรือรูปตรงกลาง (ไม่บังคับ)',lsL:'ขนาดโลโก้',lgH:'โลโก้สี่เหลี่ยมจัตุรัสดีที่สุด (PNG, JPG) จะถูกครอปเป็นวงกลม สูงสุด 30% ของความกว้าง QR ถ้าใหญ่กว่านั้นจะสแกนไม่ได้ ถ้าป้ายเปลี่ยนเป็นสีส้ม ให้ลดขนาดลง',lgDel:'ลบโลโก้',
+ enter:'ใส่ไอดี LINE เพื่อเริ่ม',dl:'ดาวน์โหลด PNG ความละเอียดสูง',copy:'คัดลอกลิงก์',tune:'ปรับแต่ง',foot1:'สร้างโดย',foot2:'ทำงานในเครื่อง 100% ไม่ส่งข้อมูลไปไหน · QR แบบคงที่ ไม่มีวันหมดอายุ · ไม่มีส่วนเกี่ยวข้องกับ LINE',
+ link:'ลิงก์ QR:',notLine:'ลิงก์นี้ดูไม่เหมือนลิงก์ LINE แต่ QR ยังใช้งานได้',checking:'กำลังตรวจสอบ…',ok:'สแกนได้: ทดสอบแล้ว ผ่าน',badLogo:'เสี่ยง: ลดขนาดโลโก้ลง',badCt:'เสี่ยง: เพิ่มความต่างของสี QR กับพื้นหลัง',
+ err:'ข้อผิดพลาด:',errEnd:'ลบโลโก้หรือลองใหม่อีกครั้ง',reading:'กำลังอ่าน…',noQr:'ไม่พบ QR ลองใช้ภาพที่ชัดกว่านี้และเห็น QR ทั้งหมด',qrLine:'อ่าน QR LINE แล้ว ปรับแต่งได้เลย!',qrNot:'อ่าน QR ได้ แต่ไม่ใช่ลิงก์ LINE',
+ imgBad:'อ่านรูปไม่ได้ ลองใช้ PNG หรือ JPG',saved:'บันทึกแล้ว:',cancel:'ยกเลิกการดาวน์โหลด',noDl:'ดาวน์โหลดที่นี่ไม่ได้',dled:'ดาวน์โหลดแล้ว:',first:'ใส่ไอดี LINE ก่อน',copied:'คัดลอกลิงก์แล้ว',here:'QR ของคุณจะแสดงที่นี่',slow:'QR ใช้เวลานานเกินไป',
+ cats:{manga:'มังงะและอนิเมะ',animal:'สัตว์',pays:'ประเทศ',cute:'น่ารัก',cyber:'ไซเบอร์และอนาคต',jeux:'วิดีโอเกม',bouffe:'อาหาร',voitures:'รถยนต์',sport:'กีฬา',voyage:'ท่องเที่ยว',classic:'คลาสสิก'}},
+ko:{h1:'나만의 LINE QR, <em>내 스타일로</em>',tag:'64가지 테마 중 하나를 고르고, 로고를 넣고, 다운로드하세요. 무료, 광고 없음, 만료 없음.',p1:'평생 무료',p2:'광고 없음',p3:'100% 브라우저에서',
+ s1:'내 LINE',mId:'ID가 있어요',mImg:'LINE QR이 있어요',idL:'LINE ID',idPh:'alexbear 또는 @myshop',idH:'개인 ID: 그대로 입력하세요. 공식 계정: @로 시작합니다.',imgL:'LINE QR 스크린샷 (프로필 → QR 코드)',imgH:'안의 링크를 읽은 뒤 꾸밀 수 있어요.',
+ s2:'테마 선택',s3:'세부 꾸미기',c1L:'QR 색상',c1H:'점과 모서리의 큰 사각형 3개',bgL:'QR 배경',bgH:'점 뒤의 사각형. 밝은 색을 유지하세요.',grL:'그라데이션',grH:'끝 색상: QR 색상에서 이 색으로 대각선으로 바뀝니다',
+ dotL:'점 모양',d1:'둥근 모서리',d2:'원형',d3:'클래시',d4:'버블',d5:'픽셀',corL:'모서리 모양',k1:'둥근 모서리',k2:'원형',k3:'사각형',bdL:'테마 일러스트 테두리',
+ lgT:'가운데 로고 또는 사진 (선택)',lsL:'로고 크기',lgH:'정사각형 로고가 가장 좋아요 (PNG, JPG). 원형으로 잘립니다. QR 너비의 최대 30%, 그보다 크면 인식되지 않아요. 배지가 주황색이 되면 줄이세요.',lgDel:'로고 삭제',
+ enter:'시작하려면 LINE ID를 입력하세요',dl:'고화질 PNG 다운로드',copy:'링크 복사',tune:'꾸미기',foot1:'만든 사람',foot2:'100% 로컬, 어떤 데이터도 전송되지 않아요 · 정적 QR은 만료되지 않아요 · LINE과 무관한 프로젝트입니다',
+ link:'QR 링크:',notLine:'LINE 링크처럼 보이지 않지만 QR은 작동합니다.',checking:'확인 중…',ok:'스캔 가능: 테스트 통과',badLogo:'위험: 로고 크기를 줄이세요',badCt:'위험: QR 색상과 배경의 대비를 높이세요',
+ err:'오류:',errEnd:'로고를 삭제하거나 다시 시도하세요.',reading:'읽는 중…',noQr:'QR을 찾지 못했어요. QR 전체가 보이는 선명한 스크린샷을 사용하세요.',qrLine:'LINE QR을 읽었어요. 이제 꾸며보세요!',qrNot:'QR을 읽었지만 LINE 링크가 아니에요.',
+ imgBad:'이미지를 읽을 수 없어요: PNG나 JPG를 사용하세요',saved:'저장됨:',cancel:'다운로드 취소됨',noDl:'여기서는 다운로드할 수 없어요',dled:'다운로드됨:',first:'먼저 LINE ID를 입력하세요',copied:'링크 복사됨',here:'여기에 QR이 표시됩니다',slow:'QR 생성이 너무 오래 걸려요',
+ cats:{manga:'만화 & 애니',animal:'동물',pays:'국가',cute:'귀여움',cyber:'사이버 & 미래',jeux:'비디오 게임',bouffe:'음식',voitures:'자동차',sport:'스포츠',voyage:'여행',classic:'클래식'}},
+fr:{h1:'Ton QR LINE, <em>à ton image</em>',tag:'Choisis parmi 64 thèmes, ajoute ton logo, télécharge. Gratuit, sans pub, il n\'expire jamais.',p1:'Gratuit à vie',p2:'Sans pub',p3:'100 % dans ton navigateur',
+ s1:'Ton LINE',mId:'J\'ai mon ID',mImg:'J\'ai mon QR LINE',idL:'ID LINE',idPh:'alexbear ou @moncompte',idH:'ID perso : tape-le tel quel. Compte officiel : il commence par @.',imgL:'Capture de ton QR LINE (Mon profil → QR code)',imgH:'On lit le lien dedans, puis tu le customises.',
+ s2:'Ton thème',s3:'Ta touche perso',c1L:'Couleur du QR',c1H:'Les points et les 3 grands carrés des coins',bgL:'Fond du QR',bgH:'Le carré derrière les points. Garde-le clair.',grL:'Dégradé de couleur',grH:'Couleur d\'arrivée : le QR passe de la couleur du QR à celle-ci, en diagonale',
+ dotL:'Forme des points',d1:'Arrondis',d2:'Ronds',d3:'Classy',d4:'Bulles',d5:'Pixels',corL:'Forme des coins',k1:'Arrondis',k2:'Ronds',k3:'Carrés',bdL:'Bordure avec le décor du thème',
+ lgT:'Logo ou photo au centre (option)',lsL:'Taille du logo',lgH:'Mieux vaut un logo carré (PNG, JPG). Il est rogné en rond. Max 30 % de la largeur du QR, au-delà le QR devient illisible. Si le badge passe à l\'orange, réduis.',lgDel:'Retirer le logo',
+ enter:'Entre ton ID LINE pour commencer',dl:'Télécharger PNG HD',copy:'Copier le lien',tune:'Personnaliser',foot1:'Fait par',foot2:'100 % local, rien n\'est envoyé nulle part · QR statiques, ils ne meurent jamais · Non affilié à LINE',
+ link:'Lien du QR :',notLine:'Ce lien ne ressemble pas à un lien LINE, mais le QR marchera quand même.',checking:'Vérification…',ok:'Scannable : testé et validé',badLogo:'Risqué : réduis la taille du logo',badCt:'Risqué : mets plus de contraste entre la couleur du QR et le fond',
+ err:'Erreur :',errEnd:'Retire le logo ou réessaie.',reading:'Lecture…',noQr:'Aucun QR trouvé. Essaie une capture plus nette, avec le QR entier.',qrLine:'QR LINE lu, à toi de le customiser !',qrNot:'QR lu, mais ce n\'est pas un lien LINE.',
+ imgBad:'Image illisible : essaie un PNG ou un JPG',saved:'Enregistré :',cancel:'Téléchargement annulé',noDl:'Téléchargement impossible ici',dled:'Téléchargé :',first:'Entre d\'abord ton ID LINE',copied:'Lien copié',here:'Ton QR apparaît ici',slow:'le QR met trop de temps',
+ cats:{manga:'Manga & anime',animal:'Animaux',pays:'Pays',cute:'Cute',cyber:'Cyber & futur',jeux:'Jeux vidéo',bouffe:'Bouffe',voitures:'Voitures',sport:'Sport',voyage:'Voyage',classic:'Classique'}}
+};
+/* noms des thèmes : anglais pour EN/TH/KO, français (champ n) pour FR */
+const EN_NAMES={'shonen-action':'Shōnen','shojo-romance':'Shōjo romance','manga-horreur':'Horror manga','mecha-robot':'Mecha','retro-90s-anime':'Retro 90s','samourai-ukiyo-e':'Samurai','yokai-festival':'Yokai festival',
+ 'requin-ocean':'Shark','chat':'Cat','chien':'Dog','ours':'Bear','lion':'Lion','tigre':'Tiger','leopard':'Leopard','perroquets':'Parrots','elephant-thai':'Thai elephant','panda':'Panda',
+ 'thailande':'Thailand','coree':'Korea','chine':'China','japon':'Japan','italie':'Italy','espagne':'Spain','bresil':'Brazil','argentine':'Argentina','suisse':'Switzerland','france':'France',
+ 'licorne':'Unicorn','coeurs':'Hearts','bonbon':'Candy','nuage':'Clouds','kawaii':'Kawaii','neon-cheat-code':'Neon cheat code','gaming-setup-rgb':'RGB setup','street-food-thai':'Thai street food','desserts':'Desserts',
+ 'moto-racing':'Moto racing','muscle-car':'Muscle car','rallye':'Rally','plage-tropicale':'Beach','montagne':'Mountain','jungle-cascade':'Jungle','ville-la-nuit':'City at night','gym-fitness':'Gym',
+ 'line':'LINE classic','noir':'Black & white','gold':'Gold luxe'};
+let lang='en';
+const t=k=>(L[lang]&&L[lang][k])||L.en[k]||k;
+const tname=s=>lang==='fr'?s.n:(EN_NAMES[s.k]||s.n);
+
+/* ---------- état ---------- */
+let mode='id',skin=SKINS[0],cat='manga',link='',photo=null,photoSrc=null,imgLink='';
+const store={get(){try{const v=JSON.parse(localStorage.getItem('lineqr4'));if(v)return v;for(const k of ['lineqr3','lineqr2','lineqr']){const o=JSON.parse(localStorage.getItem(k));if(o&&(o.id||o.imgLink))return{id:o.id||'',imgLink:o.imgLink||'',mode:o.mode==='img'?'img':'id'}}}catch(e){}return null},set(v){try{localStorage.setItem('lineqr4',JSON.stringify(v))}catch(e){}}};
+
+function catChips(){$('cats').innerHTML=CATS.map(([k])=>`<button type="button" class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(t('cats')[k]||k)}</button>`).join('')}
+const thumbs={},bgs={};
+const bgImg=s=>bgs[s.k]||(bgs[s.k]=loadImg(s.img).catch(()=>null));
+function thumb(s){if(s.img)return s.img;if(thumbs[s.k])return thumbs[s.k];const c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d');x.scale(240/W0,240/W0);seed=7;s.bg(x);x.setTransform(1,0,0,1,0,0);x.fillStyle=s.qr.bg;R(x,58,58,124,124,16);x.fill();x.fillStyle=s.qr.c1;[[70,70],[146,70],[70,146]].forEach(([a,b])=>{x.fillRect(a,b,24,24)});x.fillStyle=s.qr.c2;for(let i=0;i<6;i++)for(let j=0;j<6;j++)if((i*7+j*3)%4)x.fillRect(102+i*12,102+j*12,8,8);return thumbs[s.k]=c.toDataURL('image/png')}
+function showCat(k){cat=k;press('cats','cat',k);if($('cats').querySelector(`[data-cat="${k}"]`))$('cats').querySelector(`[data-cat="${k}"]`).scrollIntoView({block:'nearest',inline:'nearest'});$('skins').innerHTML=SKINS.filter(s=>s.cat===k).map(s=>`<button type="button" class="skin" data-k="${s.k}" aria-pressed="${s===skin}" style="background-image:url(${thumb(s)})"><b>${esc(tname(s))}</b></button>`).join('')}
+
+function buildLink(){
+  if(mode==='id'){const i=$('lid').value.trim().replace(/\s/g,'');if(!i)return'';return i.startsWith('@')?'https://line.me/R/ti/p/@'+encodeURIComponent(i.slice(1)):'https://line.me/R/ti/p/~'+encodeURIComponent(i)}
+  return imgLink;
+}
+
+function qrOpts(d,size){
+  const c1=$('c1').value,c2=$('gradOn').checked?$('c2').value:c1,g=c1.toLowerCase()!==c2.toLowerCase(),fill=g?{gradient:{type:'linear',rotation:P/4,colorStops:[{offset:0,color:c1},{offset:1,color:c2}]}}:{color:c1,gradient:undefined};
+  return{width:size,height:size,margin:0,data:d,image:photo||undefined,qrOptions:{errorCorrectionLevel:photo?'H':'Q'},dotsOptions:{type:$('dots').value,...fill},cornersSquareOptions:{type:$('corner').value,...fill},cornersDotOptions:{type:$('corner').value==='square'?'square':'dot',color:c1},backgroundOptions:{color:$('bgc').value},imageOptions:{margin:4,imageSize:Math.pow((+$("logoSize").value)/100,2)/0.3,hideBackgroundDots:true}};
+}
+
+async function draw(W){
+  const c=$('out'),x=c.getContext('2d');c.width=c.height=W;x.clearRect(0,0,W,W);
+  const bim=skin.img&&$('border').checked?await bgImg(skin):null,border=$('border').checked,rad=W*.07,band=border?W*(bim?.15:.085):0,quiet=W*.055,bg=$('bgc').value;
+  x.save();R(x,0,0,W,W,rad);x.clip();
+  if(border){if(bim)x.drawImage(bim,0,0,W,W);else{x.save();x.scale(W/W0,W/W0);seed=7;skin.bg(x);x.restore()}x.fillStyle=bg;R(x,band,band,W-band*2,W-band*2,rad*.6);x.fill()}else{x.fillStyle=bg;x.fillRect(0,0,W,W)}
+  x.restore();lastBand=band;
+  const S=Math.round(W-2*(band+quiet)),o=band+quiet;
+  const qrc=new QRCodeStyling(qrOpts(link||'https://line.me',S));
+  const raw=await Promise.race([qrc.getRawData('png'),new Promise((_,ko)=>setTimeout(()=>ko(new Error('le QR met trop de temps')),6000))]);
+  x.drawImage(await toBitmap(raw),o,o,S,S);
+  if(!link){x.fillStyle=bg+'e6';x.fillRect(o,o,S,S);x.fillStyle='#555';x.font=`800 ${W*.035}px Nunito`;x.textAlign='center';x.fillText('Ton QR apparaît ici',W/2,W/2)}
+}
+
+async function decodeBlob(blob){
+  const bmp=await toBitmap(blob);
+  for(const s of [1,.6,.35]){const w=Math.max(240,Math.round(Math.min(bmp.width,2000)*s)),h=Math.round(bmp.height*w/bmp.width),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bmp,0,0,w,h);const r=jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'attemptBoth'});if(r)return r.data}
+  return null;
+}
+const canvasBlob=()=>new Promise(r=>$('out').toBlob(r,'image/png'));
+let ver=0,busy=false,dirty=false,lastBand=0;
+async function render(){if(busy){dirty=true;return}busy=true;try{await renderNow()}finally{busy=false;if(dirty){dirty=false;render()}}}
+async function renderNow(){
+  const v=++ver;link=buildLink();
+  $('urlOut').innerHTML=link?t('link')+' <b>'+esc(link)+'</b>':'';
+  if(link&&!/line\.me|lin\.ee/i.test(link))$('urlOut').innerHTML+='<br>'+esc(t('notLine'));
+  $('gradBox').hidden=!$('gradOn').checked;$('logoPct').textContent=$('logoSize').value+' %';
+  store.set({mode,id:$('lid').value,imgLink,skin:skin.k,border:$('border').checked,gradOn:$('gradOn').checked,c1:$('c1').value,c2:$('c2').value,bgc:$('bgc').value,dots:$('dots').value,corner:$('corner').value});
+  const b=$('badge'),sp=b.lastElementChild;
+  try{await draw(1080)}catch(e){b.className='badge bad';sp.textContent=t('err')+' '+(e&&e.message||e)+'. '+t('errEnd');return}
+  if(v!==ver)return;b.className='badge';
+  if(!link){sp.textContent=t('enter');return}
+  sp.textContent=t('checking');
+  let out=null;try{out=await decodeBlob(await canvasBlob());if(out!==link&&lastBand){const c=$('out'),k=document.createElement('canvas'),z=c.width-2*lastBand;k.width=k.height=z;k.getContext('2d').drawImage(c,lastBand,lastBand,z,z,0,0,z,z);out=await decodeBlob(await new Promise(r=>k.toBlob(r,'image/png')))}}catch(e){}
+  if(v!==ver)return;
+  if(out===link){b.classList.add('ok');sp.textContent=t('ok')}else{b.classList.add('bad');sp.textContent=t(photo?'badLogo':'badCt')}
+}
+let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(render,150)};
+
+function press(box,attr,val){document.querySelectorAll(`#${box} [data-${attr}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val))}
+function setMode(m){mode=m;press('modes','m',m);$('m_id').hidden=m!=='id';$('m_img').hidden=m!=='img';later()}
+function applySkin(k,keep){skin=SKINS.find(s=>s.k===k)||SKINS[0];if(skin.cat!==cat)showCat(skin.cat);press('skins','k',skin.k);if(!keep){const s=skin.qr;$('c1').value=s.c1;$('c2').value=s.c2;$('gradOn').checked=s.c1!==s.c2;$('bgc').value=s.bg;$('dots').value=s.dots;$('corner').value=s.corner}later()}
+$('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)};
+$('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b)showCat(b.dataset.cat)};
+$('skins').onclick=e=>{const b=e.target.closest('[data-k]');if(b)applySkin(b.dataset.k)};
+['lid','c1','c2','bgc','dots','corner','border','gradOn'].forEach(id=>$(id).addEventListener('input',later));
+$('logoSize').addEventListener('input',()=>{$('logoPct').textContent=$('logoSize').value+' %';later()});
+
+$('limg').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('imgMsg').textContent=t('reading');let out=null;try{out=await decodeBlob(f)}catch(e){}
+  if(!out){imgLink='';$('imgMsg').textContent=t('noQr')}
+  else{imgLink=out;$('imgMsg').textContent=t(/line\.me/i.test(out)?'qrLine':'qrNot')}
+  later()};
+
+function logoFrom(im){const s=400,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');x.fillStyle='#fff';x.beginPath();x.arc(s/2,s/2,s/2,0,P*2);x.fill();x.save();x.beginPath();x.arc(s/2,s/2,s/2-16,0,P*2);x.clip();const iw=im.naturalWidth||im.width||s,ih=im.naturalHeight||im.height||s,k=Math.max(s/iw,s/ih);x.drawImage(im,(s-iw*k)/2,(s-ih*k)/2,iw*k,ih*k);x.restore();return c.toDataURL('image/png')}
+$('avatar').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const im=await toBitmap(f);photo=logoFrom(im);$('logoBox').hidden=false;later()}catch(err){toast(t('imgBad'));$('avatar').value=''}};
+$('avDel').onclick=()=>{photo=null;$('avatar').value='';$('logoBox').hidden=true;later()};
+
+function toast(m){$('toast').textContent=m;clearTimeout(toast.tm);toast.tm=setTimeout(()=>$('toast').textContent='',3500)}
+let dl;
+async function save(name,blob){
+  if(dl===undefined){dl=null;if(window.claude){try{dl=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))])}catch(e){dl=null}}}
+  if(dl){try{await dl.save({filename:name,data:blob});toast(t('saved')+' '+name)}catch(e){toast(t(e&&e.code==='declined'?'cancel':'noDl'))}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(t('dled')+' '+name);
+}
+$('dl').onclick=async()=>{if(!link)return toast(t('first'));while(busy)await new Promise(r=>setTimeout(r,50));busy=true;try{await draw(2048);save(`line-qr-${skin.k}.png`,await canvasBlob())}catch(e){toast('Erreur : '+(e&&e.message||e))}finally{busy=false}render()};
+$('copy').onclick=async()=>{if(!link)return;try{await navigator.clipboard.writeText(link);toast(t('copied'))}catch(e){toast(link)}};
+
+
+function applyLang(l){lang=L[l]?l:'en';document.documentElement.lang=lang;try{localStorage.setItem('lineqr_lang',lang)}catch(e){}
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(el.dataset.i==='h1')el.innerHTML=v;else el.textContent=v});
+  document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
+  press('langs','l',lang);catChips();showCat(cat);press('skins','k',skin.k);later()}
+$('langs').onclick=e=>{const b=e.target.closest('[data-l]');if(b)applyLang(b.dataset.l)};
+$('tune').onclick=()=>{const d=$('adv');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})};
+let l0=null;try{l0=localStorage.getItem('lineqr_lang')}catch(e){}if(!l0){const n=(navigator.language||'en').slice(0,2);l0=L[n]?n:'en'}lang=L[l0]?l0:'en';catChips();
+const st=store.get();
+if(st){$('lid').value=st.id||'';imgLink=st.imgLink||'';$('border').checked=st.border!==false;applySkin(st.skin||'sakura',false);['c1','c2','bgc','dots','corner'].forEach(k=>{if(st[k])$(k).value=st[k]});$('gradOn').checked=!!st.gradOn;setMode(st.mode==='img'?'img':'id')}
+else{showCat('manga');applySkin('sakura');setMode('id')}
+applyLang(lang);
+}
+</script>
+</body>
+</html>
