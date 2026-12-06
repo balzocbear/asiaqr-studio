@@ -197,6 +197,28 @@ details.card[open]>summary{margin-bottom:6px}
     <p class="toast" id="toast" role="status"></p>
   </div>
 </aside>
+<style>
+.sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#020512e6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sheet[hidden]{display:none}
+.sheetin{width:min(440px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid #3150c8;border-radius:24px;padding:18px;box-shadow:0 0 60px #2f6bff44;text-align:center}
+.sheetin h2{font-size:22px;margin-bottom:12px}
+.sheetin img{display:block;width:100%;height:auto;border-radius:16px;-webkit-touch-callout:default;user-select:auto}
+.sheetin .hint{margin:12px 0 0;font-size:14px}
+.sheetin .btns a{display:grid;place-items:center;text-decoration:none;color:inherit}
+#fileBtn.main+#closeBtn{grid-column:1/-1}
+</style>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <div class="sheetin">
+    <h2 id="sheetT" data-i="readyT">Your QR is ready</h2>
+    <img id="sheetImg" alt="LINE QR">
+    <p class="hint" data-i="hold">Or press and hold the image, then "Save image".</p>
+    <div class="btns">
+      <button class="btn main" id="shareBtn" type="button" data-i="shareB">Save / Share</button>
+      <a class="btn" id="fileBtn" data-i="fileB">Download file</a>
+      <button class="btn" id="closeBtn" type="button" data-i="closeB">Close</button>
+    </div>
+  </div>
+</div>
 </main>
 
 <style>
@@ -346,7 +368,7 @@ en:{h1:'Your LINE QR, <em>your style</em>',tag:'Pick one of 64 themes, add your 
  enter:'Enter your LINE ID to start',dl:'Download HD PNG',copy:'Copy link',tune:'Customise',foot1:'Made by',foot2:'100% local, nothing is sent anywhere · Static QR codes never expire · Not affiliated with LINE',
  link:'QR link:',notLine:"This doesn't look like a LINE link, but the QR will still work.",checking:'Checking…',ok:'Scannable: tested and approved',badLogo:'Risky: make the logo smaller',badCt:'Risky: add more contrast between the QR colour and the background',
  err:'Error:',errEnd:'Remove the logo or try again.',reading:'Reading…',noQr:'No QR found. Try a sharper screenshot showing the whole QR.',qrLine:'LINE QR read, now customise it!',qrNot:"QR read, but it isn't a LINE link.",
- imgBad:'Unreadable image: try a PNG or JPG',saved:'Saved:',cancel:'Download cancelled',noDl:'Download not possible here',dled:'Downloaded:',first:'Enter your LINE ID first',copied:'Link copied',here:'Your QR appears here',slow:'the QR is taking too long',
+ imgBad:'Unreadable image: try a PNG or JPG',readyT:'Your QR is ready',shareB:'Save / Share',hold:'Or press and hold the image, then "Save image".',fileB:'Download file',closeB:'Close',saved:'Saved:',cancel:'Download cancelled',noDl:'Download not possible here',dled:'Downloaded:',first:'Enter your LINE ID first',copied:'Link copied',here:'Your QR appears here',slow:'the QR is taking too long',
  cats:{manga:'Manga & anime',animal:'Animals',pays:'Countries',cute:'Cute',cyber:'Cyber & future',jeux:'Video games',bouffe:'Food',voitures:'Cars',sport:'Sport',voyage:'Travel',classic:'Classic'}},
 th:{h1:'QR LINE ของคุณ <em>ในสไตล์คุณ</em>',tag:'เลือกธีมจาก 64 แบบ ใส่โลโก้ แล้วดาวน์โหลด ฟรี ไม่มีโฆษณา ไม่มีวันหมดอายุ',p1:'ฟรีตลอดไป',p2:'ไม่มีโฆษณา',p3:'ทำงานในเบราว์เซอร์ 100%',
  s1:'LINE ของคุณ',mId:'ฉันมีไอดี',mImg:'ฉันมี QR LINE',idL:'ไอดี LINE',idPh:'alexbear หรือ @myshop',idH:'ไอดีส่วนตัว: พิมพ์ตามที่เป็น บัญชีทางการ: ขึ้นต้นด้วย @',imgL:'ภาพหน้าจอ QR LINE ของคุณ (โปรไฟล์ → คิวอาร์โค้ด)',imgH:'เราจะอ่านลิงก์ในนั้น แล้วคุณปรับแต่งได้เลย',
@@ -356,7 +378,7 @@ th:{h1:'QR LINE ของคุณ <em>ในสไตล์คุณ</em>',tag:
  enter:'ใส่ไอดี LINE เพื่อเริ่ม',dl:'ดาวน์โหลด PNG ความละเอียดสูง',copy:'คัดลอกลิงก์',tune:'ปรับแต่ง',foot1:'สร้างโดย',foot2:'ทำงานในเครื่อง 100% ไม่ส่งข้อมูลไปไหน · QR แบบคงที่ ไม่มีวันหมดอายุ · ไม่มีส่วนเกี่ยวข้องกับ LINE',
  link:'ลิงก์ QR:',notLine:'ลิงก์นี้ดูไม่เหมือนลิงก์ LINE แต่ QR ยังใช้งานได้',checking:'กำลังตรวจสอบ…',ok:'สแกนได้: ทดสอบแล้ว ผ่าน',badLogo:'เสี่ยง: ลดขนาดโลโก้ลง',badCt:'เสี่ยง: เพิ่มความต่างของสี QR กับพื้นหลัง',
  err:'ข้อผิดพลาด:',errEnd:'ลบโลโก้หรือลองใหม่อีกครั้ง',reading:'กำลังอ่าน…',noQr:'ไม่พบ QR ลองใช้ภาพที่ชัดกว่านี้และเห็น QR ทั้งหมด',qrLine:'อ่าน QR LINE แล้ว ปรับแต่งได้เลย!',qrNot:'อ่าน QR ได้ แต่ไม่ใช่ลิงก์ LINE',
- imgBad:'อ่านรูปไม่ได้ ลองใช้ PNG หรือ JPG',saved:'บันทึกแล้ว:',cancel:'ยกเลิกการดาวน์โหลด',noDl:'ดาวน์โหลดที่นี่ไม่ได้',dled:'ดาวน์โหลดแล้ว:',first:'ใส่ไอดี LINE ก่อน',copied:'คัดลอกลิงก์แล้ว',here:'QR ของคุณจะแสดงที่นี่',slow:'QR ใช้เวลานานเกินไป',
+ imgBad:'อ่านรูปไม่ได้ ลองใช้ PNG หรือ JPG',readyT:'QR ของคุณพร้อมแล้ว',shareB:'บันทึก / แชร์',hold:'หรือกดค้างที่รูป แล้วเลือก "บันทึกรูปภาพ"',fileB:'ดาวน์โหลดไฟล์',closeB:'ปิด',saved:'บันทึกแล้ว:',cancel:'ยกเลิกการดาวน์โหลด',noDl:'ดาวน์โหลดที่นี่ไม่ได้',dled:'ดาวน์โหลดแล้ว:',first:'ใส่ไอดี LINE ก่อน',copied:'คัดลอกลิงก์แล้ว',here:'QR ของคุณจะแสดงที่นี่',slow:'QR ใช้เวลานานเกินไป',
  cats:{manga:'มังงะและอนิเมะ',animal:'สัตว์',pays:'ประเทศ',cute:'น่ารัก',cyber:'ไซเบอร์และอนาคต',jeux:'วิดีโอเกม',bouffe:'อาหาร',voitures:'รถยนต์',sport:'กีฬา',voyage:'ท่องเที่ยว',classic:'คลาสสิก'}},
 ko:{h1:'나만의 LINE QR, <em>내 스타일로</em>',tag:'64가지 테마 중 하나를 고르고, 로고를 넣고, 다운로드하세요. 무료, 광고 없음, 만료 없음.',p1:'평생 무료',p2:'광고 없음',p3:'100% 브라우저에서',
  s1:'내 LINE',mId:'ID가 있어요',mImg:'LINE QR이 있어요',idL:'LINE ID',idPh:'alexbear 또는 @myshop',idH:'개인 ID: 그대로 입력하세요. 공식 계정: @로 시작합니다.',imgL:'LINE QR 스크린샷 (프로필 → QR 코드)',imgH:'안의 링크를 읽은 뒤 꾸밀 수 있어요.',
@@ -366,7 +388,7 @@ ko:{h1:'나만의 LINE QR, <em>내 스타일로</em>',tag:'64가지 테마 중 �
  enter:'시작하려면 LINE ID를 입력하세요',dl:'고화질 PNG 다운로드',copy:'링크 복사',tune:'꾸미기',foot1:'만든 사람',foot2:'100% 로컬, 어떤 데이터도 전송되지 않아요 · 정적 QR은 만료되지 않아요 · LINE과 무관한 프로젝트입니다',
  link:'QR 링크:',notLine:'LINE 링크처럼 보이지 않지만 QR은 작동합니다.',checking:'확인 중…',ok:'스캔 가능: 테스트 통과',badLogo:'위험: 로고 크기를 줄이세요',badCt:'위험: QR 색상과 배경의 대비를 높이세요',
  err:'오류:',errEnd:'로고를 삭제하거나 다시 시도하세요.',reading:'읽는 중…',noQr:'QR을 찾지 못했어요. QR 전체가 보이는 선명한 스크린샷을 사용하세요.',qrLine:'LINE QR을 읽었어요. 이제 꾸며보세요!',qrNot:'QR을 읽었지만 LINE 링크가 아니에요.',
- imgBad:'이미지를 읽을 수 없어요: PNG나 JPG를 사용하세요',saved:'저장됨:',cancel:'다운로드 취소됨',noDl:'여기서는 다운로드할 수 없어요',dled:'다운로드됨:',first:'먼저 LINE ID를 입력하세요',copied:'링크 복사됨',here:'여기에 QR이 표시됩니다',slow:'QR 생성이 너무 오래 걸려요',
+ imgBad:'이미지를 읽을 수 없어요: PNG나 JPG를 사용하세요',readyT:'QR이 준비됐어요',shareB:'저장 / 공유',hold:'또는 이미지를 길게 누른 뒤 "이미지 저장"을 누르세요.',fileB:'파일 다운로드',closeB:'닫기',saved:'저장됨:',cancel:'다운로드 취소됨',noDl:'여기서는 다운로드할 수 없어요',dled:'다운로드됨:',first:'먼저 LINE ID를 입력하세요',copied:'링크 복사됨',here:'여기에 QR이 표시됩니다',slow:'QR 생성이 너무 오래 걸려요',
  cats:{manga:'만화 & 애니',animal:'동물',pays:'국가',cute:'귀여움',cyber:'사이버 & 미래',jeux:'비디오 게임',bouffe:'음식',voitures:'자동차',sport:'스포츠',voyage:'여행',classic:'클래식'}},
 fr:{h1:'Ton QR LINE, <em>à ton image</em>',tag:'Choisis parmi 64 thèmes, ajoute ton logo, télécharge. Gratuit, sans pub, il n\'expire jamais.',p1:'Gratuit à vie',p2:'Sans pub',p3:'100 % dans ton navigateur',
  s1:'Ton LINE',mId:'J\'ai mon ID',mImg:'J\'ai mon QR LINE',idL:'ID LINE',idPh:'alexbear ou @moncompte',idH:'ID perso : tape-le tel quel. Compte officiel : il commence par @.',imgL:'Capture de ton QR LINE (Mon profil → QR code)',imgH:'On lit le lien dedans, puis tu le customises.',
@@ -376,7 +398,7 @@ fr:{h1:'Ton QR LINE, <em>à ton image</em>',tag:'Choisis parmi 64 thèmes, ajout
  enter:'Entre ton ID LINE pour commencer',dl:'Télécharger PNG HD',copy:'Copier le lien',tune:'Personnaliser',foot1:'Fait par',foot2:'100 % local, rien n\'est envoyé nulle part · QR statiques, ils ne meurent jamais · Non affilié à LINE',
  link:'Lien du QR :',notLine:'Ce lien ne ressemble pas à un lien LINE, mais le QR marchera quand même.',checking:'Vérification…',ok:'Scannable : testé et validé',badLogo:'Risqué : réduis la taille du logo',badCt:'Risqué : mets plus de contraste entre la couleur du QR et le fond',
  err:'Erreur :',errEnd:'Retire le logo ou réessaie.',reading:'Lecture…',noQr:'Aucun QR trouvé. Essaie une capture plus nette, avec le QR entier.',qrLine:'QR LINE lu, à toi de le customiser !',qrNot:'QR lu, mais ce n\'est pas un lien LINE.',
- imgBad:'Image illisible : essaie un PNG ou un JPG',saved:'Enregistré :',cancel:'Téléchargement annulé',noDl:'Téléchargement impossible ici',dled:'Téléchargé :',first:'Entre d\'abord ton ID LINE',copied:'Lien copié',here:'Ton QR apparaît ici',slow:'le QR met trop de temps',
+ imgBad:'Image illisible : essaie un PNG ou un JPG',readyT:'Ton QR est prêt',shareB:'Enregistrer / Partager',hold:"Ou appuie longuement sur l'image, puis « Enregistrer l'image ».",fileB:'Télécharger le fichier',closeB:'Fermer',saved:'Enregistré :',cancel:'Téléchargement annulé',noDl:'Téléchargement impossible ici',dled:'Téléchargé :',first:'Entre d\'abord ton ID LINE',copied:'Lien copié',here:'Ton QR apparaît ici',slow:'le QR met trop de temps',
  cats:{manga:'Manga & anime',animal:'Animaux',pays:'Pays',cute:'Cute',cyber:'Cyber & futur',jeux:'Jeux vidéo',bouffe:'Bouffe',voitures:'Voitures',sport:'Sport',voyage:'Voyage',classic:'Classique'}}
 };
 /* noms des thèmes : anglais pour EN/TH/KO, français (champ n) pour FR */
@@ -396,7 +418,7 @@ const store={get(){try{const v=JSON.parse(localStorage.getItem('lineqr4'));if(v)
 
 function catChips(){$('cats').innerHTML=CATS.map(([k])=>`<button type="button" class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(t('cats')[k]||k)}</button>`).join('')}
 const thumbs={},bgs={};
-const bgImg=s=>bgs[s.k]||(bgs[s.k]=loadImg(s.img).catch(()=>null));
+const bgImg=s=>bgs[s.k]||(bgs[s.k]=loadImg(s.img).catch(()=>{delete bgs[s.k];return null}));
 function thumb(s){if(s.img)return s.img;if(thumbs[s.k])return thumbs[s.k];const c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d');x.scale(240/W0,240/W0);seed=7;s.bg(x);x.setTransform(1,0,0,1,0,0);x.fillStyle=s.qr.bg;R(x,58,58,124,124,16);x.fill();x.fillStyle=s.qr.c1;[[70,70],[146,70],[70,146]].forEach(([a,b])=>{x.fillRect(a,b,24,24)});x.fillStyle=s.qr.c2;for(let i=0;i<6;i++)for(let j=0;j<6;j++)if((i*7+j*3)%4)x.fillRect(102+i*12,102+j*12,8,8);return thumbs[s.k]=c.toDataURL('image/png')}
 function showCat(k){cat=k;press('cats','cat',k);if($('cats').querySelector(`[data-cat="${k}"]`))$('cats').querySelector(`[data-cat="${k}"]`).scrollIntoView({block:'nearest',inline:'nearest'});$('skins').innerHTML=SKINS.filter(s=>s.cat===k).map(s=>`<button type="button" class="skin" data-k="${s.k}" aria-pressed="${s===skin}" style="background-image:url(${thumb(s)})"><b>${esc(tname(s))}</b></button>`).join('')}
 
@@ -473,7 +495,17 @@ async function save(name,blob){
   if(dl){try{await dl.save({filename:name,data:blob});toast(t('saved')+' '+name)}catch(e){toast(t(e&&e.code==='declined'?'cancel':'noDl'))}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(t('dled')+' '+name);
 }
-$('dl').onclick=async()=>{if(!link)return toast(t('first'));while(busy)await new Promise(r=>setTimeout(r,50));busy=true;try{await draw(2048);save(`line-qr-${skin.k}.png`,await canvasBlob())}catch(e){toast(t('err')+' '+(e&&e.message||e))}finally{busy=false}render()};
+/* téléphone : le lien <a download> est souvent bloqué (navigateur intégré de LINE, Instagram…, Safari après un calcul long).
+   On affiche l'image : bouton Enregistrer/Partager (menu natif → Photos), appui long, ou fichier. */
+const isPhone=()=>matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+let sheetFile=null;
+function openSheet(name,blob,url){sheetFile=new File([blob],name,{type:'image/png'});$('sheetImg').src=url;const a=$('fileBtn');a.href=url;a.download=name;const can=!!(navigator.canShare&&navigator.canShare({files:[sheetFile]}));$('shareBtn').hidden=!can;a.classList.toggle('main',!can);$('sheet').hidden=false;$('closeBtn').focus()}
+function closeSheet(){$('sheet').hidden=true;$('sheetImg').removeAttribute('src');$('fileBtn').removeAttribute('href');sheetFile=null;$('dl').focus()}
+$('shareBtn').onclick=async()=>{if(!sheetFile)return;try{await navigator.share({files:[sheetFile]})}catch(e){if(e&&e.name!=='AbortError')toast(t('noDl'))}};
+$('closeBtn').onclick=closeSheet;
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
+$('dl').onclick=async()=>{if(!link)return toast(t('first'));while(busy)await new Promise(r=>setTimeout(r,50));busy=true;try{await draw(2048);const name=`line-qr-${skin.k}.png`,blob=await canvasBlob();if(isPhone()&&!window.claude)openSheet(name,blob,$('out').toDataURL('image/png'));else save(name,blob)}catch(e){toast(t('err')+' '+(e&&e.message||e))}finally{busy=false}render()};
 $('copy').onclick=async()=>{if(!link)return;try{await navigator.clipboard.writeText(link);toast(t('copied'))}catch(e){toast(link)}};
 
 
