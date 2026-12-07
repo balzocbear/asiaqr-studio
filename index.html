@@ -41,7 +41,7 @@ d.style.setProperty('--wave-l',wave('#f6f4ef','#8a6d3b',.22));d.style.setPropert
    LAYOUT: barre d'onglets en haut ; formulaire + thèmes à gauche, aperçu sticky à droite ; mobile : aperçu en haut, barre de téléchargement en bas */
 :root{
  --bg:#f6f4ef;--bg2:#efebe2;--card:#fffefb;--soft:#f4f1ea;--line:#e5dfd2;--line2:#d6cebd;--ink:#1c1d22;--ink2:#3b3c44;--mute:#686670;
- --sun:#e0473a;--gold:#b88a3e;--okc:#0f8a4a;--okbg:#e8f6ee;--warnc:#a85b00;--warnbg:#fdf1e1;--errc:#c42b1c;
+ --sun:#2F7CF6;--gold:#b88a3e;--okc:#0f8a4a;--okbg:#e8f6ee;--warnc:#a85b00;--warnbg:#fdf1e1;--errc:#c42b1c;
  --shadow:0 1px 2px #2a22140a,0 6px 22px #2a22140f;--shadow2:0 2px 6px #2a221412,0 18px 50px #2a22141f;
  --acc:#06C755;--accBtn:#06833F;--onAcc:#fff;--accTint:#06C7551f;
  --wave:var(--wave-l);
@@ -49,7 +49,7 @@ d.style.setProperty('--wave-l',wave('#f6f4ef','#8a6d3b',.22));d.style.setPropert
  --r:22px;color-scheme:light}
 [data-theme=dark]{
  --bg:#101116;--bg2:#14151b;--card:#1a1b22;--soft:#22242d;--line:#2b2d37;--line2:#3a3d4a;--ink:#eeebe4;--ink2:#cfccc5;--mute:#a5a3ad;
- --sun:#ff6a5c;--gold:#d8b46e;--okc:#4fd68c;--okbg:#14301f;--warnc:#ffb35c;--warnbg:#33240f;--errc:#ff7b6e;
+ --sun:#6BA6FF;--gold:#d8b46e;--okc:#4fd68c;--okbg:#14301f;--warnc:#ffb35c;--warnbg:#33240f;--errc:#ff7b6e;
  --shadow:0 1px 2px #0006,0 8px 26px #0005;--shadow2:0 2px 8px #0007,0 20px 60px #0008;
  --wave:var(--wave-d);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -90,7 +90,7 @@ a{color:inherit}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
 .eyebrow i{width:18px;height:2px;background:var(--sun);border-radius:2px}
 .hero h1{font-size:clamp(30px,5vw,54px);font-weight:800;max-width:17ch}
-.hero h1 em{display:inline-block;font-style:normal;background:linear-gradient(100deg,var(--sun),#e8873a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{display:inline-block;font-style:normal;background:linear-gradient(100deg,var(--sun),#38B6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{margin:14px 0 0;color:var(--ink2);max-width:60ch;font-size:clamp(15px,1.6vw,18px)}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--ink2);box-shadow:var(--shadow)}
@@ -262,7 +262,7 @@ footer .fine{flex-basis:100%;font-size:12.5px}
 
 <header class="top"><div class="topin">
   <a class="brand" href="#" aria-label="AsiaQR Studio">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="14" fill="#1c1d22"/><g fill="none" stroke="#fffefb" stroke-width="3"><rect x="9.5" y="9.5" width="11" height="11" rx="3.2"/><rect x="27.5" y="9.5" width="11" height="11" rx="3.2"/><rect x="9.5" y="27.5" width="11" height="11" rx="3.2"/></g><rect x="13.5" y="13.5" width="3" height="3" rx="1" fill="#fffefb"/><rect x="31.5" y="13.5" width="3" height="3" rx="1" fill="#fffefb"/><rect x="13.5" y="31.5" width="3" height="3" rx="1" fill="#fffefb"/><circle cx="33" cy="33" r="6.5" fill="#e0473a"/><path d="M25.5 40.5c2.2-2.6 4.6-3.6 7.5-3.6s5.3 1 7.5 3.6" fill="none" stroke="#d8b46e" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <svg aria-hidden="true" viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="1" y="1" width="46" height="46" rx="14" fill="#2F7CF6" shape-rendering="geometricPrecision"/><rect x="6.90" y="10.75" width="8.60" height="2.90" fill="#ffffff"/><rect x="32.55" y="10.75" width="8.60" height="2.90" fill="#ffffff"/><rect x="4.05" y="13.60" width="5.75" height="2.90" fill="#ffffff"/><rect x="9.75" y="13.60" width="2.90" height="2.90" fill="#cfe2ff"/><rect x="12.60" y="13.60" width="5.75" height="2.90" fill="#ffffff"/><rect x="29.70" y="13.60" width="5.75" height="2.90" fill="#ffffff"/><rect x="35.40" y="13.60" width="2.90" height="2.90" fill="#cfe2ff"/><rect x="38.25" y="13.60" width="5.75" height="2.90" fill="#ffffff"/><rect x="4.05" y="16.45" width="39.95" height="2.90" fill="#ffffff"/><rect x="4.05" y="19.30" width="39.95" height="2.90" fill="#ffffff"/><rect x="4.05" y="22.15" width="5.75" height="2.90" fill="#ffffff"/><rect x="9.75" y="22.15" width="5.75" height="2.90" fill="#0f2a5c"/><rect x="15.45" y="22.15" width="17.15" height="2.90" fill="#ffffff"/><rect x="32.55" y="22.15" width="5.75" height="2.90" fill="#0f2a5c"/><rect x="38.25" y="22.15" width="5.75" height="2.90" fill="#ffffff"/><rect x="4.05" y="25.00" width="5.75" height="2.90" fill="#ffffff"/><rect x="9.75" y="25.00" width="5.75" height="2.90" fill="#0f2a5c"/><rect x="15.45" y="25.00" width="17.15" height="2.90" fill="#ffffff"/><rect x="32.55" y="25.00" width="5.75" height="2.90" fill="#0f2a5c"/><rect x="38.25" y="25.00" width="5.75" height="2.90" fill="#ffffff"/><rect x="4.05" y="27.85" width="14.30" height="2.90" fill="#ffffff"/><rect x="18.30" y="27.85" width="11.45" height="2.90" fill="#cfe2ff"/><rect x="29.70" y="27.85" width="14.30" height="2.90" fill="#ffffff"/><rect x="4.05" y="30.70" width="11.45" height="2.90" fill="#ffffff"/><rect x="15.45" y="30.70" width="5.75" height="2.90" fill="#cfe2ff"/><rect x="21.15" y="30.70" width="5.75" height="2.90" fill="#0f2a5c"/><rect x="26.85" y="30.70" width="5.75" height="2.90" fill="#cfe2ff"/><rect x="32.55" y="30.70" width="11.45" height="2.90" fill="#ffffff"/><rect x="6.90" y="33.55" width="11.45" height="2.90" fill="#ffffff"/><rect x="18.30" y="33.55" width="11.45" height="2.90" fill="#cfe2ff"/><rect x="29.70" y="33.55" width="11.45" height="2.90" fill="#ffffff"/><rect x="9.75" y="36.40" width="28.55" height="2.90" fill="#ffffff"/></svg>
     <span>AsiaQR <small>Studio</small></span>
   </a>
   <div class="tools">
