@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AsiaQR Studio — Free styled QR codes for LINE, PromptPay, Wi-Fi & Google</title>
-<meta name="description" content="Free styled QR codes for LINE, PromptPay, Wi-Fi, Google Maps and Google reviews — 64 illustrated themes, no ads, no sign-up, never expire. 100% in your browser.">
+<meta name="description" content="Free styled QR codes for LINE, PromptPay, Wi-Fi, Google Maps and Google reviews — 67 illustrated themes, no ads, no sign-up, never expire. 100% in your browser.">
 <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101116" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AsiaQR Studio">
 <meta property="og:title" content="AsiaQR Studio — Free styled QR codes for LINE, PromptPay, Wi-Fi & Google">
-<meta property="og:description" content="QR codes for LINE, PromptPay, Wi-Fi, Google Maps and Google reviews with 64 illustrated themes. Free, no ads, never expire.">
+<meta property="og:description" content="QR codes for LINE, PromptPay, Wi-Fi, Google Maps and Google reviews with 67 illustrated themes. Free, no ads, never expire.">
 <meta property="og:url" content="https://balzocbear.github.io/asiaqr-studio/">
 <meta property="og:image" content="https://balzocbear.github.io/asiaqr-studio/og.png">
 <meta property="og:image:width" content="1200">
@@ -162,6 +162,15 @@ input[type=range]{width:100%;accent-color:var(--accBtn);min-height:32px}
 .cats{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:14px -2px 10px;scrollbar-width:thin}
 .cats .chip{flex:none;scroll-snap-align:start;min-height:40px;border-radius:999px;font-size:14px}
 @media(min-width:901px){.cats{flex-wrap:wrap;overflow:visible}}
+.lucky{margin-top:18px;padding:14px 16px;border:1px dashed var(--line2);border-radius:18px;background:var(--soft)}
+.lk-h{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.lk-h small{color:var(--mute);font-size:13.5px}
+.lk-row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.lk{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px;border:1px solid transparent;border-radius:14px;background:transparent;cursor:pointer;font:inherit;color:var(--ink2);font-size:12.5px;font-weight:700;line-height:1.2;transition:background-color .15s,border-color .15s}
+.lk:hover{background:var(--card)}.lk i{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px #0001,0 2px 6px #0002}
+.lk em{font-style:normal;font-weight:600;color:var(--mute);font-size:11.5px}
+.lk.today{border-color:var(--line2);background:var(--card)}.lk.today i{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--c)}
+.lk[aria-pressed=true]{border-color:var(--ink)}
+@media(max-width:520px){.lk i{width:24px;height:24px}.lk{font-size:11.5px}.lk em{display:none}}
 .skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .skin{aspect-ratio:1;border-radius:18px;border:0;cursor:pointer;padding:0;position:relative;overflow:hidden;background:#000 center/cover;transition:transform .2s,box-shadow .2s;box-shadow:0 1px 3px #0002}
 .skin:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0003}
@@ -385,6 +394,10 @@ footer .fine{flex-basis:100%;font-size:12.5px}
     <h2><span class="num">2</span><span data-i="s2">Your theme</span></h2>
     <div class="seg cats" id="cats"></div>
     <div class="skins" id="skins"></div>
+    <div class="lucky" id="lucky">
+      <div class="lk-h"><b id="lkTitle" data-i="lkT">Thai lucky colour of the day</b><small data-i="lkH">In Thailand every day has its own lucky colour. Tap a day to paint your QR in it.</small></div>
+      <div class="lk-row" id="lkRow" role="group" aria-labelledby="lkTitle"></div>
+    </div>
   </section>
 
   <details class="card" id="adv">
@@ -433,7 +446,7 @@ footer .fine{flex-basis:100%;font-size:12.5px}
   <h2 id="howT" data-i="howT">How it works</h2>
   <ol class="steps">
     <li><h3 data-i="st1">Pick a QR type</h3><p data-i="sd1">LINE, PromptPay, Wi-Fi, Maps or reviews: fill in one short form.</p></li>
-    <li><h3 data-i="st2">Make it yours</h3><p data-i="sd2">Choose one of 64 themes, colours and shapes, and add your logo if you like.</p></li>
+    <li><h3 data-i="st2">Make it yours</h3><p data-i="sd2">Choose one of 67 themes, colours and shapes, and add your logo if you like.</p></li>
     <li><h3 data-i="st3">Download &amp; print</h3><p data-i="sd3">Get an HD PNG, already tested as scannable, ready for menus, tables and posters.</p></li>
   </ol>
 </section>
@@ -626,13 +639,16 @@ const SKINS=[
  I('suisse','pays','Suisse',q('#b91c1c','#7f1d1d','#ffffff','rounded','extra-rounded')),
  I('jungle-cascade','voyage','Jungle',q('#14532d','#9d174d','#ffffff','rounded','extra-rounded')),
  I('kawaii','cute','Kawaii',q('#7c3aed','#db2777','#ffffff','extra-rounded','extra-rounded')),
+ I('esprits-foret','manga','Esprits de la forêt',q('#14532d','#6d28d9','#ffffff','rounded','extra-rounded')),
+ I('donjon-rpg','jeux','Donjon pixel',q('#3b0764','#9a3412','#fffaf0','square','square')),
+ I('ville-neon-thai','jeux','Néon pixel Bangkok',q('#4c1d95','#be185d','#ffffff','square','square')),
  T('line','classic','LINE classique',x=>{x.fillStyle='#06c755';x.fillRect(0,0,W0,W0)},q('#111111','#111111','#ffffff','rounded','extra-rounded')),
  T('noir','classic','Noir & blanc',x=>{x.fillStyle='#000';x.fillRect(0,0,W0,W0)},q('#000000','#000000','#ffffff','square','square')),
  T('gold','classic','Luxe or',x=>{grad(x,'#111','#3a2a05',1);M.sparks(x,['#f5d27a','#fff2c2','#b8892b'],380)},q('#1c1407','#8a6a1c','#fffaf0','classy-rounded','extra-rounded'))
 ];
 /* ---------- langues ---------- */
 const L={
-en:{langL:'Language',themeT:'Switch light / dark mode',typesL:'QR type',eyebrow:'LINE · PromptPay · Wi-Fi · Google',
+en:{lkT:'Thai lucky colour of the day',lkH:'In Thailand every day has its own lucky colour. Tap a day to paint your QR in it.',lkToday:'Today',lkC0:'Red',lkC1:'Yellow',lkC2:'Pink',lkC3:'Green',lkC4:'Orange',lkC5:'Sky blue',lkC6:'Purple',langL:'Language',themeT:'Switch light / dark mode',typesL:'QR type',eyebrow:'LINE · PromptPay · Wi-Fi · Google',
  h1:'Beautiful QR codes, <em>made for Asia</em>',tag:'Free styled QR codes for LINE, PromptPay, Wi-Fi, Google Maps and Google reviews — no ads, no sign-up, never expire.',p1:'Free forever',p2:'No ads',p3:'Never expires · nothing uploaded',
  tLine:'LINE',tPP:'PromptPay',tWifi:'Wi-Fi',tMaps:'Maps',tRev:'Review',
  fLine:'Your LINE',fPP:'PromptPay payment',fWifi:'Your Wi-Fi',fMaps:'Your place on Google Maps',fRev:'Your Google review link',
@@ -655,12 +671,12 @@ en:{langL:'Language',themeT:'Switch light / dark mode',typesL:'QR type',eyebrow:
  link:'Inside the QR:',notLine:"This doesn't look like a LINE link, but the QR will still work.",checking:'Checking…',ok:'Scannable: tested and approved',badLogo:'Risky: make the logo smaller',badCt:'Risky: add more contrast between the QR colour and the background',
  err:'Error:',errEnd:'Remove the logo or try again.',reading:'Reading…',noQr:'No QR found. Try a sharper screenshot showing the whole QR.',qrLine:'LINE QR read, now customise it!',qrNot:"QR read, but it isn't a LINE link.",
  imgBad:'Unreadable image: try a PNG or JPG',readyT:'Your QR is ready',shareB:'Save / Share',hold:'Or press and hold the image, then "Save image".',fileB:'Download file',closeB:'Close',saved:'Saved:',cancel:'Download cancelled',noDl:'Download not possible here',dled:'Downloaded:',first:'Fill in the form first',copied:'Copied',here:'Your QR appears here',
- howT:'How it works',st1:'Pick a QR type',sd1:'LINE, PromptPay, Wi-Fi, Maps or reviews: fill in one short form.',st2:'Make it yours',sd2:'Choose one of 64 themes, colours and shapes, and add your logo if you like.',st3:'Download & print',sd3:'Get an HD PNG, already tested as scannable, ready for menus, tables and posters.',
+ howT:'How it works',st1:'Pick a QR type',sd1:'LINE, PromptPay, Wi-Fi, Maps or reviews: fill in one short form.',st2:'Make it yours',sd2:'Choose one of 67 themes, colours and shapes, and add your logo if you like.',st3:'Download & print',sd3:'Get an HD PNG, already tested as scannable, ready for menus, tables and posters.',
  faqT:'Questions',q1:'Is it really free?',a1:'Yes. No ads, no account, no premium plan. It is a small open-source project made for local businesses.',q2:'Do the QR codes expire?',a2:'Never. Your information is written directly inside the QR code (a static QR), with no redirect server in between that could stop working or ask you to pay later.',q3:'Is my data uploaded?',a3:'No. Everything is generated in your browser. Your PromptPay number, Wi-Fi password and logo never leave your device.',q4:'Does PromptPay work with foreign apps?',a4:"No: PromptPay QR codes are for Thai bank apps (and some Thai e-wallets). Most foreign banking apps can't pay them, so keep another option for tourists.",
  made:'Made by Bear in Pattaya 🐻',star:'Star on GitHub',lic:'Free & open source (MIT)',disc:'Not affiliated with LINE, PromptPay or Google.',credits:'Built with qr-code-styling and jsQR.',
  cats:{manga:'Manga & anime',animal:'Animals',pays:'Countries',cute:'Cute',cyber:'Cyber & future',jeux:'Video games',bouffe:'Food',voitures:'Cars',sport:'Sport',voyage:'Travel',classic:'Classic'}},
 
-th:{langL:'ภาษา',themeT:'สลับโหมดสว่าง / มืด',typesL:'ประเภท QR',eyebrow:'LINE · พร้อมเพย์ · Wi-Fi · Google',
+th:{lkT:'สีมงคลประจำวัน',lkH:'แต่ละวันมีสีมงคลของตัวเอง แตะวันที่ต้องการ แล้ว QR จะเปลี่ยนเป็นสีนั้นทันที',lkToday:'วันนี้',lkC0:'สีแดง',lkC1:'สีเหลือง',lkC2:'สีชมพู',lkC3:'สีเขียว',lkC4:'สีส้ม',lkC5:'สีฟ้า',lkC6:'สีม่วง',langL:'ภาษา',themeT:'สลับโหมดสว่าง / มืด',typesL:'ประเภท QR',eyebrow:'LINE · พร้อมเพย์ · Wi-Fi · Google',
  h1:'QR โค้ดสวย ๆ <em>ทำมาเพื่อเอเชีย</em>',tag:'สร้าง QR สวย ๆ ฟรี สำหรับ LINE, พร้อมเพย์, Wi-Fi, Google Maps และรีวิว Google — ไม่มีโฆษณา ไม่ต้องสมัคร ไม่มีวันหมดอายุ',p1:'ฟรีตลอดไป',p2:'ไม่มีโฆษณา',p3:'ไม่หมดอายุ · ไม่อัปโหลดข้อมูล',
  tLine:'LINE',tPP:'พร้อมเพย์',tWifi:'Wi-Fi',tMaps:'แผนที่',tRev:'รีวิว',
  fLine:'LINE ของคุณ',fPP:'รับเงินพร้อมเพย์',fWifi:'Wi-Fi ของคุณ',fMaps:'ร้านของคุณบน Google Maps',fRev:'ลิงก์รีวิว Google ของคุณ',
@@ -683,12 +699,12 @@ th:{langL:'ภาษา',themeT:'สลับโหมดสว่าง / ม�
  link:'ข้อมูลใน QR:',notLine:'ลิงก์นี้ดูไม่เหมือนลิงก์ LINE แต่ QR ยังใช้งานได้',checking:'กำลังตรวจสอบ…',ok:'สแกนได้: ทดสอบแล้ว ผ่าน',badLogo:'เสี่ยง: ลดขนาดโลโก้ลง',badCt:'เสี่ยง: เพิ่มความต่างของสี QR กับพื้นหลัง',
  err:'ข้อผิดพลาด:',errEnd:'ลบโลโก้หรือลองใหม่อีกครั้ง',reading:'กำลังอ่าน…',noQr:'ไม่พบ QR ลองใช้ภาพที่ชัดกว่านี้และเห็น QR ทั้งหมด',qrLine:'อ่าน QR LINE แล้ว ปรับแต่งได้เลย!',qrNot:'อ่าน QR ได้ แต่ไม่ใช่ลิงก์ LINE',
  imgBad:'อ่านรูปไม่ได้ ลองใช้ PNG หรือ JPG',readyT:'QR ของคุณพร้อมแล้ว',shareB:'บันทึก / แชร์',hold:'หรือกดค้างที่รูป แล้วเลือก "บันทึกรูปภาพ"',fileB:'ดาวน์โหลดไฟล์',closeB:'ปิด',saved:'บันทึกแล้ว:',cancel:'ยกเลิกการดาวน์โหลด',noDl:'ดาวน์โหลดที่นี่ไม่ได้',dled:'ดาวน์โหลดแล้ว:',first:'กรอกข้อมูลก่อน',copied:'คัดลอกแล้ว',here:'QR ของคุณจะแสดงที่นี่',
- howT:'ใช้งานยังไง',st1:'เลือกประเภท QR',sd1:'LINE, พร้อมเพย์, Wi-Fi, แผนที่ หรือรีวิว กรอกฟอร์มสั้น ๆ แค่ช่องเดียว',st2:'แต่งให้เป็นสไตล์คุณ',sd2:'เลือกจาก 64 ธีม สี และรูปทรง ใส่โลโก้ร้านได้ตามชอบ',st3:'ดาวน์โหลดแล้วพิมพ์',sd3:'ได้ไฟล์ PNG คมชัด ทดสอบสแกนให้แล้ว พร้อมใช้กับเมนู โต๊ะ และโปสเตอร์',
+ howT:'ใช้งานยังไง',st1:'เลือกประเภท QR',sd1:'LINE, พร้อมเพย์, Wi-Fi, แผนที่ หรือรีวิว กรอกฟอร์มสั้น ๆ แค่ช่องเดียว',st2:'แต่งให้เป็นสไตล์คุณ',sd2:'เลือกจาก 67 ธีม สี และรูปทรง ใส่โลโก้ร้านได้ตามชอบ',st3:'ดาวน์โหลดแล้วพิมพ์',sd3:'ได้ไฟล์ PNG คมชัด ทดสอบสแกนให้แล้ว พร้อมใช้กับเมนู โต๊ะ และโปสเตอร์',
  faqT:'คำถามที่พบบ่อย',q1:'ฟรีจริงไหม?',a1:'ฟรีจริง ไม่มีโฆษณา ไม่ต้องสมัคร ไม่มีแพ็กเกจพรีเมียม เป็นโปรเจกต์โอเพนซอร์สเล็ก ๆ ที่ทำเพื่อร้านค้าในท้องถิ่น',q2:'QR โค้ดมีวันหมดอายุไหม?',a2:'ไม่มีเลย ข้อมูลถูกบันทึกไว้ใน QR โดยตรง (QR แบบคงที่) ไม่ผ่านเซิร์ฟเวอร์กลางที่อาจหยุดทำงานหรือเรียกเก็บเงินภายหลัง',q3:'ข้อมูลของฉันถูกอัปโหลดไหม?',a3:'ไม่ ทุกอย่างสร้างในเบราว์เซอร์ของคุณ เบอร์พร้อมเพย์ รหัส Wi-Fi และโลโก้ ไม่ออกจากเครื่องคุณเลย',q4:'พร้อมเพย์ใช้กับแอปต่างประเทศได้ไหม?',a4:'ไม่ได้ QR พร้อมเพย์ใช้ได้กับแอปธนาคารไทย (และ e-Wallet ไทยบางเจ้า) แอปธนาคารต่างประเทศส่วนใหญ่จ่ายไม่ได้ ควรมีช่องทางอื่นไว้สำหรับนักท่องเที่ยว',
  made:'สร้างโดย Bear ที่พัทยา 🐻',star:'กดดาวบน GitHub',lic:'ฟรีและโอเพนซอร์ส (MIT)',disc:'ไม่มีส่วนเกี่ยวข้องกับ LINE, พร้อมเพย์ หรือ Google',credits:'สร้างด้วย qr-code-styling และ jsQR',
  cats:{manga:'มังงะและอนิเมะ',animal:'สัตว์',pays:'ประเทศ',cute:'น่ารัก',cyber:'ไซเบอร์และอนาคต',jeux:'วิดีโอเกม',bouffe:'อาหาร',voitures:'รถยนต์',sport:'กีฬา',voyage:'ท่องเที่ยว',classic:'คลาสสิก'}},
 
-ko:{langL:'언어',themeT:'라이트 / 다크 모드 전환',typesL:'QR 종류',eyebrow:'LINE · PromptPay · Wi-Fi · Google',
+ko:{lkT:'태국의 오늘의 행운 색',lkH:'태국에서는 요일마다 행운의 색이 있어요. 요일을 누르면 QR이 그 색으로 바뀌어요.',lkToday:'오늘',lkC0:'빨강',lkC1:'노랑',lkC2:'분홍',lkC3:'초록',lkC4:'주황',lkC5:'하늘색',lkC6:'보라',langL:'언어',themeT:'라이트 / 다크 모드 전환',typesL:'QR 종류',eyebrow:'LINE · PromptPay · Wi-Fi · Google',
  h1:'아시아를 위한 <em>예쁜 QR 코드</em>',tag:'LINE, PromptPay, Wi-Fi, Google 지도, Google 리뷰용 QR 코드를 예쁘게, 무료로 — 광고 없음, 가입 없음, 만료 없음.',p1:'평생 무료',p2:'광고 없음',p3:'만료 없음 · 업로드 없음',
  tLine:'LINE',tPP:'PromptPay',tWifi:'Wi-Fi',tMaps:'지도',tRev:'리뷰',
  fLine:'내 LINE',fPP:'PromptPay 결제',fWifi:'내 Wi-Fi',fMaps:'Google 지도 속 내 가게',fRev:'내 Google 리뷰 링크',
@@ -711,12 +727,12 @@ ko:{langL:'언어',themeT:'라이트 / 다크 모드 전환',typesL:'QR 종류',
  link:'QR 내용:',notLine:'LINE 링크처럼 보이지 않지만 QR은 작동합니다.',checking:'확인 중…',ok:'스캔 가능: 테스트 통과',badLogo:'위험: 로고 크기를 줄이세요',badCt:'위험: QR 색상과 배경의 대비를 높이세요',
  err:'오류:',errEnd:'로고를 삭제하거나 다시 시도하세요.',reading:'읽는 중…',noQr:'QR을 찾지 못했어요. QR 전체가 보이는 선명한 스크린샷을 사용하세요.',qrLine:'LINE QR을 읽었어요. 이제 꾸며보세요!',qrNot:'QR을 읽었지만 LINE 링크가 아니에요.',
  imgBad:'이미지를 읽을 수 없어요: PNG나 JPG를 사용하세요',readyT:'QR이 준비됐어요',shareB:'저장 / 공유',hold:'또는 이미지를 길게 누른 뒤 "이미지 저장"을 누르세요.',fileB:'파일 다운로드',closeB:'닫기',saved:'저장됨:',cancel:'다운로드 취소됨',noDl:'여기서는 다운로드할 수 없어요',dled:'다운로드됨:',first:'먼저 내용을 입력하세요',copied:'복사됨',here:'여기에 QR이 표시됩니다',
- howT:'이용 방법',st1:'QR 종류 고르기',sd1:'LINE, PromptPay, Wi-Fi, 지도, 리뷰 중 하나를 고르고 짧은 양식만 채우세요.',st2:'나만의 스타일로',sd2:'64가지 테마와 색상, 모양을 고르고 원하면 로고도 넣으세요.',st3:'다운로드 & 인쇄',sd3:'스캔 테스트를 마친 고화질 PNG로 메뉴판, 테이블, 포스터에 바로 쓰세요.',
+ howT:'이용 방법',st1:'QR 종류 고르기',sd1:'LINE, PromptPay, Wi-Fi, 지도, 리뷰 중 하나를 고르고 짧은 양식만 채우세요.',st2:'나만의 스타일로',sd2:'67가지 테마와 색상, 모양을 고르고 원하면 로고도 넣으세요.',st3:'다운로드 & 인쇄',sd3:'스캔 테스트를 마친 고화질 PNG로 메뉴판, 테이블, 포스터에 바로 쓰세요.',
  faqT:'자주 묻는 질문',q1:'정말 무료인가요?',a1:'네. 광고도, 회원가입도, 유료 플랜도 없어요. 동네 가게를 위해 만든 작은 오픈소스 프로젝트예요.',q2:'QR 코드가 만료되나요?',a2:'절대 만료되지 않아요. 정보가 QR 코드 안에 직접 담기는 정적 QR이라, 중간에 멈추거나 나중에 돈을 요구할 리디렉션 서버가 없어요.',q3:'내 데이터가 업로드되나요?',a3:'아니요. 모든 것이 브라우저 안에서 만들어져요. PromptPay 번호, Wi-Fi 비밀번호, 로고는 기기 밖으로 나가지 않아요.',q4:'PromptPay는 해외 앱에서도 되나요?',a4:'아니요. PromptPay QR은 태국 은행 앱(및 일부 태국 e-Wallet) 전용이에요. 대부분의 해외 은행 앱으로는 결제할 수 없으니 관광객을 위한 다른 결제 수단도 준비하세요.',
  made:'파타야에서 Bear가 만들었어요 🐻',star:'GitHub에서 별 주기',lic:'무료 오픈소스 (MIT)',disc:'LINE, PromptPay, Google과 무관한 프로젝트입니다.',credits:'qr-code-styling과 jsQR로 만들었어요.',
  cats:{manga:'만화 & 애니',animal:'동물',pays:'국가',cute:'귀여움',cyber:'사이버 & 미래',jeux:'비디오 게임',bouffe:'음식',voitures:'자동차',sport:'스포츠',voyage:'여행',classic:'클래식'}},
 
-fr:{langL:'Langue',themeT:'Passer en mode clair / sombre',typesL:'Type de QR',eyebrow:'LINE · PromptPay · Wi-Fi · Google',
+fr:{lkT:'Couleur porte-bonheur thaïe du jour',lkH:'En Thaïlande, chaque jour a sa couleur porte-bonheur. Touche un jour pour en colorer ton QR.',lkToday:'Aujourd’hui',lkC0:'Rouge',lkC1:'Jaune',lkC2:'Rose',lkC3:'Vert',lkC4:'Orange',lkC5:'Bleu ciel',lkC6:'Violet',langL:'Langue',themeT:'Passer en mode clair / sombre',typesL:'Type de QR',eyebrow:'LINE · PromptPay · Wi-Fi · Google',
  h1:'De beaux QR codes, <em>pensés pour l\'Asie</em>',tag:'Des QR codes stylés et gratuits pour LINE, PromptPay, le Wi-Fi, Google Maps et les avis Google — sans pub, sans inscription, ils n\'expirent jamais.',p1:'Gratuit à vie',p2:'Sans pub',p3:'N\'expire jamais · rien n\'est envoyé',
  tLine:'LINE',tPP:'PromptPay',tWifi:'Wi-Fi',tMaps:'Maps',tRev:'Avis',
  fLine:'Ton LINE',fPP:'Paiement PromptPay',fWifi:'Ton Wi-Fi',fMaps:'Ton adresse sur Google Maps',fRev:'Ton lien d\'avis Google',
@@ -739,13 +755,13 @@ fr:{langL:'Langue',themeT:'Passer en mode clair / sombre',typesL:'Type de QR',ey
  link:'Dans le QR :',notLine:'Ce lien ne ressemble pas à un lien LINE, mais le QR marchera quand même.',checking:'Vérification…',ok:'Scannable : testé et validé',badLogo:'Risqué : réduis la taille du logo',badCt:'Risqué : mets plus de contraste entre la couleur du QR et le fond',
  err:'Erreur :',errEnd:'Retire le logo ou réessaie.',reading:'Lecture…',noQr:'Aucun QR trouvé. Essaie une capture plus nette, avec le QR entier.',qrLine:'QR LINE lu, à toi de le customiser !',qrNot:'QR lu, mais ce n\'est pas un lien LINE.',
  imgBad:'Image illisible : essaie un PNG ou un JPG',readyT:'Ton QR est prêt',shareB:'Enregistrer / Partager',hold:"Ou appuie longuement sur l'image, puis « Enregistrer l'image ».",fileB:'Télécharger le fichier',closeB:'Fermer',saved:'Enregistré :',cancel:'Téléchargement annulé',noDl:'Téléchargement impossible ici',dled:'Téléchargé :',first:'Remplis d\'abord le formulaire',copied:'Copié',here:'Ton QR apparaît ici',
- howT:'Comment ça marche',st1:'Choisis un type de QR',sd1:'LINE, PromptPay, Wi-Fi, Maps ou avis : un petit formulaire à remplir.',st2:'Mets-le à ton image',sd2:'Choisis parmi 64 thèmes, couleurs et formes, et ajoute ton logo si tu veux.',st3:'Télécharge et imprime',sd3:'Un PNG HD déjà testé au scan, prêt pour tes menus, tables et affiches.',
+ howT:'Comment ça marche',st1:'Choisis un type de QR',sd1:'LINE, PromptPay, Wi-Fi, Maps ou avis : un petit formulaire à remplir.',st2:'Mets-le à ton image',sd2:'Choisis parmi 67 thèmes, couleurs et formes, et ajoute ton logo si tu veux.',st3:'Télécharge et imprime',sd3:'Un PNG HD déjà testé au scan, prêt pour tes menus, tables et affiches.',
  faqT:'Questions',q1:'C\'est vraiment gratuit ?',a1:'Oui. Pas de pub, pas de compte, pas d\'offre premium. C\'est un petit projet open source fait pour les commerces du coin.',q2:'Les QR codes expirent-ils ?',a2:'Jamais. Tes infos sont écrites directement dans le QR (QR statique), sans serveur de redirection au milieu qui pourrait tomber en panne ou te faire payer plus tard.',q3:'Mes données sont-elles envoyées ?',a3:'Non. Tout est généré dans ton navigateur. Ton numéro PromptPay, ton mot de passe Wi-Fi et ton logo ne quittent jamais ton appareil.',q4:'PromptPay marche avec les applis étrangères ?',a4:'Non : les QR PromptPay sont faits pour les applis bancaires thaïes (et quelques e-wallets thaïs). La plupart des applis bancaires étrangères ne peuvent pas les payer, garde une autre solution pour les touristes.',
  made:'Fait par Bear à Pattaya 🐻',star:'Une étoile sur GitHub',lic:'Gratuit et open source (MIT)',disc:'Non affilié à LINE, PromptPay ou Google.',credits:'Fait avec qr-code-styling et jsQR.',
  cats:{manga:'Manga & anime',animal:'Animaux',pays:'Pays',cute:'Cute',cyber:'Cyber & futur',jeux:'Jeux vidéo',bouffe:'Bouffe',voitures:'Voitures',sport:'Sport',voyage:'Voyage',classic:'Classique'}}
 };
 /* noms des thèmes : anglais pour EN/TH/KO, français (champ n) pour FR */
-const EN_NAMES={'shonen-action':'Shōnen','shojo-romance':'Shōjo romance','manga-horreur':'Horror manga','mecha-robot':'Mecha','retro-90s-anime':'Retro 90s','samourai-ukiyo-e':'Samurai','yokai-festival':'Yokai festival',
+const EN_NAMES={'esprits-foret':'Forest spirits','donjon-rpg':'Pixel dungeon','ville-neon-thai':'Pixel Bangkok neon','shonen-action':'Shōnen','shojo-romance':'Shōjo romance','manga-horreur':'Horror manga','mecha-robot':'Mecha','retro-90s-anime':'Retro 90s','samourai-ukiyo-e':'Samurai','yokai-festival':'Yokai festival',
  'requin-ocean':'Shark','chat':'Cat','chien':'Dog','ours':'Bear','lion':'Lion','tigre':'Tiger','leopard':'Leopard','perroquets':'Parrots','elephant-thai':'Thai elephant','panda':'Panda',
  'thailande':'Thailand','coree':'Korea','chine':'China','japon':'Japan','italie':'Italy','espagne':'Spain','bresil':'Brazil','argentine':'Argentina','suisse':'Switzerland','france':'France',
  'licorne':'Unicorn','coeurs':'Hearts','bonbon':'Candy','nuage':'Clouds','kawaii':'Kawaii','neon-cheat-code':'Neon cheat code','gaming-setup-rgb':'RGB setup','street-food-thai':'Thai street food','desserts':'Desserts',
@@ -882,7 +898,7 @@ let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(render,150)};
 
 function press(box,attr,val){document.querySelectorAll(`#${box} [data-${attr}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val))}
 function setMode(m){mode=m;press('modes','m',m);$('m_id').hidden=m!=='id';$('m_img').hidden=m!=='img';later()}
-function applySkin(k,keep){skin=SKINS.find(s=>s.k===k)||SKINS[0];if(skin.cat!==cat)showCat(skin.cat);press('skins','k',skin.k);if(!keep){const s=skin.qr;$('c1').value=s.c1;$('c2').value=s.c2;$('gradOn').checked=s.c1!==s.c2;$('bgc').value=s.bg;$('dots').value=s.dots;$('corner').value=s.corner}swap=true;later()}
+function applySkin(k,keep){if(!keep&&typeof lkOn!=='undefined'&&lkOn>=0){lkOn=-1;luckyRow()}skin=SKINS.find(s=>s.k===k)||SKINS[0];if(skin.cat!==cat)showCat(skin.cat);press('skins','k',skin.k);if(!keep){const s=skin.qr;$('c1').value=s.c1;$('c2').value=s.c2;$('gradOn').checked=s.c1!==s.c2;$('bgc').value=s.bg;$('dots').value=s.dots;$('corner').value=s.corner}swap=true;later()}
 function applyAccent(){const T=TY[tab],dk=root.dataset.theme==='dark',s=root.style;s.setProperty('--acc',T.acc);s.setProperty('--accBtn',dk&&T.btnD||T.btn);s.setProperty('--onAcc',T.on);s.setProperty('--accTint',T.acc+'26')}
 function setTab(k,user){if(!TY[k])k='line';if(k!==tab)swap=true;tab=k;
   document.querySelectorAll('#tabs .tab').forEach(b=>{const on=b.dataset.t===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
@@ -953,15 +969,27 @@ function applyLang(l){lang=L[l]?l:'en';root.lang=lang;$('lang').value=lang;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(el.dataset.i==='h1')el.innerHTML=v;else el.textContent=v});
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
   document.querySelectorAll('[data-al]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.al)));
-  setPeek(peek);catChips();showCat(cat);press('skins','k',skin.k);
+  setPeek(peek);catChips();showCat(cat);press('skins','k',skin.k);luckyRow();
   $('formTitle').textContent=t(TY[tab].title);$('formLead').textContent=t(TY[tab].lead);$('copyL').textContent=t(TY[tab].isLink?'copy':'copyTxt');
   later()}
+/* ---------- couleur porte-bonheur du jour (tradition thaïe : Dim. rouge, Lun. jaune, Mar. rose, Mer. vert, Jeu. orange, Ven. bleu ciel, Sam. violet)
+   Pastille = la couleur vive ; QR = une version foncée de la même teinte, pour rester lisible par les scanners. */
+const LUCKY=[['#e53935','#b91c1c','#7f1d1d'],['#facc15','#a16207','#713f12'],['#f472b6','#be185d','#831843'],['#22c55e','#15803d','#14532d'],['#fb923c','#c2410c','#7c2d12'],['#38bdf8','#0369a1','#1e3a8a'],['#a855f7','#6d28d9','#4c1d95']];
+const LK_LOC={en:'en-US',th:'th-TH',ko:'ko-KR',fr:'fr-FR'};
+let lkOn=-1;
+function luckyRow(){const today=new Date().getDay(),row=$('lkRow');if(!row)return;row.innerHTML='';
+  for(let d=0;d<7;d++){const b=document.createElement('button');b.type='button';b.className='lk'+(d===today?' today':'');b.style.setProperty('--c',LUCKY[d][0]);
+    const wd=new Date(2024,0,7+d).toLocaleDateString(LK_LOC[lang]||'en-US',{weekday:'short'});
+    b.innerHTML='<i></i><span></span><em></em>';b.querySelector('span').textContent=wd;b.querySelector('em').textContent=d===today?t('lkToday'):t('lkC'+d);
+    b.title=t('lkC'+d);b.setAttribute('aria-label',wd+' · '+t('lkC'+d)+(d===today?' · '+t('lkToday'):''));b.setAttribute('aria-pressed',String(d===lkOn));
+    b.onclick=()=>{lkOn=d;$('c1').value=LUCKY[d][1];$('c2').value=LUCKY[d][2];$('gradOn').checked=true;luckyRow();later()};row.appendChild(b)}}
+['c1','c2','gradOn'].forEach(id=>$(id).addEventListener('input',()=>{if(lkOn>=0){lkOn=-1;luckyRow()}}));
 $('lang').onchange=e=>{applyLang(e.target.value);try{localStorage.setItem('asiaqr_lang',lang)}catch(_){}};
 
 /* ---------- démarrage ---------- */
 let l0=null;try{l0=localStorage.getItem('asiaqr_lang')||localStorage.getItem('lineqr_lang')}catch(e){}
 if(!L[l0]){l0='en';for(const n of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'])){const c=String(n).slice(0,2).toLowerCase();if(L[c]){l0=c;break}}}
-lang=l0;catChips();
+lang=l0;catChips();luckyRow();
 const st=store.get()||{};
 const S1=(id,v)=>{if(v!=null)$(id).value=v};
 if(st.line){S1('lid',st.line.id);imgLink=st.line.imgLink||''}

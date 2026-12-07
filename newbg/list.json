@@ -393,5 +393,10 @@
     "file": "manga-2-magical-girl.webp",
     "node": "Manga 2 — Magical girl",
     "prompt": "Original anime illustration in magical girl style, swirling ribbons, sparkles, stars, hearts and crystal wands in pink, lilac and gold, dreamy glowing night sky, no recognizable existing characters. Square background made as a frame for a QR code: rich detail around all edges, calm light empty area in the center. No text, no letters, no logos."
+  },
+  {
+    "file": "s2-manga-4-esprits-de-la-foret.webp",
+    "node": "S2 Manga 4 — Esprits de la forêt",
+    "prompt": "Anime illustration of cute glowing forest spirits and a giant gentle stag with crystal antlers in an enchanted forest, floating lights, mushrooms, magical fantasy mood, original creatures. Square background made as a frame for a QR code: rich detail around all edges, calm light empty area in the center. No text, no letters, no logos."
   }
 ]
