@@ -2,7 +2,7 @@
 
 **English** · [ไทย](README.th.md) · [한국어](README.ko.md)
 
-# AsiaQR Studio
+# AsiaQR Studio <img src="bloo/bloo-wave.png" alt="Bloo, the AsiaQR mascot" height="48">
 
 **Free styled QR codes for LINE, PromptPay, Wi-Fi, Google Maps and Google reviews — no ads, no sign-up, never expire.**
 
@@ -99,7 +99,7 @@ One click helps other small shops find this tool. Thank you!
 
 ## Credits
 
-Made by **Bear** in Pattaya 🐻
+Made by **Bear** in Pattaya 🐻 · mascot: **Bloo** 💙
 
 - [qr-code-styling](https://github.com/kozakdenys/qr-code-styling) (MIT)
 - [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0)

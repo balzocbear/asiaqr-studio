@@ -2,7 +2,7 @@
 
 [English](README.md) · **ไทย** · [한국어](README.ko.md)
 
-# AsiaQR Studio
+# AsiaQR Studio <img src="bloo/bloo-wave.png" alt="Bloo, the AsiaQR mascot" height="48">
 
 **สร้าง QR โค้ดสวย ๆ ฟรี สำหรับ LINE, พร้อมเพย์, Wi-Fi, Google Maps และรีวิว Google — ไม่มีโฆษณา ไม่ต้องสมัคร ไม่หมดอายุ**
 
