@@ -6,12 +6,12 @@
 
 **Free styled QR codes for LINE, PromptPay, Wi-Fi, Google Maps and Google reviews — no ads, no sign-up, never expire.**
 
-### 👉 [Try it now (free, no sign-up)](https://thainange.github.io/asiaqr-studio/)
+### 👉 [Try it now (free, no sign-up)](https://balzocbear.github.io/asiaqr-studio/)
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![No ads](https://img.shields.io/badge/ads-none-brightgreen)
 ![100% in browser](https://img.shields.io/badge/runs-100%25%20in%20browser-orange)
-[![GitHub stars](https://img.shields.io/github/stars/thainange/asiaqr-studio?style=flat&logo=github)](https://github.com/thainange/asiaqr-studio/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/balzocbear/asiaqr-studio?style=flat&logo=github)](https://github.com/balzocbear/asiaqr-studio/stargazers)
 
 ![AsiaQR Studio](preview.png)
 

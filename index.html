@@ -10,19 +10,19 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="canonical" href="https://thainange.github.io/asiaqr-studio/">
+<link rel="canonical" href="https://balzocbear.github.io/asiaqr-studio/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AsiaQR Studio">
 <meta property="og:title" content="AsiaQR Studio — Free styled QR codes for LINE, PromptPay, Wi-Fi & Google">
 <meta property="og:description" content="QR codes for LINE, PromptPay, Wi-Fi, Google Maps and Google reviews with 64 illustrated themes. Free, no ads, never expire.">
-<meta property="og:url" content="https://thainange.github.io/asiaqr-studio/">
-<meta property="og:image" content="https://thainange.github.io/asiaqr-studio/og.png">
+<meta property="og:url" content="https://balzocbear.github.io/asiaqr-studio/">
+<meta property="og:image" content="https://balzocbear.github.io/asiaqr-studio/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AsiaQR Studio — Free styled QR codes">
 <meta name="twitter:description" content="LINE, PromptPay, Wi-Fi, Google Maps and Google review QR codes. Free, no ads, never expire.">
-<meta name="twitter:image" content="https://thainange.github.io/asiaqr-studio/og.png">
+<meta name="twitter:image" content="https://balzocbear.github.io/asiaqr-studio/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -450,7 +450,7 @@ footer .fine{flex-basis:100%;font-size:12.5px}
 
 <footer>
   <span class="made" data-i="made">Made by Bear in Pattaya 🐻</span>
-  <a class="gh" href="https://github.com/thainange/asiaqr-studio" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.6 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.9l5-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-i="star">Star on GitHub</span></a>
+  <a class="gh" href="https://github.com/balzocbear/asiaqr-studio" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.6 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.9l5-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-i="star">Star on GitHub</span></a>
   <span data-i="lic">Free &amp; open source (MIT)</span>
   <span class="fine"><span data-i="disc">Not affiliated with LINE, PromptPay or Google.</span> <span data-i="credits">Built with qr-code-styling and jsQR.</span></span>
 </footer>
@@ -829,7 +829,7 @@ async function draw(W){
   if(border){if(bim)x.drawImage(bim,0,0,W,W);else{x.save();x.scale(W/W0,W/W0);seed=7;skin.bg(x);x.restore()}x.fillStyle=bg;R(x,band,band,W-band*2,W-band*2,rad*.6);x.fill()}else{x.fillStyle=bg;x.fillRect(0,0,W,W)}
   x.restore();
   const S=Math.round(W-2*(band+quiet)),o=band+quiet;
-  const qrc=new QRCodeStyling(qrOpts(link||'https://thainange.github.io/asiaqr-studio/',S));
+  const qrc=new QRCodeStyling(qrOpts(link||'https://balzocbear.github.io/asiaqr-studio/',S));
   const raw=await Promise.race([qrc.getRawData('png'),new Promise((_,ko)=>setTimeout(()=>ko(new Error('timeout')),6000))]);
   x.drawImage(await toBitmap(raw),o,o,S,S);
   if(!link){x.fillStyle=bg+'e8';x.fillRect(o,o,S,S);x.fillStyle='#55555c';x.font=`700 ${Math.round(W*.034)}px "Plus Jakarta Sans","Noto Sans Thai","Noto Sans KR",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(t('here'),W/2,W/2)}

@@ -6,12 +6,12 @@
 
 **สร้าง QR โค้ดสวย ๆ ฟรี สำหรับ LINE, พร้อมเพย์, Wi-Fi, Google Maps และรีวิว Google — ไม่มีโฆษณา ไม่ต้องสมัคร ไม่หมดอายุ**
 
-### 👉 [ลองใช้เลย (ฟรี ไม่ต้องสมัคร)](https://thainange.github.io/asiaqr-studio/)
+### 👉 [ลองใช้เลย (ฟรี ไม่ต้องสมัคร)](https://balzocbear.github.io/asiaqr-studio/)
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![No ads](https://img.shields.io/badge/ads-none-brightgreen)
 ![100% in browser](https://img.shields.io/badge/runs-100%25%20in%20browser-orange)
-[![GitHub stars](https://img.shields.io/github/stars/thainange/asiaqr-studio?style=flat&logo=github)](https://github.com/thainange/asiaqr-studio/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/balzocbear/asiaqr-studio?style=flat&logo=github)](https://github.com/balzocbear/asiaqr-studio/stargazers)
 
 ![AsiaQR Studio](preview.png)
 
