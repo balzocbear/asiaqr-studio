@@ -1,137 +1,383 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LineQR Studio — Free custom LINE QR codes</title>
-<meta name="description" content="Create a custom LINE QR code with 64 illustrated themes. Free, no ads, never expires.">
-<meta name="theme-color" content="#050816">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AsiaQR Studio — Free styled QR codes for LINE, PromptPay, Wi-Fi & Google</title>
+<meta name="description" content="Free styled QR codes for LINE, PromptPay, Wi-Fi, Google Maps and Google reviews — 64 illustrated themes, no ads, no sign-up, never expire. 100% in your browser.">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101116" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="canonical" href="https://thainange.github.io/lineqr-studio/">
+<link rel="canonical" href="https://thainange.github.io/asiaqr-studio/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="LineQR Studio">
-<meta property="og:title" content="LineQR Studio — Free custom LINE QR codes">
-<meta property="og:description" content="64 illustrated themes, add your logo, download in HD. Free, no ads, never expires.">
-<meta property="og:url" content="https://thainange.github.io/lineqr-studio/">
-<meta property="og:image" content="https://thainange.github.io/lineqr-studio/og.png">
+<meta property="og:site_name" content="AsiaQR Studio">
+<meta property="og:title" content="AsiaQR Studio — Free styled QR codes for LINE, PromptPay, Wi-Fi & Google">
+<meta property="og:description" content="QR codes for LINE, PromptPay, Wi-Fi, Google Maps and Google reviews with 64 illustrated themes. Free, no ads, never expire.">
+<meta property="og:url" content="https://thainange.github.io/asiaqr-studio/">
+<meta property="og:image" content="https://thainange.github.io/asiaqr-studio/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://thainange.github.io/lineqr-studio/og.png">
+<meta name="twitter:title" content="AsiaQR Studio — Free styled QR codes">
+<meta name="twitter:description" content="LINE, PromptPay, Wi-Fi, Google Maps and Google review QR codes. Free, no ads, never expire.">
+<meta name="twitter:image" content="https://thainange.github.io/asiaqr-studio/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+Thai:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>
+/* thème clair/sombre avant le premier rendu (pas de flash) + motif seigaiha */
+(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('asiaqr_theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);
+function wave(bg,ink,o){var s='';[[0,0],[80,0],[40,20],[0,40],[80,40]].forEach(function(p){s+='<g transform="translate('+p[0]+' '+p[1]+')"><circle r="39.5" fill="'+bg+'"/>';[39.5,31,22.5,14,5.5].forEach(function(r){s+='<circle r="'+r+'" fill="none"/>'});s+='</g>'});
+return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40" viewBox="0 0 80 40"><g stroke="'+ink+'" stroke-opacity="'+o+'" stroke-width="1.1">'+s+'</g></svg>')+'")'}
+d.style.setProperty('--wave-l',wave('#f6f4ef','#8a6d3b',.22));d.style.setProperty('--wave-d',wave('#101116','#c9b48a',.12))})();
+</script>
 <style>
-/* VOICE: cheat code de jeu vidéo, fun et direct — ton QR LINE à ton image en 30 secondes
-   IDEA: un écran de sélection de skins comme dans un jeu : catégories, vignettes, aperçu qui brille
-   PICTURE: le carré QR rendu en direct dans un écran lumineux, badge « scannable » dessous
-   COLOUR+TYPE: nuit bleue profonde, cyan électrique, vert LINE pour l'action ; Fredoka + Nunito (+ Noto thaï/coréen)
-   LAYOUT: barre du haut avec langues ; réglages à gauche, aperçu sticky à droite ; mobile : aperçu en haut */
-:root{color-scheme:dark;--bg:#050816;--panel:#0c1330;--panel2:#0a1028;--line:#1f2b61;--ink:#eef2ff;--mute:#97a3d4;--blue:#2f6bff;--cyan:#38e1ff;--green:#06c755;--ok:#3ef0a0;--warn:#ffb648;--ff:Nunito,"Noto Sans Thai","Noto Sans KR",system-ui,sans-serif;--fd:Fredoka,Nunito,"Noto Sans Thai","Noto Sans KR",sans-serif}
+/* VOICE: calme, net, rassurant — un outil de papeterie japonaise, pas un gadget
+   IDEA: une carte blanche posée sur du papier washi ; le QR est l'objet précieux au centre
+   COLOUR+TYPE: papier crème, encre presque noire, vermillon (soleil) pour la marque ; accent qui change par type de QR ; Plus Jakarta Sans + Noto Thai/KR
+   LAYOUT: barre d'onglets en haut ; formulaire + thèmes à gauche, aperçu sticky à droite ; mobile : aperçu en haut, barre de téléchargement en bas */
+:root{
+ --bg:#f6f4ef;--bg2:#efebe2;--card:#fffefb;--soft:#f4f1ea;--line:#e5dfd2;--line2:#d6cebd;--ink:#1c1d22;--ink2:#3b3c44;--mute:#686670;
+ --sun:#e0473a;--gold:#b88a3e;--okc:#0f8a4a;--okbg:#e8f6ee;--warnc:#a85b00;--warnbg:#fdf1e1;--errc:#c42b1c;
+ --shadow:0 1px 2px #2a22140a,0 6px 22px #2a22140f;--shadow2:0 2px 6px #2a221412,0 18px 50px #2a22141f;
+ --acc:#06C755;--accBtn:#06833F;--onAcc:#fff;--accTint:#06C7551f;
+ --wave:var(--wave-l);
+ --ff:"Plus Jakarta Sans","Noto Sans Thai","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --r:22px;color-scheme:light}
+[data-theme=dark]{
+ --bg:#101116;--bg2:#14151b;--card:#1a1b22;--soft:#22242d;--line:#2b2d37;--line2:#3a3d4a;--ink:#eeebe4;--ink2:#cfccc5;--mute:#a5a3ad;
+ --sun:#ff6a5c;--gold:#d8b46e;--okc:#4fd68c;--okbg:#14301f;--warnc:#ffb35c;--warnbg:#33240f;--errc:#ff7b6e;
+ --shadow:0 1px 2px #0006,0 8px 26px #0005;--shadow2:0 2px 8px #0007,0 20px 60px #0008;
+ --wave:var(--wave-d);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ff);overflow-x:clip;background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 72% 9%,#9cf8 50%,transparent 51%),radial-gradient(1px 1px at 40% 62%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 86% 74%,#9fe8 50%,transparent 51%),radial-gradient(1000px 520px at 85% -12%,#1b3cff4d,transparent 70%),radial-gradient(800px 520px at -12% 110%,#06c7552a,transparent 70%);background-attachment:fixed}
-h1,h2{font-family:var(--fd);line-height:1.05;margin:0;text-wrap:balance}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ff);overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
+:lang(th) body,:lang(th){line-height:1.7}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.02em}
+:lang(th) h1,:lang(th) h2,:lang(th) h3{letter-spacing:0;line-height:1.35}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- barre du haut ---------- */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.topin{max-width:1200px;margin:auto;padding:10px max(4vw,16px);display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap;text-decoration:none}
+.brand svg{width:36px;height:36px;flex:none}
+[data-theme=dark] .brand svg>rect:first-child{fill:#2b2d38}
+.brand small{font-weight:600;color:var(--mute);font-size:19px}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sel{position:relative;display:flex;align-items:center}
+.sel svg{position:absolute;left:12px;width:18px;height:18px;color:var(--mute);pointer-events:none}
+.sel select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 34px 0 38px;border-radius:999px;border:1px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s}
+.icon-btn:hover{transform:rotate(-12deg)}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn .moon{display:none}
+[data-theme=dark] .icon-btn .sun{display:none}
+[data-theme=dark] .icon-btn .moon{display:block}
+@media(max-width:400px){.brand small{display:none}}
+
+/* ---------- héro ---------- */
+.hero{position:relative;max-width:1200px;margin:auto;padding:38px max(4vw,16px) 22px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:var(--wave) 0 0/80px 40px;-webkit-mask-image:radial-gradient(120% 90% at 100% 0%,#000 0,#0009 35%,transparent 70%);mask-image:radial-gradient(120% 90% at 100% 0%,#000 0,#0009 35%,transparent 70%)}
+.hero::after{content:"";position:absolute;z-index:-1;right:max(5vw,18px);top:26px;width:clamp(90px,14vw,170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--sun) 40%,transparent),color-mix(in srgb,var(--sun) 14%,transparent) 70%);opacity:.55;filter:blur(.5px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.eyebrow i{width:18px;height:2px;background:var(--sun);border-radius:2px}
+.hero h1{font-size:clamp(30px,5vw,54px);font-weight:800;max-width:17ch}
+.hero h1 em{display:inline-block;font-style:normal;background:linear-gradient(100deg,var(--sun),#e8873a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:14px 0 0;color:var(--ink2);max-width:60ch;font-size:clamp(15px,1.6vw,18px)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--ink2);box-shadow:var(--shadow)}
+.pill svg{width:16px;height:16px;color:var(--okc);flex:none}
+
+/* ---------- onglets ---------- */
+.tabsw{position:sticky;top:var(--topH,65px);background:linear-gradient(var(--bg) 55%,transparent);z-index:20;max-width:1200px;margin:auto;padding:6px max(4vw,16px) 0}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px;border-radius:24px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tab{--a:var(--acc);position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px 10px;border:0;border-radius:18px;background:transparent;cursor:pointer;font-weight:700;font-size:15px;color:var(--mute);transition:background-color .25s,color .25s,box-shadow .25s}
+.tab:hover{background:var(--soft);color:var(--ink)}
+.tab .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 13%,transparent);flex:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background-color .25s}
+.tab .ic svg{width:22px;height:22px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--a) 55%,transparent),0 4px 14px color-mix(in srgb,var(--a) 18%,transparent)}
+.tab[aria-selected=true] .ic{background:var(--a);transform:scale(1.06)}
+.tab[aria-selected=true] .ic svg *{fill:#fff;stroke:#fff}
+.tab[aria-selected=true] .ic svg .kf{fill:var(--a);stroke:none}
+.tab[aria-selected=true] .ic svg .ks{fill:none;stroke:var(--a)}
+.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:720px){.tabsw{padding-top:4px}.tabs{gap:2px;padding:5px;border-radius:20px}.tab{flex-direction:column;gap:3px;min-height:64px;padding:6px 2px;font-size:12px;border-radius:15px}.tab .ic{width:32px;height:32px;border-radius:10px}.tab .ic svg{width:20px;height:20px}}
+
+/* ---------- appli ---------- */
+main{max-width:1200px;margin:auto;padding:18px max(4vw,16px) 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:20px;font-weight:800;display:flex;align-items:center;gap:12px}
+.num{width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;background:var(--ink);color:var(--bg);font-size:14px;font-weight:800;flex:none}
+.lead{margin:6px 0 0 42px;color:var(--mute);font-size:14.5px}
+.panel{margin-top:6px}
+.panel.enter{animation:rise .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-weight:700;font-size:14.5px;white-space:nowrap;transition:background-color .15s,border-color .15s,box-shadow .15s}
+.chip:hover{border-color:var(--line2)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label,.lbl{display:block;font-weight:700;margin:16px 0 7px;font-size:14.5px}
+.opt{font-weight:500;color:var(--mute)}
+input[type=text],input[type=password],input[type=url],input[type=search],select{width:100%;min-height:52px;font-size:16px;padding:0 15px;border-radius:14px;border:1px solid var(--line);background:var(--soft);transition:border-color .15s,box-shadow .15s,background-color .15s}
+select{cursor:pointer}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--accTint);outline:0;background:var(--card)}
+input[aria-invalid=true]{border-color:var(--errc);box-shadow:0 0 0 4px color-mix(in srgb,var(--errc) 14%,transparent)}
+input[type=file]{max-width:100%;font-size:14px;color:var(--mute)}
+input[type=file]::file-selector-button{min-height:44px;padding:0 16px;margin-right:10px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:700;cursor:pointer}
+input[type=color]{width:52px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:3px;cursor:pointer;flex:none}
+input[type=range]{width:100%;accent-color:var(--accBtn);min-height:32px}
+.affix{position:relative;display:flex;align-items:center}
+.affix input{padding-left:44px}
+.affix b{position:absolute;left:16px;font-weight:700;color:var(--mute);pointer-events:none}
+.affix .peek{position:absolute;right:6px;min-height:40px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:var(--mute);font-weight:700;font-size:13.5px;cursor:pointer}
+.affix .peek:hover{background:var(--card);color:var(--ink)}
+.affix.pw input{padding-left:15px;padding-right:78px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 14px}
+.hint{font-size:13.5px;color:var(--mute);margin:7px 0 0}
+.err{font-size:13.5px;color:var(--errc);margin:7px 0 0;font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.err::before{content:"!";flex:none;width:17px;height:17px;border-radius:50%;background:var(--errc);color:var(--card);font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.err[hidden]{display:none}
+.how2{margin:14px 0 0;padding:14px 16px 14px 14px;border-radius:16px;background:color-mix(in srgb,var(--acc) 9%,var(--soft));border:1px dashed color-mix(in srgb,var(--acc) 40%,var(--line))}
+.how2 b{display:block;font-size:14px;margin-bottom:6px}
+.how2 ol{margin:0;padding-left:20px;font-size:13.5px;color:var(--ink2)}
+.how2 li{margin:3px 0}
+.note{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;font-size:13.5px;color:var(--ink2);padding:11px 14px;border-radius:14px;background:var(--soft)}
+.note svg{width:18px;height:18px;flex:none;margin-top:1px;color:var(--acc)}
+.url{margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.url:empty{display:none}
+.url code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2);background:var(--soft);padding:2px 6px;border-radius:6px}
+.tog{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:600;cursor:pointer;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--accBtn);flex:none}
+.col{display:flex;align-items:center;gap:12px}
+.col small{color:var(--mute);font-size:13px;line-height:1.35}
+.sub{font-size:15px;font-weight:800;margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+.cats{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:14px -2px 10px;scrollbar-width:thin}
+.cats .chip{flex:none;scroll-snap-align:start;min-height:40px;border-radius:999px;font-size:14px}
+@media(min-width:901px){.cats{flex-wrap:wrap;overflow:visible}}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.skin{aspect-ratio:1;border-radius:18px;border:0;cursor:pointer;padding:0;position:relative;overflow:hidden;background:#000 center/cover;transition:transform .2s,box-shadow .2s;box-shadow:0 1px 3px #0002}
+.skin:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0003}
+.skin b{position:absolute;left:6px;right:6px;bottom:6px;padding:4px 6px;border-radius:9px;background:#000a;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-size:12.5px;font-weight:700;line-height:1.15;color:#fff;text-align:center}
+.skin[aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}
+.skin[aria-pressed=true]::after{content:"";position:absolute;top:7px;right:7px;width:22px;height:22px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5.5 10.5 3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 0 0 2px #fff}
+details.card>summary{list-style:none;cursor:pointer;min-height:32px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary .chev{margin-left:auto;transition:transform .25s;color:var(--mute)}
+details.card[open]>summary .chev{transform:rotate(180deg)}
+details.card[open]>summary{margin-bottom:4px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding-top:14px}.screen{order:-1;position:static!important}}
+@media(max-width:520px){.skins{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}.card{padding:18px;border-radius:20px}.lead{margin-left:0;margin-top:8px}}
+
+/* ---------- aperçu ---------- */
+.screen{position:sticky;top:160px}
+.pv{padding:16px}
+.stage{position:relative;border-radius:16px;overflow:hidden;display:grid;place-items:center;padding:14px;background:var(--wave) 0 0/40px 20px,var(--bg2);border:1px solid var(--line)}
+#out{display:block;width:100%;height:auto;border-radius:12px;filter:drop-shadow(0 10px 22px #2a221430)}
+#out.swap{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:.25;transform:scale(.975)}to{opacity:1;transform:none}}
+.cap{min-height:24px;margin:12px 2px 0;text-align:center;font-weight:700;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.cap:empty{display:none}
+.cap .tag{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:999px;background:var(--accTint);color:var(--ink);font-size:12px;vertical-align:1px}
+.badge{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 14px;border-radius:14px;background:var(--soft);font-weight:700;font-size:14.5px;color:var(--ink2);transition:background-color .25s,color .25s}
+.badge i{width:22px;height:22px;border-radius:50%;flex:none;background:var(--line2);display:grid;place-items:center;transition:background-color .25s}
+.badge i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--card)}
+.badge.ok{background:var(--okbg);color:var(--okc)}
+.badge.ok i{background:var(--okc)}
+.badge.ok i::after{width:11px;height:6px;border-radius:0;background:none;border:2.4px solid var(--okbg);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.badge.bad{background:var(--warnbg);color:var(--warnc)}
+.badge.bad i{background:var(--warnc)}
+.badge.bad i::after{content:"!";width:auto;height:auto;background:none;color:var(--warnbg);font-size:13px;font-weight:800}
+.badge.busy i{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font-weight:700;cursor:pointer;transition:filter .15s,transform .15s,border-color .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;text-align:center;line-height:1.2}
+.btn:hover{border-color:var(--line2)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.main{grid-column:1/-1;min-height:56px;font-size:16.5px;background:var(--accBtn);color:var(--onAcc);border:0;box-shadow:0 8px 24px color-mix(in srgb,var(--accBtn) 35%,transparent)}
+.btn.main:hover{filter:brightness(1.07)}
+.btn.main[aria-disabled=true]{filter:saturate(.3);opacity:.75}
+.toast{min-height:20px;margin:10px 0 0;font-size:13.5px;color:var(--mute);text-align:center}
+.privacy{display:flex;gap:8px;align-items:center;justify-content:center;margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.privacy svg{width:14px;height:14px;flex:none}
+@media(max-width:900px){.stage{padding:10px}#out{width:min(100%,46vh);margin:auto}}
+
+/* ---------- comment ça marche / FAQ / pied ---------- */
+.sec{max-width:1200px;margin:auto;padding:30px max(4vw,16px) 10px}
+.sec>h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.sec>h2::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--sun)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 20px;box-shadow:var(--shadow);overflow:hidden}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--sun);color:var(--sun);font-weight:800;margin-bottom:12px}
+.steps li::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;background:var(--wave) 0 0/40px 20px;opacity:.8;border-radius:50%;-webkit-mask-image:radial-gradient(#000,transparent 70%);mask-image:radial-gradient(#000,transparent 70%)}
+.steps h3{font-size:17px;font-weight:800;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute);font-size:14.5px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.steps li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:16px}.steps li::before{grid-row:span 2;margin:0}}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:760px){.faq{grid-template-columns:1fr}}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 18px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:500;color:var(--mute);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0;padding:0 18px 16px;color:var(--ink2);font-size:14.5px}
+footer{max-width:1200px;margin:30px auto 0;padding:26px max(4vw,16px) calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;color:var(--mute);font-size:14px}
+footer .made{color:var(--ink);font-weight:700}
+footer .gh{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
+footer .gh:hover{border-color:var(--line2)}
+footer .gh svg{width:18px;height:18px}
+footer .fine{flex-basis:100%;font-size:12.5px}
+
+/* ---------- barre de téléchargement mobile ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.dock.on{transform:none}
+.dock img{width:46px;height:46px;border-radius:10px;flex:none;background:var(--card);border:1px solid var(--line);object-fit:cover}
+.dock .btn{flex:1;margin:0}
+@media(min-width:901px){.dock{display:none}}
+@media(max-width:900px){footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+
+/* ---------- feuille de sauvegarde ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:#0b0b10b3;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sheet[hidden]{display:none}
+.sheetin{width:min(420px,100%);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--shadow2);text-align:center;animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+.sheetin h2{font-size:21px;font-weight:800;margin:4px 0 12px}
+.sheetin img{display:block;width:100%;height:auto;border-radius:16px;-webkit-touch-callout:default;user-select:auto}
+.sheetin .hint{margin:12px 0 0;font-size:14px}
+.sheetin .btns a{text-decoration:none;color:inherit}
+#fileBtn.main+#closeBtn{grid-column:1/-1}
+@media(max-width:560px){.hero{padding:22px 16px 14px}.eyebrow{display:none}.hero h1{font-size:30px}.hero p{font-size:15px;margin-top:10px}.pills{gap:6px;margin-top:14px}.pill{font-size:12.5px;padding:5px 11px 5px 8px}.pill svg{width:14px;height:14px}.hero::after{top:12px;width:84px}}
+:lang(ko) body{word-break:keep-all}
+@media(max-width:900px){#out{width:min(100%,42vh)}}
 </style>
 </head>
 <body>
 
-<style>
-.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:#050816c7;border-bottom:1px solid #ffffff10}
-.topin{max-width:1240px;margin:auto;padding:10px max(4vw,14px);display:flex;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:700;font-size:20px;white-space:nowrap}
-.brand svg{width:34px;height:34px;flex:none}
-.brand span{background:linear-gradient(90deg,#fff,var(--cyan) 55%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
-.langs{margin-left:auto;display:flex;gap:4px;padding:4px;border-radius:999px;background:#0b1230;border:1px solid var(--line)}
-.lang{min-height:36px;min-width:44px;padding:0 12px;border-radius:999px;border:0;background:transparent;color:var(--mute);font-weight:800;font-size:14px;cursor:pointer}
-.lang[aria-pressed=true]{background:var(--cyan);color:#041021}
-@media(max-width:520px){.brand b{display:none}.lang{padding:0 9px;min-width:40px}}
-.hero{max-width:1240px;margin:auto;padding:26px max(4vw,14px) 4px}
-.hero h1{font-size:clamp(28px,4.6vw,46px)}
-.hero h1 em{font-style:normal;color:var(--green)}
-.hero p{margin:10px 0 0;color:var(--mute);max-width:62ch}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#0e1738;border:1px solid var(--line);font-size:13px;font-weight:800;color:#cfd8ff}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
-</style>
-<div class="top"><div class="topin">
-  <div class="brand"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="12" fill="#06c755"/><rect x="9" y="9" width="11" height="11" rx="3" fill="#fff"/><rect x="26" y="9" width="11" height="11" rx="3" fill="#fff"/><rect x="9" y="26" width="11" height="11" rx="3" fill="#fff"/><circle cx="31.5" cy="31.5" r="5" fill="#38e1ff"/></svg><b><span>LineQR Studio</span></b></div>
-  <div class="langs" id="langs" role="group" aria-label="Language">
-    <button class="lang" data-l="en" type="button">EN</button>
-    <button class="lang" data-l="th" type="button">ไทย</button>
-    <button class="lang" data-l="ko" type="button">한국어</button>
-    <button class="lang" data-l="fr" type="button">FR</button>
+<header class="top"><div class="topin">
+  <a class="brand" href="#" aria-label="AsiaQR Studio">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="14" fill="#1c1d22"/><g fill="none" stroke="#fffefb" stroke-width="3"><rect x="9.5" y="9.5" width="11" height="11" rx="3.2"/><rect x="27.5" y="9.5" width="11" height="11" rx="3.2"/><rect x="9.5" y="27.5" width="11" height="11" rx="3.2"/></g><rect x="13.5" y="13.5" width="3" height="3" rx="1" fill="#fffefb"/><rect x="31.5" y="13.5" width="3" height="3" rx="1" fill="#fffefb"/><rect x="13.5" y="31.5" width="3" height="3" rx="1" fill="#fffefb"/><circle cx="33" cy="33" r="6.5" fill="#e0473a"/><path d="M25.5 40.5c2.2-2.6 4.6-3.6 7.5-3.6s5.3 1 7.5 3.6" fill="none" stroke="#d8b46e" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>AsiaQR <small>Studio</small></span>
+  </a>
+  <div class="tools">
+    <label class="sel"><span class="sr" data-i="langL">Language</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.4 3.2 4.9 3.2 7.5s-1 5.1-3.2 7.5c-2.2-2.4-3.2-4.9-3.2-7.5s1-5.1 3.2-7.5z"/></g></svg>
+      <select id="lang"><option value="en">English</option><option value="th">ไทย</option><option value="ko">한국어</option><option value="fr">Français</option></select>
+    </label>
+    <button class="icon-btn" id="themeBtn" type="button" data-al="themeT" aria-label="Switch light / dark mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
   </div>
-</div></div>
-<header class="hero">
-  <h1 data-i="h1">Your LINE QR, <em>your style</em></h1>
-  <p data-i="tag">Pick one of 64 themes, add your logo, download. Free, no ads, never expires.</p>
-  <div class="pills"><span class="pill"><i></i><span data-i="p1">Free forever</span></span><span class="pill"><i></i><span data-i="p2">No ads</span></span><span class="pill"><i></i><span data-i="p3">100% in your browser</span></span></div>
-</header>
+</div></header>
 
-<style>
-main{max-width:1240px;margin:auto;padding:20px max(4vw,14px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px;align-items:start}
-.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px #0006}
-.card h2{font-size:21px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.num{width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#041021;font-size:16px;flex:none}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#0a1029;cursor:pointer;font-weight:800;white-space:nowrap;transition:.15s}
-.chip:hover{border-color:#3a4ea8}
-.chip[aria-pressed=true]{border-color:var(--cyan);background:#10204f;box-shadow:inset 0 0 0 1px var(--cyan),0 0 18px #38e1ff33}
-label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
-input[type=text],select{width:100%;min-height:50px;font-size:16px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#060b22;transition:.15s}
-input[type=text]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #38e1ff22;outline:0}
-input[type=file]{max-width:100%;font-size:14px;color:var(--mute)}
-input[type=file]::file-selector-button{min-height:42px;padding:0 14px;margin-right:10px;border-radius:12px;border:1px solid var(--line);background:#10194a;color:var(--ink);font-weight:800;cursor:pointer}
-input[type=color]{width:52px;height:44px;border:0;border-radius:12px;background:none;padding:0;cursor:pointer;flex:none}
-input[type=range]{width:100%;accent-color:var(--cyan);min-height:32px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
-.url{margin:12px 0 0;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
-.url b{color:var(--green)}
-.cats{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
-.cats .chip{scroll-snap-align:start}
-@media(min-width:901px){.cats{flex-wrap:wrap;overflow:visible}}
-.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
-.skin{aspect-ratio:1;border-radius:16px;border:2px solid transparent;cursor:pointer;padding:0;position:relative;overflow:hidden;background:#000 center/cover;transition:transform .15s}
-.skin:hover{transform:translateY(-2px)}
-.skin b{position:absolute;left:6px;right:6px;bottom:6px;padding:4px 6px;border-radius:8px;background:#000b;font-size:13px;line-height:1.15;color:#fff;text-align:center}
-.skin[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--cyan),0 0 24px #38e1ff55}
-details.card>summary{list-style:none;cursor:pointer}
-details.card>summary::-webkit-details-marker{display:none}
-details.card>summary h2{margin:0}
-details.card>summary .chev{margin-left:auto;transition:.2s;color:var(--mute)}
-details.card[open]>summary .chev{transform:rotate(180deg)}
-details.card[open]>summary{margin-bottom:6px}
-.tog{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700;cursor:pointer;min-height:44px}
-.tog input{width:22px;height:22px;accent-color:var(--cyan)}
-.col{display:flex;align-items:center;gap:12px}
-.col small{color:var(--mute);font-size:13px;line-height:1.3}
-.sub{font-family:var(--fd);font-size:15px;color:#cfd8ff;margin:18px 0 0;padding-top:14px;border-top:1px solid #ffffff10}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.screen{order:-1;position:static!important}#out{max-height:52vh!important}}
-</style>
+<section class="hero">
+  <div class="eyebrow"><i></i><span data-i="eyebrow">LINE · PromptPay · Wi-Fi · Google</span></div>
+  <h1 data-i="h1">Beautiful QR codes, <em>made for Asia</em></h1>
+  <p data-i="tag">Free styled QR codes for LINE, PromptPay, Wi-Fi, Google Maps and Google reviews — no ads, no sign-up, never expire.</p>
+  <div class="pills">
+    <span class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="p1">Free forever</span></span>
+    <span class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="p2">No ads</span></span>
+    <span class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="p3">Never expires · nothing uploaded</span></span>
+  </div>
+</section>
+
+<div class="tabsw">
+  <div class="tabs" id="tabs" role="tablist" data-al="typesL" aria-label="QR type">
+    <button class="tab" role="tab" id="tab-line" data-t="line" aria-controls="p-line" aria-selected="true" style="--a:#06C755" type="button">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 4 3 7.2 3 11.2c0 3.5 3.1 6.4 7.3 7.1.3.1.6.3.6.7l-.2 1.6c0 .3.3.6.6.4 2.6-1.3 6.3-3.9 7.9-6 1.2-1.3 1.8-2.7 1.8-3.8C21 7.2 17 4 12 4z" fill="#06C755"/><g class="kf" fill="#fff"><circle class="kf" cx="8.4" cy="11.2" r="1.25"/><circle class="kf" cx="12" cy="11.2" r="1.25"/><circle class="kf" cx="15.6" cy="11.2" r="1.25"/></g></svg></span>
+      <span data-i="tLine">LINE</span></button>
+    <button class="tab" role="tab" id="tab-promptpay" data-t="promptpay" aria-controls="p-promptpay" aria-selected="false" style="--a:#1A3D7C" type="button">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="3" fill="#1A3D7C"/><rect class="kf" x="3" y="9" width="18" height="2.4" fill="#8fb2ea"/><rect class="kf" x="6" y="14" width="5" height="1.8" rx=".9" fill="#8fb2ea"/></svg></span>
+      <span data-i="tPP">PromptPay</span></button>
+    <button class="tab" role="tab" id="tab-wifi" data-t="wifi" aria-controls="p-wifi" aria-selected="false" style="--a:#0891B2" type="button">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#0891B2" stroke-width="2.3" stroke-linecap="round"><path d="M3.5 9.5a12 12 0 0 1 17 0"/><path d="M6.6 12.7a7.6 7.6 0 0 1 10.8 0"/><path d="M9.7 15.8a3.2 3.2 0 0 1 4.6 0"/></g><circle cx="12" cy="18.6" r="1.6" fill="#0891B2"/></svg></span>
+      <span data-i="tWifi">Wi-Fi</span></button>
+    <button class="tab" role="tab" id="tab-maps" data-t="maps" aria-controls="p-maps" aria-selected="false" style="--a:#EA4335" type="button">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a6.8 6.8 0 0 0-6.8 6.8c0 4.9 6.8 11.6 6.8 11.6s6.8-6.7 6.8-11.6A6.8 6.8 0 0 0 12 2.8z" fill="#EA4335"/><circle class="kf" cx="12" cy="9.6" r="2.6" fill="#34A853"/></svg></span>
+      <span data-i="tMaps">Maps</span></button>
+    <button class="tab" role="tab" id="tab-review" data-t="review" aria-controls="p-review" aria-selected="false" style="--a:#E8A300" type="button">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 2.7 5.5 6 .9-4.4 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.4-4.2 6-.9z" fill="#FBBC04" stroke="#FBBC04" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
+      <span data-i="tRev">Review</span></button>
+  </div>
+</div>
+
 <main>
 <div>
-  <section class="card">
-    <h2><span class="num">1</span><span data-i="s1">Your LINE</span></h2>
-    <div class="seg" id="modes">
-      <button class="chip" data-m="id" aria-pressed="true" type="button" data-i="mId">I have my ID</button>
-      <button class="chip" data-m="img" aria-pressed="false" type="button" data-i="mImg">I have my LINE QR</button>
+  <section class="card" id="formCard">
+    <h2><span class="num">1</span><span id="formTitle">Your LINE</span></h2>
+    <p class="lead" id="formLead"></p>
+
+    <!-- LINE -->
+    <div class="panel" role="tabpanel" id="p-line" aria-labelledby="tab-line">
+      <div class="seg" id="modes" style="margin-top:14px">
+        <button class="chip" data-m="id" aria-pressed="true" type="button" data-i="mId">I have my ID</button>
+        <button class="chip" data-m="img" aria-pressed="false" type="button" data-i="mImg">I have my LINE QR</button>
+      </div>
+      <div id="m_id">
+        <label for="lid" data-i="idL">LINE ID</label>
+        <input type="text" id="lid" data-ph="idPh" placeholder="alexbear or @myshop" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="hint" data-i="idH">Personal ID: type it as is. Official account: it starts with @.</p>
+      </div>
+      <div id="m_img" hidden>
+        <label for="limg" data-i="imgL">Screenshot of your LINE QR (Profile → QR code)</label>
+        <input type="file" id="limg" accept="image/*">
+        <p class="hint" id="imgMsg" data-i="imgH">We read the link inside, then you customise it.</p>
+      </div>
     </div>
-    <div id="m_id">
-      <label for="lid" data-i="idL">LINE ID</label>
-      <input type="text" id="lid" data-ph="idPh" placeholder="alexbear or @myshop" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <p class="hint" data-i="idH">Personal ID: type it as is. Official account: it starts with @.</p>
+
+    <!-- PromptPay -->
+    <div class="panel" role="tabpanel" id="p-promptpay" aria-labelledby="tab-promptpay" hidden>
+      <label for="ppId" data-i="ppL">PromptPay number</label>
+      <input type="text" id="ppId" inputmode="numeric" autocomplete="off" data-ph="ppPh" placeholder="081 234 5678" aria-describedby="ppIdHint ppIdErr">
+      <p class="hint" id="ppIdHint" data-i="ppH">Mobile number (10 digits), national ID / tax ID (13 digits) or e-wallet ID (15 digits).</p>
+      <p class="err" id="ppIdErr" hidden role="alert"></p>
+      <label for="ppAmt"><span data-i="amtL">Amount</span> <span class="opt" data-i="optional">(optional)</span></label>
+      <div class="affix"><b aria-hidden="true">฿</b><input type="text" id="ppAmt" inputmode="decimal" autocomplete="off" placeholder="150.00" aria-describedby="ppAmtHint ppAmtErr"></div>
+      <p class="hint" id="ppAmtHint" data-i="amtH">Leave empty and the customer types the amount in their app.</p>
+      <p class="err" id="ppAmtErr" hidden role="alert"></p>
+      <p class="note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span data-i="ppNote">Scanned by Thai bank apps (K PLUS, SCB EASY, Krungthai NEXT…). Double-check the name shown in the app before paying.</span></p>
     </div>
-    <div id="m_img" hidden>
-      <label for="limg" data-i="imgL">Screenshot of your LINE QR (Profile → QR code)</label>
-      <input type="file" id="limg" accept="image/*">
-      <p class="hint" id="imgMsg" data-i="imgH">We read the link inside, then you customise it.</p>
+
+    <!-- Wi-Fi -->
+    <div class="panel" role="tabpanel" id="p-wifi" aria-labelledby="tab-wifi" hidden>
+      <label for="wfSsid" data-i="ssidL">Network name (SSID)</label>
+      <input type="text" id="wfSsid" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="BearCafe_WiFi" aria-describedby="wfSsidErr">
+      <p class="err" id="wfSsidErr" hidden role="alert"></p>
+      <div class="row">
+        <div><label for="wfSec" data-i="secL">Security</label>
+          <select id="wfSec"><option value="WPA" data-i="secWpa">WPA / WPA2 / WPA3</option><option value="WEP" data-i="secWep">WEP (old routers)</option><option value="nopass" data-i="secNone">None (open network)</option></select></div>
+        <div id="wfPassBox"><label for="wfPass" data-i="passL">Password</label>
+          <div class="affix pw"><input type="password" id="wfPass" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="wfPassErr"><button class="peek" id="wfPeek" type="button" data-i="show" aria-controls="wfPass">Show</button></div></div>
+      </div>
+      <p class="err" id="wfPassErr" hidden role="alert"></p>
+      <label class="tog"><input type="checkbox" id="wfHid"> <span data-i="hidL">Hidden network (not broadcast)</span></label>
+      <p class="hint" data-i="wfH">Print it on table cards: guests scan and join, no typing. Works with iPhone and Android cameras.</p>
     </div>
+
+    <!-- Google Maps -->
+    <div class="panel" role="tabpanel" id="p-maps" aria-labelledby="tab-maps" hidden>
+      <label for="mpQ" data-i="mpL">Google Maps link, or business name + city</label>
+      <input type="text" id="mpQ" autocomplete="off" autocapitalize="off" spellcheck="false" data-ph="mpPh" placeholder="https://maps.app.goo.gl/…  or  Bear Café, Pattaya" aria-describedby="mpHint mpQErr">
+      <p class="hint" id="mpHint"></p>
+      <p class="err" id="mpQErr" hidden role="alert"></p>
+      <div class="how2"><b data-i="mpHowT">Get your link in 10 seconds</b><ol><li data-i="mp1">Open Google Maps and find your place.</li><li data-i="mp2">Tap Share → Copy link.</li><li data-i="mp3">Paste it here. No link? Just type the name and the city.</li></ol></div>
+    </div>
+
+    <!-- Google review -->
+    <div class="panel" role="tabpanel" id="p-review" aria-labelledby="tab-review" hidden>
+      <label for="rvQ" data-i="rvL">Review link or Place ID</label>
+      <input type="text" id="rvQ" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://g.page/r/…/review" aria-describedby="rvQErr">
+      <p class="err" id="rvQErr" hidden role="alert"></p>
+      <div class="how2"><b data-i="rvHowT">Where do I find it?</b><ol><li data-i="rv1">Open your Google Business Profile (search your business on Google while signed in).</li><li data-i="rv2">Tap “Ask for reviews” (or “Get more reviews”).</li><li data-i="rv3">Copy the link and paste it here. A Place ID (starts with ChIJ…) also works.</li></ol></div>
+    </div>
+
     <p class="url" id="urlOut"></p>
   </section>
 
@@ -142,13 +388,13 @@ details.card[open]>summary{margin-bottom:6px}
   </section>
 
   <details class="card" id="adv">
-    <summary><h2><span class="num">3</span><span data-i="s3">Your touch</span><svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2></summary>
+    <summary><h2><span class="num">3</span><span data-i="s3">Your touch</span><svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></h2></summary>
     <div class="row">
       <div><label for="c1" data-i="c1L">QR colour</label><div class="col"><input type="color" id="c1"><small data-i="c1H">The dots and the 3 big corner squares</small></div></div>
       <div><label for="bgc" data-i="bgL">QR background</label><div class="col"><input type="color" id="bgc"><small data-i="bgH">The square behind the dots. Keep it light.</small></div></div>
     </div>
     <label class="tog"><input type="checkbox" id="gradOn"> <span data-i="grL">Colour gradient</span></label>
-    <div id="gradBox"><div class="col"><input type="color" id="c2"><small data-i="grH">End colour: the QR fades diagonally from the QR colour to this one</small></div></div>
+    <div id="gradBox"><div class="col"><input type="color" id="c2" aria-label="Gradient end colour"><small data-i="grH">End colour: the QR fades diagonally from the QR colour to this one</small></div></div>
     <div class="row">
       <div><label for="dots" data-i="dotL">Dot shape</label>
         <select id="dots"><option value="rounded" data-i="d1">Rounded</option><option value="dots" data-i="d2">Round</option><option value="classy-rounded" data-i="d3">Classy</option><option value="extra-rounded" data-i="d4">Bubbles</option><option value="square" data-i="d5">Pixels</option></select></div>
@@ -167,50 +413,57 @@ details.card[open]>summary{margin-bottom:6px}
   </details>
 </div>
 
-<style>
-.screen{position:sticky;top:76px}
-.tv{background:linear-gradient(160deg,#18287a,#0a1236);border-radius:28px;padding:16px;border:1px solid #3150c8;box-shadow:0 0 0 6px #0a1030,0 0 70px #2f6bff55}
-.stage{border-radius:18px;overflow:hidden;display:grid;place-items:center;background:repeating-conic-gradient(#18214d 0 25%,#111a3f 0 50%) 0 0/24px 24px}
-#out{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
-.badge{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;background:#08102a;border:1px solid #ffffff10;font-weight:800;font-size:15px}
-.badge i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--mute)}
-.badge.ok{border-color:#3ef0a055}
-.badge.ok i{background:var(--ok);box-shadow:0 0 12px var(--ok)}
-.badge.bad{border-color:#ffb64855}
-.badge.bad i{background:var(--warn);box-shadow:0 0 12px var(--warn)}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.btn{min-height:50px;border-radius:14px;border:1px solid var(--line);background:#0d1640;font-weight:800;cursor:pointer;transition:.15s}
-.btn:hover{border-color:#3a4ea8}
-.btn.main{grid-column:1/-1;font-size:17px;background:linear-gradient(90deg,#05b04b,var(--green) 60%,#2fe07a);border:0;box-shadow:0 8px 28px #06c75566;color:#fff}
-.btn.main:hover{filter:brightness(1.08)}
-.toast{min-height:22px;margin:10px 0 0;font-size:14px;color:var(--cyan);text-align:center}
-</style>
-<aside class="screen">
-  <div class="tv">
-    <div class="stage"><canvas id="out" width="1080" height="1080" aria-label="QR preview"></canvas></div>
-    <div class="badge" id="badge"><i></i><span data-i="enter">Enter your LINE ID to start</span></div>
+<aside class="screen" aria-label="Preview">
+  <div class="card pv">
+    <div class="stage"><canvas id="out" width="1080" height="1080" role="img" aria-label="QR preview"></canvas></div>
+    <p class="cap" id="cap" aria-live="polite"></p>
+    <div class="badge" id="badge" aria-live="polite"><i></i><span>…</span></div>
     <div class="btns">
-      <button class="btn main" id="dl" type="button" data-i="dl">Download HD PNG</button>
-      <button class="btn" id="copy" type="button" data-i="copy">Copy link</button>
-      <button class="btn" id="tune" type="button" data-i="tune">Customise</button>
+      <button class="btn main" id="dl" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5m0 0L6 8.6m4 3.9 4-3.9M4 15.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="dl">Download HD PNG</span></button>
+      <button class="btn" id="copy" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="7" width="9.5" height="9.5" rx="2.2"/><path d="M13 7V5.2A1.7 1.7 0 0 0 11.3 3.5H5.2a1.7 1.7 0 0 0-1.7 1.7v6.1A1.7 1.7 0 0 0 5.2 13H7"/></g></svg><span id="copyL">Copy link</span></button>
+      <button class="btn" id="tune" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3.5 6h7M14.5 6h2M3.5 14h2M9.5 14h7"/><circle cx="12.5" cy="6" r="2"/><circle cx="7.5" cy="14" r="2"/></g></svg><span data-i="tune">Customise</span></button>
     </div>
     <p class="toast" id="toast" role="status"></p>
+    <p class="privacy"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></g></svg><span data-i="priv">Made on your device. Nothing is uploaded.</span></p>
   </div>
 </aside>
-<style>
-.sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#020512e6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.sheet[hidden]{display:none}
-.sheetin{width:min(440px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid #3150c8;border-radius:24px;padding:18px;box-shadow:0 0 60px #2f6bff44;text-align:center}
-.sheetin h2{font-size:22px;margin-bottom:12px}
-.sheetin img{display:block;width:100%;height:auto;border-radius:16px;-webkit-touch-callout:default;user-select:auto}
-.sheetin .hint{margin:12px 0 0;font-size:14px}
-.sheetin .btns a{display:grid;place-items:center;text-decoration:none;color:inherit}
-#fileBtn.main+#closeBtn{grid-column:1/-1}
-</style>
+</main>
+
+<section class="sec" id="how" aria-labelledby="howT">
+  <h2 id="howT" data-i="howT">How it works</h2>
+  <ol class="steps">
+    <li><h3 data-i="st1">Pick a QR type</h3><p data-i="sd1">LINE, PromptPay, Wi-Fi, Maps or reviews: fill in one short form.</p></li>
+    <li><h3 data-i="st2">Make it yours</h3><p data-i="sd2">Choose one of 64 themes, colours and shapes, and add your logo if you like.</p></li>
+    <li><h3 data-i="st3">Download &amp; print</h3><p data-i="sd3">Get an HD PNG, already tested as scannable, ready for menus, tables and posters.</p></li>
+  </ol>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faqT">
+  <h2 id="faqT" data-i="faqT">Questions</h2>
+  <div class="faq">
+    <details><summary data-i="q1">Is it really free?</summary><p data-i="a1">Yes. No ads, no account, no premium plan. It is a small open-source project made for local businesses.</p></details>
+    <details><summary data-i="q2">Do the QR codes expire?</summary><p data-i="a2">Never. Your information is written directly inside the QR code (a static QR), with no redirect server in between that could stop working or ask you to pay later.</p></details>
+    <details><summary data-i="q3">Is my data uploaded?</summary><p data-i="a3">No. Everything is generated in your browser. Your PromptPay number, Wi-Fi password and logo never leave your device.</p></details>
+    <details><summary data-i="q4">Does PromptPay work with foreign apps?</summary><p data-i="a4">No: PromptPay QR codes are for Thai bank apps (and some Thai e-wallets). Most foreign banking apps can't pay them, so keep another option for tourists.</p></details>
+  </div>
+</section>
+
+<footer>
+  <span class="made" data-i="made">Made by Bear in Pattaya 🐻</span>
+  <a class="gh" href="https://github.com/thainange/asiaqr-studio" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.6 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.9l5-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-i="star">Star on GitHub</span></a>
+  <span data-i="lic">Free &amp; open source (MIT)</span>
+  <span class="fine"><span data-i="disc">Not affiliated with LINE, PromptPay or Google.</span> <span data-i="credits">Built with qr-code-styling and jsQR.</span></span>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <img id="dockImg" alt="">
+  <button class="btn main" id="dockDl" type="button" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5m0 0L6 8.6m4 3.9 4-3.9M4 15.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="dl">Download HD PNG</span></button>
+</div>
+
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
   <div class="sheetin">
     <h2 id="sheetT" data-i="readyT">Your QR is ready</h2>
-    <img id="sheetImg" alt="LINE QR">
+    <img id="sheetImg" alt="QR code">
     <p class="hint" data-i="hold">Or press and hold the image, then "Save image".</p>
     <div class="btns">
       <button class="btn main" id="shareBtn" type="button" data-i="shareB">Save / Share</button>
@@ -219,17 +472,36 @@ details.card[open]>summary{margin-bottom:6px}
     </div>
   </div>
 </div>
-</main>
-
-<style>
-footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 40px}
-footer b{color:var(--ink)}
-</style>
-<footer><span data-i="foot1">Made by</span> <b>Bear</b> · <span data-i="foot2">100% local, nothing is sent anywhere · Static QR codes never expire · Not affiliated with LINE</span></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
+/* PromptPay : construit localement, sans librairie (EMVCo / Thai QR Payment + CRC16-CCITT-FALSE).
+   Fonctions pures, testables depuis la console : buildPromptPay('0812345678'), buildPromptPay('0812345678', 150) */
+function crc16ccitt(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function ppTarget(raw){
+  let s=String(raw==null?'':raw).trim().replace(/[\s\-.()]/g,'');
+  if(/^\+?66\d{9}$/.test(s))s='0'+s.replace(/^\+?66/,'');
+  if(!/^\d+$/.test(s))return null;
+  if(/^0\d{9}$/.test(s))return{tag:'01',kind:'phone',digits:s,value:('66'+s.slice(1)).padStart(13,'0')};
+  if(s.length===13)return{tag:'02',kind:'id',digits:s,value:s};
+  if(s.length===15)return{tag:'03',kind:'ewallet',digits:s,value:s};
+  return null}
+function ppAmount(raw){
+  if(raw==null)return null;let s=String(raw).trim().replace(/[,\s฿]/g,'');if(s==='')return null;
+  if(!/^\d+(\.\d{1,2})?$/.test(s)&&!/^\.\d{1,2}$/.test(s))return NaN;
+  const n=Number(s);if(!(n>0)||n>9999999.99)return NaN;return n.toFixed(2)}
+function buildPromptPay(id,amount){
+  const tg=ppTarget(id);if(!tg)throw new Error('Invalid PromptPay ID: use a 10-digit mobile number, a 13-digit ID or a 15-digit e-wallet ID');
+  const amt=ppAmount(amount);if(Number.isNaN(amt))throw new Error('Invalid amount');
+  const f=(k,v)=>k+String(v.length).padStart(2,'0')+v;
+  const p=f('00','01')+f('01',amt?'12':'11')+f('29',f('00','A000000677010111')+f(tg.tag,tg.value))+f('58','TH')+f('53','764')+(amt?f('54',amt):'')+'6304';
+  return p+crc16ccitt(p)}
+/* Wi-Fi : WIFI:T:WPA;S:<ssid>;P:<pass>;H:true;;  (\ ; , : " échappés) */
+function buildWifi(ssid,pass,sec,hidden){
+  const e=s=>String(s).replace(/([\\;,:"])/g,'\\$1'),t=sec==='nopass'?'nopass':(sec==='WEP'?'WEP':'WPA');
+  return 'WIFI:T:'+t+';S:'+e(ssid)+';'+(t!=='nopass'?'P:'+e(pass||'')+';':'')+(hidden?'H:true;':'')+';'}
+window.buildPromptPay=buildPromptPay;window.buildWifi=buildWifi;
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -360,45 +632,116 @@ const SKINS=[
 ];
 /* ---------- langues ---------- */
 const L={
-en:{h1:'Your LINE QR, <em>your style</em>',tag:'Pick one of 64 themes, add your logo, download. Free, no ads, never expires.',p1:'Free forever',p2:'No ads',p3:'100% in your browser',
- s1:'Your LINE',mId:'I have my ID',mImg:'I have my LINE QR',idL:'LINE ID',idPh:'alexbear or @myshop',idH:'Personal ID: type it as is. Official account: it starts with @.',imgL:'Screenshot of your LINE QR (Profile → QR code)',imgH:'We read the link inside, then you customise it.',
+en:{langL:'Language',themeT:'Switch light / dark mode',typesL:'QR type',eyebrow:'LINE · PromptPay · Wi-Fi · Google',
+ h1:'Beautiful QR codes, <em>made for Asia</em>',tag:'Free styled QR codes for LINE, PromptPay, Wi-Fi, Google Maps and Google reviews — no ads, no sign-up, never expire.',p1:'Free forever',p2:'No ads',p3:'Never expires · nothing uploaded',
+ tLine:'LINE',tPP:'PromptPay',tWifi:'Wi-Fi',tMaps:'Maps',tRev:'Review',
+ fLine:'Your LINE',fPP:'PromptPay payment',fWifi:'Your Wi-Fi',fMaps:'Your place on Google Maps',fRev:'Your Google review link',
+ dLine:'Customers add you on LINE in one scan.',dPP:'Get paid from any Thai bank app, straight to your account.',dWifi:'Guests join your Wi-Fi without typing the password.',dMaps:'One scan opens your location in Google Maps.',dRev:'Send happy customers straight to the review form.',
+ mId:'I have my ID',mImg:'I have my LINE QR',idL:'LINE ID',idPh:'alexbear or @myshop',idH:'Personal ID: type it as is. Official account: it starts with @.',imgL:'Screenshot of your LINE QR (Profile → QR code)',imgH:'We read the link inside, then you customise it.',
+ ppL:'PromptPay number',ppPh:'081 234 5678',ppH:'Mobile number (10 digits), national ID / tax ID (13 digits) or e-wallet ID (15 digits).',amtL:'Amount',optional:'(optional)',amtH:'Leave empty and the customer types the amount in their app.',
+ ppErrId:'Use a 10-digit mobile number starting with 0, a 13-digit ID or a 15-digit e-wallet ID.',ppErrAmt:'Type an amount like 150 or 150.50 (2 decimals max).',ppNote:'Scanned by Thai bank apps (K PLUS, SCB EASY, Krungthai NEXT…). Double-check the name shown in the app before paying.',
+ payTo:'Pay to',anyAmt:'any amount',idCard:'ID',ewal:'e-Wallet',
+ ssidL:'Network name (SSID)',secL:'Security',secWpa:'WPA / WPA2 / WPA3',secWep:'WEP (old routers)',secNone:'None (open network)',passL:'Password',show:'Show',hide:'Hide',hidL:'Hidden network (not broadcast)',
+ wfH:'Print it on table cards: guests scan and join, no typing. Works with iPhone and Android cameras.',wfErrSsid:'Type the network name.',wfErrPass:'Type the Wi-Fi password.',wfErrWpa:'WPA passwords have 8 to 63 characters.',
+ mpL:'Google Maps link, or business name + city',mpPh:'https://maps.app.goo.gl/…  or  Bear Café, Pattaya',mpIsLink:'Google Maps link detected.',mpIsName:'We will search this name on Google Maps. Add the city to be precise.',mpErr:"This link isn't from Google Maps. It should start with maps.app.goo.gl or google.com/maps.",
+ mpHowT:'Get your link in 10 seconds',mp1:'Open Google Maps and find your place.',mp2:'Tap Share → Copy link.',mp3:'Paste it here. No link? Just type the name and the city.',
+ rvL:'Review link or Place ID',rvErr:'Paste the “Ask for reviews” link (g.page/r/…/review) or a Place ID.',rvHowT:'Where do I find it?',rv1:'Open your Google Business Profile (search your business on Google while signed in).',rv2:'Tap “Ask for reviews” (or “Get more reviews”).',rv3:'Copy the link and paste it here. A Place ID (starts with ChIJ…) also works.',
+ capMaps:'Opens in Google Maps',capRev:'Opens the Google review form',capWifi:'Wi-Fi',open:'open',
  s2:'Your theme',s3:'Your touch',c1L:'QR colour',c1H:'The dots and the 3 big corner squares',bgL:'QR background',bgH:'The square behind the dots. Keep it light.',grL:'Colour gradient',grH:'End colour: the QR fades diagonally from the QR colour to this one',
  dotL:'Dot shape',d1:'Rounded',d2:'Round',d3:'Classy',d4:'Bubbles',d5:'Pixels',corL:'Corner shape',k1:'Rounded',k2:'Round',k3:'Square',bdL:'Border with the theme artwork',
  lgT:'Logo or photo in the centre (optional)',lsL:'Logo size',lgH:'A square logo works best (PNG, JPG). It is cropped into a circle. Max 30% of the QR width, beyond that it becomes unreadable. If the badge turns orange, go smaller.',lgDel:'Remove logo',
- enter:'Enter your LINE ID to start',dl:'Download HD PNG',copy:'Copy link',tune:'Customise',foot1:'Made by',foot2:'100% local, nothing is sent anywhere · Static QR codes never expire · Not affiliated with LINE',
- link:'QR link:',notLine:"This doesn't look like a LINE link, but the QR will still work.",checking:'Checking…',ok:'Scannable: tested and approved',badLogo:'Risky: make the logo smaller',badCt:'Risky: add more contrast between the QR colour and the background',
+ eLine:'Enter your LINE ID to start',ePP:'Enter a PromptPay number to start',eWifi:'Enter your Wi-Fi name to start',eMaps:'Paste a link or type a name to start',eRev:'Paste your review link to start',fix:'Check the field in red',
+ dl:'Download HD PNG',copy:'Copy link',copyTxt:'Copy QR text',tune:'Customise',priv:'Made on your device. Nothing is uploaded.',
+ link:'Inside the QR:',notLine:"This doesn't look like a LINE link, but the QR will still work.",checking:'Checking…',ok:'Scannable: tested and approved',badLogo:'Risky: make the logo smaller',badCt:'Risky: add more contrast between the QR colour and the background',
  err:'Error:',errEnd:'Remove the logo or try again.',reading:'Reading…',noQr:'No QR found. Try a sharper screenshot showing the whole QR.',qrLine:'LINE QR read, now customise it!',qrNot:"QR read, but it isn't a LINE link.",
- imgBad:'Unreadable image: try a PNG or JPG',readyT:'Your QR is ready',shareB:'Save / Share',hold:'Or press and hold the image, then "Save image".',fileB:'Download file',closeB:'Close',saved:'Saved:',cancel:'Download cancelled',noDl:'Download not possible here',dled:'Downloaded:',first:'Enter your LINE ID first',copied:'Link copied',here:'Your QR appears here',slow:'the QR is taking too long',
+ imgBad:'Unreadable image: try a PNG or JPG',readyT:'Your QR is ready',shareB:'Save / Share',hold:'Or press and hold the image, then "Save image".',fileB:'Download file',closeB:'Close',saved:'Saved:',cancel:'Download cancelled',noDl:'Download not possible here',dled:'Downloaded:',first:'Fill in the form first',copied:'Copied',here:'Your QR appears here',
+ howT:'How it works',st1:'Pick a QR type',sd1:'LINE, PromptPay, Wi-Fi, Maps or reviews: fill in one short form.',st2:'Make it yours',sd2:'Choose one of 64 themes, colours and shapes, and add your logo if you like.',st3:'Download & print',sd3:'Get an HD PNG, already tested as scannable, ready for menus, tables and posters.',
+ faqT:'Questions',q1:'Is it really free?',a1:'Yes. No ads, no account, no premium plan. It is a small open-source project made for local businesses.',q2:'Do the QR codes expire?',a2:'Never. Your information is written directly inside the QR code (a static QR), with no redirect server in between that could stop working or ask you to pay later.',q3:'Is my data uploaded?',a3:'No. Everything is generated in your browser. Your PromptPay number, Wi-Fi password and logo never leave your device.',q4:'Does PromptPay work with foreign apps?',a4:"No: PromptPay QR codes are for Thai bank apps (and some Thai e-wallets). Most foreign banking apps can't pay them, so keep another option for tourists.",
+ made:'Made by Bear in Pattaya 🐻',star:'Star on GitHub',lic:'Free & open source (MIT)',disc:'Not affiliated with LINE, PromptPay or Google.',credits:'Built with qr-code-styling and jsQR.',
  cats:{manga:'Manga & anime',animal:'Animals',pays:'Countries',cute:'Cute',cyber:'Cyber & future',jeux:'Video games',bouffe:'Food',voitures:'Cars',sport:'Sport',voyage:'Travel',classic:'Classic'}},
-th:{h1:'QR LINE ของคุณ <em>ในสไตล์คุณ</em>',tag:'เลือกธีมจาก 64 แบบ ใส่โลโก้ แล้วดาวน์โหลด ฟรี ไม่มีโฆษณา ไม่มีวันหมดอายุ',p1:'ฟรีตลอดไป',p2:'ไม่มีโฆษณา',p3:'ทำงานในเบราว์เซอร์ 100%',
- s1:'LINE ของคุณ',mId:'ฉันมีไอดี',mImg:'ฉันมี QR LINE',idL:'ไอดี LINE',idPh:'alexbear หรือ @myshop',idH:'ไอดีส่วนตัว: พิมพ์ตามที่เป็น บัญชีทางการ: ขึ้นต้นด้วย @',imgL:'ภาพหน้าจอ QR LINE ของคุณ (โปรไฟล์ → คิวอาร์โค้ด)',imgH:'เราจะอ่านลิงก์ในนั้น แล้วคุณปรับแต่งได้เลย',
+
+th:{langL:'ภาษา',themeT:'สลับโหมดสว่าง / มืด',typesL:'ประเภท QR',eyebrow:'LINE · พร้อมเพย์ · Wi-Fi · Google',
+ h1:'QR โค้ดสวย ๆ <em>ทำมาเพื่อเอเชีย</em>',tag:'สร้าง QR สวย ๆ ฟรี สำหรับ LINE, พร้อมเพย์, Wi-Fi, Google Maps และรีวิว Google — ไม่มีโฆษณา ไม่ต้องสมัคร ไม่มีวันหมดอายุ',p1:'ฟรีตลอดไป',p2:'ไม่มีโฆษณา',p3:'ไม่หมดอายุ · ไม่อัปโหลดข้อมูล',
+ tLine:'LINE',tPP:'พร้อมเพย์',tWifi:'Wi-Fi',tMaps:'แผนที่',tRev:'รีวิว',
+ fLine:'LINE ของคุณ',fPP:'รับเงินพร้อมเพย์',fWifi:'Wi-Fi ของคุณ',fMaps:'ร้านของคุณบน Google Maps',fRev:'ลิงก์รีวิว Google ของคุณ',
+ dLine:'ลูกค้าสแกนครั้งเดียว ก็แอด LINE คุณได้ทันที',dPP:'รับเงินจากแอปธนาคารไทยได้ทุกแอป เข้าบัญชีคุณโดยตรง',dWifi:'แขกต่อ Wi-Fi ได้เลย ไม่ต้องพิมพ์รหัส',dMaps:'สแกนครั้งเดียว เปิดตำแหน่งร้านใน Google Maps',dRev:'พาลูกค้าที่ประทับใจไปหน้าเขียนรีวิวได้ทันที',
+ mId:'ฉันมีไอดี',mImg:'ฉันมี QR LINE',idL:'ไอดี LINE',idPh:'alexbear หรือ @myshop',idH:'ไอดีส่วนตัว: พิมพ์ตามที่เป็น บัญชีทางการ: ขึ้นต้นด้วย @',imgL:'ภาพหน้าจอ QR LINE ของคุณ (โปรไฟล์ → คิวอาร์โค้ด)',imgH:'เราจะอ่านลิงก์ในนั้น แล้วคุณปรับแต่งได้เลย',
+ ppL:'หมายเลขพร้อมเพย์',ppPh:'081 234 5678',ppH:'เบอร์มือถือ (10 หลัก) เลขบัตรประชาชน / เลขผู้เสียภาษี (13 หลัก) หรือเลข e-Wallet (15 หลัก)',amtL:'จำนวนเงิน',optional:'(ไม่บังคับ)',amtH:'เว้นว่างไว้ ให้ลูกค้าใส่จำนวนเงินเองในแอป',
+ ppErrId:'ใส่เบอร์มือถือ 10 หลักที่ขึ้นต้นด้วย 0, เลข 13 หลัก หรือเลข e-Wallet 15 หลัก',ppErrAmt:'ใส่จำนวนเงิน เช่น 150 หรือ 150.50 (ทศนิยมไม่เกิน 2 ตำแหน่ง)',ppNote:'สแกนได้ด้วยแอปธนาคารไทย (K PLUS, SCB EASY, Krungthai NEXT…) ตรวจชื่อผู้รับในแอปทุกครั้งก่อนโอน',
+ payTo:'โอนให้',anyAmt:'ระบุยอดเอง',idCard:'เลขประจำตัว',ewal:'e-Wallet',
+ ssidL:'ชื่อเครือข่าย (SSID)',secL:'ความปลอดภัย',secWpa:'WPA / WPA2 / WPA3',secWep:'WEP (เราเตอร์รุ่นเก่า)',secNone:'ไม่มี (เครือข่ายเปิด)',passL:'รหัสผ่าน',show:'แสดง',hide:'ซ่อน',hidL:'เครือข่ายซ่อน (ไม่แสดงชื่อ)',
+ wfH:'พิมพ์วางบนโต๊ะได้เลย แขกสแกนแล้วเชื่อมต่อทันที ไม่ต้องพิมพ์ ใช้ได้กับกล้อง iPhone และ Android',wfErrSsid:'ใส่ชื่อเครือข่าย',wfErrPass:'ใส่รหัสผ่าน Wi-Fi',wfErrWpa:'รหัสผ่าน WPA ต้องมี 8 ถึง 63 ตัวอักษร',
+ mpL:'ลิงก์ Google Maps หรือชื่อร้าน + เมือง',mpPh:'https://maps.app.goo.gl/…  หรือ  Bear Café, พัทยา',mpIsLink:'พบลิงก์ Google Maps แล้ว',mpIsName:'เราจะค้นหาชื่อนี้ใน Google Maps ใส่ชื่อเมืองด้วยจะแม่นยำกว่า',mpErr:'ลิงก์นี้ไม่ใช่ของ Google Maps ควรขึ้นต้นด้วย maps.app.goo.gl หรือ google.com/maps',
+ mpHowT:'หาลิงก์ได้ใน 10 วินาที',mp1:'เปิด Google Maps แล้วค้นหาร้านของคุณ',mp2:'แตะ แชร์ → คัดลอกลิงก์',mp3:'วางที่นี่ ถ้าไม่มีลิงก์ พิมพ์ชื่อร้านและเมืองก็ได้',
+ rvL:'ลิงก์รีวิว หรือ Place ID',rvErr:'วางลิงก์จาก “ขอรีวิว” (g.page/r/…/review) หรือ Place ID',rvHowT:'หาลิงก์ได้ที่ไหน?',rv1:'เปิด Google Business Profile ของคุณ (ล็อกอินแล้วค้นหาชื่อร้านใน Google)',rv2:'แตะ “ขอรีวิว” (หรือ “รับรีวิวเพิ่ม”)',rv3:'คัดลอกลิงก์แล้ววางที่นี่ ใช้ Place ID (ขึ้นต้นด้วย ChIJ…) ก็ได้',
+ capMaps:'เปิดใน Google Maps',capRev:'เปิดหน้าเขียนรีวิว Google',capWifi:'Wi-Fi',open:'เปิด',
  s2:'ธีมของคุณ',s3:'ปรับแต่งเพิ่มเติม',c1L:'สี QR',c1H:'จุด และสี่เหลี่ยมใหญ่ 3 มุม',bgL:'พื้นหลัง QR',bgH:'สี่เหลี่ยมด้านหลังจุด ควรใช้สีอ่อน',grL:'ไล่เฉดสี',grH:'สีปลายทาง: QR จะไล่สีแนวทแยงจากสี QR มาเป็นสีนี้',
  dotL:'รูปทรงจุด',d1:'มน',d2:'กลม',d3:'คลาสสิก',d4:'ฟองสบู่',d5:'พิกเซล',corL:'รูปทรงมุม',k1:'มน',k2:'กลม',k3:'เหลี่ยม',bdL:'กรอบลายตามธีม',
  lgT:'โลโก้หรือรูปตรงกลาง (ไม่บังคับ)',lsL:'ขนาดโลโก้',lgH:'โลโก้สี่เหลี่ยมจัตุรัสดีที่สุด (PNG, JPG) จะถูกครอปเป็นวงกลม สูงสุด 30% ของความกว้าง QR ถ้าใหญ่กว่านั้นจะสแกนไม่ได้ ถ้าป้ายเปลี่ยนเป็นสีส้ม ให้ลดขนาดลง',lgDel:'ลบโลโก้',
- enter:'ใส่ไอดี LINE เพื่อเริ่ม',dl:'ดาวน์โหลด PNG ความละเอียดสูง',copy:'คัดลอกลิงก์',tune:'ปรับแต่ง',foot1:'สร้างโดย',foot2:'ทำงานในเครื่อง 100% ไม่ส่งข้อมูลไปไหน · QR แบบคงที่ ไม่มีวันหมดอายุ · ไม่มีส่วนเกี่ยวข้องกับ LINE',
- link:'ลิงก์ QR:',notLine:'ลิงก์นี้ดูไม่เหมือนลิงก์ LINE แต่ QR ยังใช้งานได้',checking:'กำลังตรวจสอบ…',ok:'สแกนได้: ทดสอบแล้ว ผ่าน',badLogo:'เสี่ยง: ลดขนาดโลโก้ลง',badCt:'เสี่ยง: เพิ่มความต่างของสี QR กับพื้นหลัง',
+ eLine:'ใส่ไอดี LINE เพื่อเริ่ม',ePP:'ใส่หมายเลขพร้อมเพย์เพื่อเริ่ม',eWifi:'ใส่ชื่อ Wi-Fi เพื่อเริ่ม',eMaps:'วางลิงก์หรือพิมพ์ชื่อร้านเพื่อเริ่ม',eRev:'วางลิงก์รีวิวเพื่อเริ่ม',fix:'ตรวจช่องที่เป็นสีแดง',
+ dl:'ดาวน์โหลด PNG คมชัด',copy:'คัดลอกลิงก์',copyTxt:'คัดลอกข้อความ QR',tune:'ปรับแต่ง',priv:'สร้างในเครื่องคุณ ไม่มีการอัปโหลดใด ๆ',
+ link:'ข้อมูลใน QR:',notLine:'ลิงก์นี้ดูไม่เหมือนลิงก์ LINE แต่ QR ยังใช้งานได้',checking:'กำลังตรวจสอบ…',ok:'สแกนได้: ทดสอบแล้ว ผ่าน',badLogo:'เสี่ยง: ลดขนาดโลโก้ลง',badCt:'เสี่ยง: เพิ่มความต่างของสี QR กับพื้นหลัง',
  err:'ข้อผิดพลาด:',errEnd:'ลบโลโก้หรือลองใหม่อีกครั้ง',reading:'กำลังอ่าน…',noQr:'ไม่พบ QR ลองใช้ภาพที่ชัดกว่านี้และเห็น QR ทั้งหมด',qrLine:'อ่าน QR LINE แล้ว ปรับแต่งได้เลย!',qrNot:'อ่าน QR ได้ แต่ไม่ใช่ลิงก์ LINE',
- imgBad:'อ่านรูปไม่ได้ ลองใช้ PNG หรือ JPG',readyT:'QR ของคุณพร้อมแล้ว',shareB:'บันทึก / แชร์',hold:'หรือกดค้างที่รูป แล้วเลือก "บันทึกรูปภาพ"',fileB:'ดาวน์โหลดไฟล์',closeB:'ปิด',saved:'บันทึกแล้ว:',cancel:'ยกเลิกการดาวน์โหลด',noDl:'ดาวน์โหลดที่นี่ไม่ได้',dled:'ดาวน์โหลดแล้ว:',first:'ใส่ไอดี LINE ก่อน',copied:'คัดลอกลิงก์แล้ว',here:'QR ของคุณจะแสดงที่นี่',slow:'QR ใช้เวลานานเกินไป',
+ imgBad:'อ่านรูปไม่ได้ ลองใช้ PNG หรือ JPG',readyT:'QR ของคุณพร้อมแล้ว',shareB:'บันทึก / แชร์',hold:'หรือกดค้างที่รูป แล้วเลือก "บันทึกรูปภาพ"',fileB:'ดาวน์โหลดไฟล์',closeB:'ปิด',saved:'บันทึกแล้ว:',cancel:'ยกเลิกการดาวน์โหลด',noDl:'ดาวน์โหลดที่นี่ไม่ได้',dled:'ดาวน์โหลดแล้ว:',first:'กรอกข้อมูลก่อน',copied:'คัดลอกแล้ว',here:'QR ของคุณจะแสดงที่นี่',
+ howT:'ใช้งานยังไง',st1:'เลือกประเภท QR',sd1:'LINE, พร้อมเพย์, Wi-Fi, แผนที่ หรือรีวิว กรอกฟอร์มสั้น ๆ แค่ช่องเดียว',st2:'แต่งให้เป็นสไตล์คุณ',sd2:'เลือกจาก 64 ธีม สี และรูปทรง ใส่โลโก้ร้านได้ตามชอบ',st3:'ดาวน์โหลดแล้วพิมพ์',sd3:'ได้ไฟล์ PNG คมชัด ทดสอบสแกนให้แล้ว พร้อมใช้กับเมนู โต๊ะ และโปสเตอร์',
+ faqT:'คำถามที่พบบ่อย',q1:'ฟรีจริงไหม?',a1:'ฟรีจริง ไม่มีโฆษณา ไม่ต้องสมัคร ไม่มีแพ็กเกจพรีเมียม เป็นโปรเจกต์โอเพนซอร์สเล็ก ๆ ที่ทำเพื่อร้านค้าในท้องถิ่น',q2:'QR โค้ดมีวันหมดอายุไหม?',a2:'ไม่มีเลย ข้อมูลถูกบันทึกไว้ใน QR โดยตรง (QR แบบคงที่) ไม่ผ่านเซิร์ฟเวอร์กลางที่อาจหยุดทำงานหรือเรียกเก็บเงินภายหลัง',q3:'ข้อมูลของฉันถูกอัปโหลดไหม?',a3:'ไม่ ทุกอย่างสร้างในเบราว์เซอร์ของคุณ เบอร์พร้อมเพย์ รหัส Wi-Fi และโลโก้ ไม่ออกจากเครื่องคุณเลย',q4:'พร้อมเพย์ใช้กับแอปต่างประเทศได้ไหม?',a4:'ไม่ได้ QR พร้อมเพย์ใช้ได้กับแอปธนาคารไทย (และ e-Wallet ไทยบางเจ้า) แอปธนาคารต่างประเทศส่วนใหญ่จ่ายไม่ได้ ควรมีช่องทางอื่นไว้สำหรับนักท่องเที่ยว',
+ made:'สร้างโดย Bear ที่พัทยา 🐻',star:'กดดาวบน GitHub',lic:'ฟรีและโอเพนซอร์ส (MIT)',disc:'ไม่มีส่วนเกี่ยวข้องกับ LINE, พร้อมเพย์ หรือ Google',credits:'สร้างด้วย qr-code-styling และ jsQR',
  cats:{manga:'มังงะและอนิเมะ',animal:'สัตว์',pays:'ประเทศ',cute:'น่ารัก',cyber:'ไซเบอร์และอนาคต',jeux:'วิดีโอเกม',bouffe:'อาหาร',voitures:'รถยนต์',sport:'กีฬา',voyage:'ท่องเที่ยว',classic:'คลาสสิก'}},
-ko:{h1:'나만의 LINE QR, <em>내 스타일로</em>',tag:'64가지 테마 중 하나를 고르고, 로고를 넣고, 다운로드하세요. 무료, 광고 없음, 만료 없음.',p1:'평생 무료',p2:'광고 없음',p3:'100% 브라우저에서',
- s1:'내 LINE',mId:'ID가 있어요',mImg:'LINE QR이 있어요',idL:'LINE ID',idPh:'alexbear 또는 @myshop',idH:'개인 ID: 그대로 입력하세요. 공식 계정: @로 시작합니다.',imgL:'LINE QR 스크린샷 (프로필 → QR 코드)',imgH:'안의 링크를 읽은 뒤 꾸밀 수 있어요.',
+
+ko:{langL:'언어',themeT:'라이트 / 다크 모드 전환',typesL:'QR 종류',eyebrow:'LINE · PromptPay · Wi-Fi · Google',
+ h1:'아시아를 위한 <em>예쁜 QR 코드</em>',tag:'LINE, PromptPay, Wi-Fi, Google 지도, Google 리뷰용 QR 코드를 예쁘게, 무료로 — 광고 없음, 가입 없음, 만료 없음.',p1:'평생 무료',p2:'광고 없음',p3:'만료 없음 · 업로드 없음',
+ tLine:'LINE',tPP:'PromptPay',tWifi:'Wi-Fi',tMaps:'지도',tRev:'리뷰',
+ fLine:'내 LINE',fPP:'PromptPay 결제',fWifi:'내 Wi-Fi',fMaps:'Google 지도 속 내 가게',fRev:'내 Google 리뷰 링크',
+ dLine:'한 번 스캔하면 바로 LINE 친구 추가.',dPP:'태국 은행 앱이라면 어디서든 내 계좌로 바로 결제받으세요.',dWifi:'손님이 비밀번호를 입력하지 않고 Wi-Fi에 연결해요.',dMaps:'한 번 스캔으로 Google 지도에서 가게 위치가 열려요.',dRev:'만족한 손님을 리뷰 작성 화면으로 바로 안내하세요.',
+ mId:'ID가 있어요',mImg:'LINE QR이 있어요',idL:'LINE ID',idPh:'alexbear 또는 @myshop',idH:'개인 ID: 그대로 입력하세요. 공식 계정: @로 시작합니다.',imgL:'LINE QR 스크린샷 (프로필 → QR 코드)',imgH:'안의 링크를 읽은 뒤 꾸밀 수 있어요.',
+ ppL:'PromptPay 번호',ppPh:'081 234 5678',ppH:'휴대폰 번호(10자리), 주민번호 / 납세자 번호(13자리) 또는 e-Wallet ID(15자리).',amtL:'금액',optional:'(선택)',amtH:'비워 두면 손님이 앱에서 금액을 직접 입력해요.',
+ ppErrId:'0으로 시작하는 10자리 휴대폰 번호, 13자리 ID 또는 15자리 e-Wallet ID를 입력하세요.',ppErrAmt:'150 또는 150.50처럼 입력하세요 (소수점 둘째 자리까지).',ppNote:'태국 은행 앱(K PLUS, SCB EASY, Krungthai NEXT…)으로 스캔해요. 결제 전 앱에 표시되는 이름을 꼭 확인하세요.',
+ payTo:'받는 사람',anyAmt:'금액 자유 입력',idCard:'ID',ewal:'e-Wallet',
+ ssidL:'네트워크 이름 (SSID)',secL:'보안',secWpa:'WPA / WPA2 / WPA3',secWep:'WEP (구형 공유기)',secNone:'없음 (개방형 네트워크)',passL:'비밀번호',show:'보기',hide:'숨기기',hidL:'숨겨진 네트워크 (이름 비공개)',
+ wfH:'테이블 카드에 인쇄해 두세요. 손님은 스캔만 하면 바로 연결돼요. iPhone·Android 카메라 모두 지원.',wfErrSsid:'네트워크 이름을 입력하세요.',wfErrPass:'Wi-Fi 비밀번호를 입력하세요.',wfErrWpa:'WPA 비밀번호는 8~63자예요.',
+ mpL:'Google 지도 링크 또는 가게 이름 + 도시',mpPh:'https://maps.app.goo.gl/…  또는  Bear Café, Pattaya',mpIsLink:'Google 지도 링크를 확인했어요.',mpIsName:'이 이름으로 Google 지도에서 검색해요. 도시 이름을 함께 쓰면 더 정확해요.',mpErr:'Google 지도 링크가 아니에요. maps.app.goo.gl 또는 google.com/maps로 시작해야 해요.',
+ mpHowT:'10초 만에 링크 받기',mp1:'Google 지도에서 내 가게를 찾으세요.',mp2:'공유 → 링크 복사를 누르세요.',mp3:'여기에 붙여 넣으세요. 링크가 없으면 이름과 도시만 입력해도 돼요.',
+ rvL:'리뷰 링크 또는 Place ID',rvErr:'“리뷰 요청” 링크(g.page/r/…/review) 또는 Place ID를 붙여 넣으세요.',rvHowT:'어디서 찾나요?',rv1:'Google 비즈니스 프로필을 여세요 (로그인한 상태로 Google에서 가게 이름 검색).',rv2:'“리뷰 요청”(또는 “리뷰 더 받기”)을 누르세요.',rv3:'링크를 복사해 여기에 붙여 넣으세요. Place ID(ChIJ…로 시작)도 돼요.',
+ capMaps:'Google 지도에서 열림',capRev:'Google 리뷰 작성 화면이 열려요',capWifi:'Wi-Fi',open:'개방형',
  s2:'테마 선택',s3:'세부 꾸미기',c1L:'QR 색상',c1H:'점과 모서리의 큰 사각형 3개',bgL:'QR 배경',bgH:'점 뒤의 사각형. 밝은 색을 유지하세요.',grL:'그라데이션',grH:'끝 색상: QR 색상에서 이 색으로 대각선으로 바뀝니다',
  dotL:'점 모양',d1:'둥근 모서리',d2:'원형',d3:'클래시',d4:'버블',d5:'픽셀',corL:'모서리 모양',k1:'둥근 모서리',k2:'원형',k3:'사각형',bdL:'테마 일러스트 테두리',
  lgT:'가운데 로고 또는 사진 (선택)',lsL:'로고 크기',lgH:'정사각형 로고가 가장 좋아요 (PNG, JPG). 원형으로 잘립니다. QR 너비의 최대 30%, 그보다 크면 인식되지 않아요. 배지가 주황색이 되면 줄이세요.',lgDel:'로고 삭제',
- enter:'시작하려면 LINE ID를 입력하세요',dl:'고화질 PNG 다운로드',copy:'링크 복사',tune:'꾸미기',foot1:'만든 사람',foot2:'100% 로컬, 어떤 데이터도 전송되지 않아요 · 정적 QR은 만료되지 않아요 · LINE과 무관한 프로젝트입니다',
- link:'QR 링크:',notLine:'LINE 링크처럼 보이지 않지만 QR은 작동합니다.',checking:'확인 중…',ok:'스캔 가능: 테스트 통과',badLogo:'위험: 로고 크기를 줄이세요',badCt:'위험: QR 색상과 배경의 대비를 높이세요',
+ eLine:'시작하려면 LINE ID를 입력하세요',ePP:'시작하려면 PromptPay 번호를 입력하세요',eWifi:'시작하려면 Wi-Fi 이름을 입력하세요',eMaps:'링크를 붙여 넣거나 이름을 입력하세요',eRev:'시작하려면 리뷰 링크를 붙여 넣으세요',fix:'빨간색 칸을 확인하세요',
+ dl:'고화질 PNG 다운로드',copy:'링크 복사',copyTxt:'QR 내용 복사',tune:'꾸미기',priv:'내 기기에서 만들어져요. 아무것도 업로드되지 않아요.',
+ link:'QR 내용:',notLine:'LINE 링크처럼 보이지 않지만 QR은 작동합니다.',checking:'확인 중…',ok:'스캔 가능: 테스트 통과',badLogo:'위험: 로고 크기를 줄이세요',badCt:'위험: QR 색상과 배경의 대비를 높이세요',
  err:'오류:',errEnd:'로고를 삭제하거나 다시 시도하세요.',reading:'읽는 중…',noQr:'QR을 찾지 못했어요. QR 전체가 보이는 선명한 스크린샷을 사용하세요.',qrLine:'LINE QR을 읽었어요. 이제 꾸며보세요!',qrNot:'QR을 읽었지만 LINE 링크가 아니에요.',
- imgBad:'이미지를 읽을 수 없어요: PNG나 JPG를 사용하세요',readyT:'QR이 준비됐어요',shareB:'저장 / 공유',hold:'또는 이미지를 길게 누른 뒤 "이미지 저장"을 누르세요.',fileB:'파일 다운로드',closeB:'닫기',saved:'저장됨:',cancel:'다운로드 취소됨',noDl:'여기서는 다운로드할 수 없어요',dled:'다운로드됨:',first:'먼저 LINE ID를 입력하세요',copied:'링크 복사됨',here:'여기에 QR이 표시됩니다',slow:'QR 생성이 너무 오래 걸려요',
+ imgBad:'이미지를 읽을 수 없어요: PNG나 JPG를 사용하세요',readyT:'QR이 준비됐어요',shareB:'저장 / 공유',hold:'또는 이미지를 길게 누른 뒤 "이미지 저장"을 누르세요.',fileB:'파일 다운로드',closeB:'닫기',saved:'저장됨:',cancel:'다운로드 취소됨',noDl:'여기서는 다운로드할 수 없어요',dled:'다운로드됨:',first:'먼저 내용을 입력하세요',copied:'복사됨',here:'여기에 QR이 표시됩니다',
+ howT:'이용 방법',st1:'QR 종류 고르기',sd1:'LINE, PromptPay, Wi-Fi, 지도, 리뷰 중 하나를 고르고 짧은 양식만 채우세요.',st2:'나만의 스타일로',sd2:'64가지 테마와 색상, 모양을 고르고 원하면 로고도 넣으세요.',st3:'다운로드 & 인쇄',sd3:'스캔 테스트를 마친 고화질 PNG로 메뉴판, 테이블, 포스터에 바로 쓰세요.',
+ faqT:'자주 묻는 질문',q1:'정말 무료인가요?',a1:'네. 광고도, 회원가입도, 유료 플랜도 없어요. 동네 가게를 위해 만든 작은 오픈소스 프로젝트예요.',q2:'QR 코드가 만료되나요?',a2:'절대 만료되지 않아요. 정보가 QR 코드 안에 직접 담기는 정적 QR이라, 중간에 멈추거나 나중에 돈을 요구할 리디렉션 서버가 없어요.',q3:'내 데이터가 업로드되나요?',a3:'아니요. 모든 것이 브라우저 안에서 만들어져요. PromptPay 번호, Wi-Fi 비밀번호, 로고는 기기 밖으로 나가지 않아요.',q4:'PromptPay는 해외 앱에서도 되나요?',a4:'아니요. PromptPay QR은 태국 은행 앱(및 일부 태국 e-Wallet) 전용이에요. 대부분의 해외 은행 앱으로는 결제할 수 없으니 관광객을 위한 다른 결제 수단도 준비하세요.',
+ made:'파타야에서 Bear가 만들었어요 🐻',star:'GitHub에서 별 주기',lic:'무료 오픈소스 (MIT)',disc:'LINE, PromptPay, Google과 무관한 프로젝트입니다.',credits:'qr-code-styling과 jsQR로 만들었어요.',
  cats:{manga:'만화 & 애니',animal:'동물',pays:'국가',cute:'귀여움',cyber:'사이버 & 미래',jeux:'비디오 게임',bouffe:'음식',voitures:'자동차',sport:'스포츠',voyage:'여행',classic:'클래식'}},
-fr:{h1:'Ton QR LINE, <em>à ton image</em>',tag:'Choisis parmi 64 thèmes, ajoute ton logo, télécharge. Gratuit, sans pub, il n\'expire jamais.',p1:'Gratuit à vie',p2:'Sans pub',p3:'100 % dans ton navigateur',
- s1:'Ton LINE',mId:'J\'ai mon ID',mImg:'J\'ai mon QR LINE',idL:'ID LINE',idPh:'alexbear ou @moncompte',idH:'ID perso : tape-le tel quel. Compte officiel : il commence par @.',imgL:'Capture de ton QR LINE (Mon profil → QR code)',imgH:'On lit le lien dedans, puis tu le customises.',
+
+fr:{langL:'Langue',themeT:'Passer en mode clair / sombre',typesL:'Type de QR',eyebrow:'LINE · PromptPay · Wi-Fi · Google',
+ h1:'De beaux QR codes, <em>pensés pour l\'Asie</em>',tag:'Des QR codes stylés et gratuits pour LINE, PromptPay, le Wi-Fi, Google Maps et les avis Google — sans pub, sans inscription, ils n\'expirent jamais.',p1:'Gratuit à vie',p2:'Sans pub',p3:'N\'expire jamais · rien n\'est envoyé',
+ tLine:'LINE',tPP:'PromptPay',tWifi:'Wi-Fi',tMaps:'Maps',tRev:'Avis',
+ fLine:'Ton LINE',fPP:'Paiement PromptPay',fWifi:'Ton Wi-Fi',fMaps:'Ton adresse sur Google Maps',fRev:'Ton lien d\'avis Google',
+ dLine:'Tes clients t\'ajoutent sur LINE en un scan.',dPP:'Fais-toi payer depuis n\'importe quelle appli bancaire thaïe, direct sur ton compte.',dWifi:'Tes clients se connectent sans taper le mot de passe.',dMaps:'Un scan et ton adresse s\'ouvre dans Google Maps.',dRev:'Envoie tes clients contents direct sur la page pour laisser un avis.',
+ mId:'J\'ai mon ID',mImg:'J\'ai mon QR LINE',idL:'ID LINE',idPh:'alexbear ou @moncompte',idH:'ID perso : tape-le tel quel. Compte officiel : il commence par @.',imgL:'Capture de ton QR LINE (Mon profil → QR code)',imgH:'On lit le lien dedans, puis tu le customises.',
+ ppL:'Numéro PromptPay',ppPh:'081 234 5678',ppH:'Numéro de mobile (10 chiffres), carte d\'identité / numéro fiscal thaï (13 chiffres) ou ID e-wallet (15 chiffres).',amtL:'Montant',optional:'(option)',amtH:'Laisse vide et le client tape le montant dans son appli.',
+ ppErrId:'Mets un mobile à 10 chiffres qui commence par 0, un ID à 13 chiffres ou un ID e-wallet à 15 chiffres.',ppErrAmt:'Tape un montant comme 150 ou 150.50 (2 décimales max).',ppNote:'Se scanne avec les applis bancaires thaïes (K PLUS, SCB EASY, Krungthai NEXT…). Vérifie toujours le nom affiché dans l\'appli avant de payer.',
+ payTo:'Payer à',anyAmt:'montant libre',idCard:'ID',ewal:'e-Wallet',
+ ssidL:'Nom du réseau (SSID)',secL:'Sécurité',secWpa:'WPA / WPA2 / WPA3',secWep:'WEP (vieilles box)',secNone:'Aucune (réseau ouvert)',passL:'Mot de passe',show:'Voir',hide:'Cacher',hidL:'Réseau masqué (nom non diffusé)',
+ wfH:'Imprime-le sur tes chevalets de table : on scanne, on est connecté, zéro saisie. Marche avec l\'appareil photo iPhone et Android.',wfErrSsid:'Tape le nom du réseau.',wfErrPass:'Tape le mot de passe du Wi-Fi.',wfErrWpa:'Un mot de passe WPA fait 8 à 63 caractères.',
+ mpL:'Lien Google Maps, ou nom du commerce + ville',mpPh:'https://maps.app.goo.gl/…  ou  Bear Café, Pattaya',mpIsLink:'Lien Google Maps reconnu.',mpIsName:'On cherchera ce nom sur Google Maps. Ajoute la ville pour être précis.',mpErr:'Ce lien ne vient pas de Google Maps. Il doit commencer par maps.app.goo.gl ou google.com/maps.',
+ mpHowT:'Ton lien en 10 secondes',mp1:'Ouvre Google Maps et trouve ton commerce.',mp2:'Touche Partager → Copier le lien.',mp3:'Colle-le ici. Pas de lien ? Tape juste le nom et la ville.',
+ rvL:'Lien d\'avis ou Place ID',rvErr:'Colle le lien « Demander des avis » (g.page/r/…/review) ou un Place ID.',rvHowT:'Où je le trouve ?',rv1:'Ouvre ta fiche Google Business Profile (cherche ton commerce sur Google en étant connecté).',rv2:'Touche « Demander des avis » (ou « Obtenir plus d\'avis »).',rv3:'Copie le lien et colle-le ici. Un Place ID (commence par ChIJ…) marche aussi.',
+ capMaps:'S\'ouvre dans Google Maps',capRev:'Ouvre la page pour laisser un avis Google',capWifi:'Wi-Fi',open:'ouvert',
  s2:'Ton thème',s3:'Ta touche perso',c1L:'Couleur du QR',c1H:'Les points et les 3 grands carrés des coins',bgL:'Fond du QR',bgH:'Le carré derrière les points. Garde-le clair.',grL:'Dégradé de couleur',grH:'Couleur d\'arrivée : le QR passe de la couleur du QR à celle-ci, en diagonale',
  dotL:'Forme des points',d1:'Arrondis',d2:'Ronds',d3:'Classy',d4:'Bulles',d5:'Pixels',corL:'Forme des coins',k1:'Arrondis',k2:'Ronds',k3:'Carrés',bdL:'Bordure avec le décor du thème',
  lgT:'Logo ou photo au centre (option)',lsL:'Taille du logo',lgH:'Mieux vaut un logo carré (PNG, JPG). Il est rogné en rond. Max 30 % de la largeur du QR, au-delà le QR devient illisible. Si le badge passe à l\'orange, réduis.',lgDel:'Retirer le logo',
- enter:'Entre ton ID LINE pour commencer',dl:'Télécharger PNG HD',copy:'Copier le lien',tune:'Personnaliser',foot1:'Fait par',foot2:'100 % local, rien n\'est envoyé nulle part · QR statiques, ils ne meurent jamais · Non affilié à LINE',
- link:'Lien du QR :',notLine:'Ce lien ne ressemble pas à un lien LINE, mais le QR marchera quand même.',checking:'Vérification…',ok:'Scannable : testé et validé',badLogo:'Risqué : réduis la taille du logo',badCt:'Risqué : mets plus de contraste entre la couleur du QR et le fond',
+ eLine:'Entre ton ID LINE pour commencer',ePP:'Entre un numéro PromptPay pour commencer',eWifi:'Entre le nom de ton Wi-Fi pour commencer',eMaps:'Colle un lien ou tape un nom pour commencer',eRev:'Colle ton lien d\'avis pour commencer',fix:'Vérifie le champ en rouge',
+ dl:'Télécharger PNG HD',copy:'Copier le lien',copyTxt:'Copier le texte du QR',tune:'Personnaliser',priv:'Fait sur ton appareil. Rien n\'est envoyé.',
+ link:'Dans le QR :',notLine:'Ce lien ne ressemble pas à un lien LINE, mais le QR marchera quand même.',checking:'Vérification…',ok:'Scannable : testé et validé',badLogo:'Risqué : réduis la taille du logo',badCt:'Risqué : mets plus de contraste entre la couleur du QR et le fond',
  err:'Erreur :',errEnd:'Retire le logo ou réessaie.',reading:'Lecture…',noQr:'Aucun QR trouvé. Essaie une capture plus nette, avec le QR entier.',qrLine:'QR LINE lu, à toi de le customiser !',qrNot:'QR lu, mais ce n\'est pas un lien LINE.',
- imgBad:'Image illisible : essaie un PNG ou un JPG',readyT:'Ton QR est prêt',shareB:'Enregistrer / Partager',hold:"Ou appuie longuement sur l'image, puis « Enregistrer l'image ».",fileB:'Télécharger le fichier',closeB:'Fermer',saved:'Enregistré :',cancel:'Téléchargement annulé',noDl:'Téléchargement impossible ici',dled:'Téléchargé :',first:'Entre d\'abord ton ID LINE',copied:'Lien copié',here:'Ton QR apparaît ici',slow:'le QR met trop de temps',
+ imgBad:'Image illisible : essaie un PNG ou un JPG',readyT:'Ton QR est prêt',shareB:'Enregistrer / Partager',hold:"Ou appuie longuement sur l'image, puis « Enregistrer l'image ».",fileB:'Télécharger le fichier',closeB:'Fermer',saved:'Enregistré :',cancel:'Téléchargement annulé',noDl:'Téléchargement impossible ici',dled:'Téléchargé :',first:'Remplis d\'abord le formulaire',copied:'Copié',here:'Ton QR apparaît ici',
+ howT:'Comment ça marche',st1:'Choisis un type de QR',sd1:'LINE, PromptPay, Wi-Fi, Maps ou avis : un petit formulaire à remplir.',st2:'Mets-le à ton image',sd2:'Choisis parmi 64 thèmes, couleurs et formes, et ajoute ton logo si tu veux.',st3:'Télécharge et imprime',sd3:'Un PNG HD déjà testé au scan, prêt pour tes menus, tables et affiches.',
+ faqT:'Questions',q1:'C\'est vraiment gratuit ?',a1:'Oui. Pas de pub, pas de compte, pas d\'offre premium. C\'est un petit projet open source fait pour les commerces du coin.',q2:'Les QR codes expirent-ils ?',a2:'Jamais. Tes infos sont écrites directement dans le QR (QR statique), sans serveur de redirection au milieu qui pourrait tomber en panne ou te faire payer plus tard.',q3:'Mes données sont-elles envoyées ?',a3:'Non. Tout est généré dans ton navigateur. Ton numéro PromptPay, ton mot de passe Wi-Fi et ton logo ne quittent jamais ton appareil.',q4:'PromptPay marche avec les applis étrangères ?',a4:'Non : les QR PromptPay sont faits pour les applis bancaires thaïes (et quelques e-wallets thaïs). La plupart des applis bancaires étrangères ne peuvent pas les payer, garde une autre solution pour les touristes.',
+ made:'Fait par Bear à Pattaya 🐻',star:'Une étoile sur GitHub',lic:'Gratuit et open source (MIT)',disc:'Non affilié à LINE, PromptPay ou Google.',credits:'Fait avec qr-code-styling et jsQR.',
  cats:{manga:'Manga & anime',animal:'Animaux',pays:'Pays',cute:'Cute',cyber:'Cyber & futur',jeux:'Jeux vidéo',bouffe:'Bouffe',voitures:'Voitures',sport:'Sport',voyage:'Voyage',classic:'Classique'}}
 };
 /* noms des thèmes : anglais pour EN/TH/KO, français (champ n) pour FR */
@@ -411,38 +754,86 @@ const EN_NAMES={'shonen-action':'Shōnen','shojo-romance':'Shōjo romance','mang
 let lang='en';
 const t=k=>(L[lang]&&L[lang][k])||L.en[k]||k;
 const tname=s=>lang==='fr'?s.n:(EN_NAMES[s.k]||s.n);
+const root=document.documentElement;
+
+/* ---------- types de QR ---------- */
+const TABS=['line','promptpay','wifi','maps','review'];
+const fmtTarget=tg=>{const d=tg.digits;if(tg.kind==='phone')return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);if(tg.kind==='id')return d[0]+'-'+d.slice(1,5)+'-'+d.slice(5,10)+'-'+d.slice(10,12)+'-'+d[12];return t('ewal')+' '+d.replace(/(\d{3})(?=\d)/g,'$1 ')};
+const fmtMoney=a=>'฿'+Number(a).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const looksUrl=v=>/^(https?:\/\/|www\.|maps\.|goo\.gl|g\.co\/|g\.page)/i.test(v)||/^[a-z0-9-]+(\.[a-z0-9-]+)+\/\S*$/i.test(v);
+function mapsFromLink(v){let u=v.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;let url;try{url=new URL(u)}catch(e){return null}
+  const h=url.hostname.toLowerCase(),p=url.pathname;
+  const ok=(h==='maps.app.goo.gl'&&p.length>1)||(h==='goo.gl'&&p.startsWith('/maps'))||(/^(www\.)?google\.[a-z]{2,3}(\.[a-z]{2})?$/.test(h)&&p.startsWith('/maps'))||/^maps\.google\.[a-z]{2,3}(\.[a-z]{2})?$/.test(h)||(h==='g.co'&&p.startsWith('/kgs/'));
+  if(!ok)return null;url.protocol='https:';return url.href}
+function reviewLink(v){v=v.trim();
+  if(/^[A-Za-z0-9_-]{16,}$/.test(v))return'https://search.google.com/local/writereview?placeid='+v;
+  let u=v;if(!/^https?:\/\//i.test(u))u='https://'+u;let url;try{url=new URL(u)}catch(e){return null}
+  const h=url.hostname.toLowerCase(),p=url.pathname;
+  if(h==='g.page'){const m=p.match(/^\/r\/([^/]+)/);if(m)return'https://g.page/r/'+m[1]+'/review';if(/^\/[^/]+\/review\/?$/.test(p))return'https://g.page'+p.replace(/\/$/,'')}
+  if(/^(search|www)\.google\.[a-z.]+$/.test(h)&&p.startsWith('/local/writereview')){const id=url.searchParams.get('placeid');if(id&&/^[A-Za-z0-9_-]{10,}$/.test(id))return'https://search.google.com/local/writereview?placeid='+id}
+  return null}
+
+const TY={
+ line:{acc:'#06C755',btn:'#06833F',on:'#fff',title:'fLine',lead:'dLine',empty:'eLine',isLink:1,
+  build(){if(mode==='id'){const i=$('lid').value.trim().replace(/\s/g,'');if(!i)return{empty:1};
+    return{data:i.startsWith('@')?'https://line.me/R/ti/p/@'+encodeURIComponent(i.slice(1)):'https://line.me/R/ti/p/~'+encodeURIComponent(i),cap:'LINE · '+i}}
+   return imgLink?{data:imgLink,cap:'LINE'}:{empty:1}}},
+ promptpay:{acc:'#1A3D7C',btn:'#1A3D7C',btnD:'#2F62BF',on:'#fff',title:'fPP',lead:'dPP',empty:'ePP',
+  build(){const id=$('ppId').value,a=$('ppAmt').value,errs={};const tg=id.trim()?ppTarget(id):null;
+   if(id.trim()&&!tg)errs.ppId='ppErrId';const amt=ppAmount(a);if(Number.isNaN(amt))errs.ppAmt='ppErrAmt';
+   if(Object.keys(errs).length)return{errs};if(!tg)return{empty:1};
+   return{data:buildPromptPay(id,a),cap:t('payTo')+' '+fmtTarget(tg)+' · '+(amt?fmtMoney(amt):t('anyAmt'))}}},
+ wifi:{acc:'#0891B2',btn:'#0E7490',on:'#fff',title:'fWifi',lead:'dWifi',empty:'eWifi',
+  build(){const s=$('wfSsid').value,p=$('wfPass').value,sec=$('wfSec').value,h=$('wfHid').checked,errs={};
+   if(!s&&!p)return{empty:1};if(!s.trim())errs.wfSsid='wfErrSsid';
+   if(sec!=='nopass'){if(!p)errs.wfPass='wfErrPass';else if(sec==='WPA'&&(p.length<8||p.length>63))errs.wfPass='wfErrWpa'}
+   if(Object.keys(errs).length)return{errs};
+   return{data:buildWifi(s,p,sec,h),cap:t('capWifi')+' · '+s+(sec==='nopass'?' ('+t('open')+')':'')}}},
+ maps:{acc:'#EA4335',btn:'#C5221F',on:'#fff',title:'fMaps',lead:'dMaps',empty:'eMaps',isLink:1,
+  build(){const v=$('mpQ').value.trim();if(!v)return{empty:1};
+   if(looksUrl(v)){const u=mapsFromLink(v);return u?{data:u,cap:t('capMaps'),hint:'mpIsLink'}:{errs:{mpQ:'mpErr'}}}
+   return{data:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v.replace(/\s+/g,' ')),cap:t('capMaps')+' · '+v,hint:'mpIsName'}}},
+ review:{acc:'#E8A300',btn:'#FBBC04',on:'#1f1f1f',title:'fRev',lead:'dRev',empty:'eRev',isLink:1,
+  build(){const v=$('rvQ').value.trim();if(!v)return{empty:1};const u=reviewLink(v);return u?{data:u,cap:t('capRev')}:{errs:{rvQ:'rvErr'}}}}
+};
+const ERRF=['ppId','ppAmt','wfSsid','wfPass','mpQ','rvQ'];
 
 /* ---------- état ---------- */
-let mode='id',skin=SKINS[0],cat='manga',link='',photo=null,photoSrc=null,imgLink='';
-const store={get(){try{const v=JSON.parse(localStorage.getItem('lineqr4'));if(v)return v;for(const k of ['lineqr3','lineqr2','lineqr']){const o=JSON.parse(localStorage.getItem(k));if(o&&(o.id||o.imgLink))return{id:o.id||'',imgLink:o.imgLink||'',mode:o.mode==='img'?'img':'id'}}}catch(e){}return null},set(v){try{localStorage.setItem('lineqr4',JSON.stringify(v))}catch(e){}}};
+let tab='line',mode='id',skin=SKINS[0],cat='manga',link='',photo=null,imgLink='',swap=false;
+const KEY='asiaqr1';
+const store={get(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v)return v;
+   const o=JSON.parse(localStorage.getItem('lineqr4'));if(o)return{tab:'line',line:{mode:o.mode==='img'?'img':'id',id:o.id||'',imgLink:o.imgLink||''},style:{skin:o.skin,border:o.border,gradOn:o.gradOn,c1:o.c1,c2:o.c2,bgc:o.bgc,dots:o.dots,corner:o.corner}}}catch(e){}return null},
+ set(){try{localStorage.setItem(KEY,JSON.stringify({tab,line:{mode,id:$('lid').value,imgLink},pp:{id:$('ppId').value,amt:$('ppAmt').value},
+   wifi:{ssid:$('wfSsid').value,pass:$('wfPass').value,sec:$('wfSec').value,hid:$('wfHid').checked},maps:{q:$('mpQ').value},rev:{q:$('rvQ').value},
+   style:{skin:skin.k,border:$('border').checked,gradOn:$('gradOn').checked,c1:$('c1').value,c2:$('c2').value,bgc:$('bgc').value,dots:$('dots').value,corner:$('corner').value}}))}catch(e){}}};
 
 function catChips(){$('cats').innerHTML=CATS.map(([k])=>`<button type="button" class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(t('cats')[k]||k)}</button>`).join('')}
 const thumbs={},bgs={};
 const bgImg=s=>bgs[s.k]||(bgs[s.k]=loadImg(s.img).catch(()=>{delete bgs[s.k];return null}));
 function thumb(s){if(s.img)return s.img;if(thumbs[s.k])return thumbs[s.k];const c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d');x.scale(240/W0,240/W0);seed=7;s.bg(x);x.setTransform(1,0,0,1,0,0);x.fillStyle=s.qr.bg;R(x,58,58,124,124,16);x.fill();x.fillStyle=s.qr.c1;[[70,70],[146,70],[70,146]].forEach(([a,b])=>{x.fillRect(a,b,24,24)});x.fillStyle=s.qr.c2;for(let i=0;i<6;i++)for(let j=0;j<6;j++)if((i*7+j*3)%4)x.fillRect(102+i*12,102+j*12,8,8);return thumbs[s.k]=c.toDataURL('image/png')}
-function showCat(k){cat=k;press('cats','cat',k);if($('cats').querySelector(`[data-cat="${k}"]`))$('cats').querySelector(`[data-cat="${k}"]`).scrollIntoView({block:'nearest',inline:'nearest'});$('skins').innerHTML=SKINS.filter(s=>s.cat===k).map(s=>`<button type="button" class="skin" data-k="${s.k}" aria-pressed="${s===skin}" style="background-image:url(${thumb(s)})"><b>${esc(tname(s))}</b></button>`).join('')}
+function showCat(k){cat=k;press('cats','cat',k);const ch=$('cats').querySelector(`[data-cat="${k}"]`);if(ch&&ch.scrollIntoView&&$('cats').scrollWidth>$('cats').clientWidth){const box=$('cats');box.scrollLeft=ch.offsetLeft-box.offsetLeft-8}
+  $('skins').innerHTML=SKINS.filter(s=>s.cat===k).map(s=>`<button type="button" class="skin" data-k="${s.k}" aria-pressed="${s===skin}" style="background-image:url(${thumb(s)})"><b>${esc(tname(s))}</b></button>`).join('')}
 
-function buildLink(){
-  if(mode==='id'){const i=$('lid').value.trim().replace(/\s/g,'');if(!i)return'';return i.startsWith('@')?'https://line.me/R/ti/p/@'+encodeURIComponent(i.slice(1)):'https://line.me/R/ti/p/~'+encodeURIComponent(i)}
-  return imgLink;
-}
-
+/* qr-code-styling tronque chaque caractère à 1 octet : on lui passe les octets UTF-8 (SSID thaï, é…) */
+const utf8=s=>/[^\x00-\x7f]/.test(s)?Array.from(new TextEncoder().encode(s),b=>String.fromCharCode(b)).join(''):s;
 function qrOpts(d,size){
   const c1=$('c1').value,c2=$('gradOn').checked?$('c2').value:c1,g=c1.toLowerCase()!==c2.toLowerCase(),fill=g?{gradient:{type:'linear',rotation:P/4,colorStops:[{offset:0,color:c1},{offset:1,color:c2}]}}:{color:c1,gradient:undefined};
-  return{width:size,height:size,margin:0,data:d,image:photo||undefined,qrOptions:{errorCorrectionLevel:photo?'H':'Q'},dotsOptions:{type:$('dots').value,...fill},cornersSquareOptions:{type:$('corner').value,...fill},cornersDotOptions:{type:$('corner').value==='square'?'square':'dot',color:c1},backgroundOptions:{color:$('bgc').value},imageOptions:{margin:4,imageSize:Math.pow((+$("logoSize").value)/100,2)/0.3,hideBackgroundDots:true}};
+  return{width:size,height:size,margin:0,data:utf8(d),image:photo||undefined,qrOptions:{errorCorrectionLevel:photo?'H':'Q'},dotsOptions:{type:$('dots').value,...fill},cornersSquareOptions:{type:$('corner').value,...fill},cornersDotOptions:{type:$('corner').value==='square'?'square':'dot',color:c1},backgroundOptions:{color:$('bgc').value},imageOptions:{margin:4,imageSize:Math.pow((+$("logoSize").value)/100,2)/0.3,hideBackgroundDots:true}};
 }
 
+/* dessine hors écran (pas de clignotement) ; renvoie le canvas et la largeur de la bordure */
 async function draw(W){
-  const c=$('out'),x=c.getContext('2d');c.width=c.height=W;x.clearRect(0,0,W,W);
+  const c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=W;
   const bim=skin.img&&$('border').checked?await bgImg(skin):null,border=$('border').checked,rad=W*.07,band=border?W*(bim?.15:.085):0,quiet=W*.055,bg=$('bgc').value;
   x.save();R(x,0,0,W,W,rad);x.clip();
   if(border){if(bim)x.drawImage(bim,0,0,W,W);else{x.save();x.scale(W/W0,W/W0);seed=7;skin.bg(x);x.restore()}x.fillStyle=bg;R(x,band,band,W-band*2,W-band*2,rad*.6);x.fill()}else{x.fillStyle=bg;x.fillRect(0,0,W,W)}
-  x.restore();lastBand=band;
+  x.restore();
   const S=Math.round(W-2*(band+quiet)),o=band+quiet;
-  const qrc=new QRCodeStyling(qrOpts(link||'https://line.me',S));
-  const raw=await Promise.race([qrc.getRawData('png'),new Promise((_,ko)=>setTimeout(()=>ko(new Error('le QR met trop de temps')),6000))]);
+  const qrc=new QRCodeStyling(qrOpts(link||'https://thainange.github.io/asiaqr-studio/',S));
+  const raw=await Promise.race([qrc.getRawData('png'),new Promise((_,ko)=>setTimeout(()=>ko(new Error('timeout')),6000))]);
   x.drawImage(await toBitmap(raw),o,o,S,S);
-  if(!link){x.fillStyle=bg+'e6';x.fillRect(o,o,S,S);x.fillStyle='#555';x.font=`800 ${W*.035}px Nunito`;x.textAlign='center';x.fillText(t('here'),W/2,W/2)}
+  if(!link){x.fillStyle=bg+'e8';x.fillRect(o,o,S,S);x.fillStyle='#55555c';x.font=`700 ${Math.round(W*.034)}px "Plus Jakarta Sans","Noto Sans Thai","Noto Sans KR",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(t('here'),W/2,W/2)}
+  return{c,band};
 }
 
 async function decodeBlob(blob){
@@ -450,34 +841,68 @@ async function decodeBlob(blob){
   for(const s of [1,.6,.35]){const w=Math.max(240,Math.round(Math.min(bmp.width,2000)*s)),h=Math.round(bmp.height*w/bmp.width),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bmp,0,0,w,h);const r=jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'attemptBoth'});if(r)return r.data}
   return null;
 }
-const canvasBlob=()=>new Promise(r=>$('out').toBlob(r,'image/png'));
-let ver=0,busy=false,dirty=false,lastBand=0;
+const blobOf=c=>new Promise(r=>c.toBlob(r,'image/png'));
+async function readBack(c,band){let out=await decodeBlob(await blobOf(c));
+  if(out!==link&&band){const k=document.createElement('canvas'),z=c.width-2*band;k.width=k.height=z;k.getContext('2d').drawImage(c,band,band,z,z,0,0,z,z);out=await decodeBlob(await blobOf(k))}
+  return out}
+let lastBand=0,verdict=null;
+window.__asiaqr={get link(){return link},get tab(){return tab},get verdict(){return verdict},readBack:async()=>readBack($('out'),lastBand)};
+
+function paint(c){const o=$('out');if(o.width!==c.width){o.width=o.height=c.width}o.getContext('2d').drawImage(c,0,0);
+  if(swap){swap=false;o.classList.remove('swap');void o.offsetWidth;o.classList.add('swap')}
+  const k=document.createElement('canvas');k.width=k.height=96;k.getContext('2d').drawImage(c,0,0,96,96);$('dockImg').src=k.toDataURL('image/png')}
+
+function showErrs(errs){ERRF.forEach(id=>{const el=$(id),box=$(id+'Err'),k=errs[id],show=!!k&&(document.activeElement!==el||!box.hidden);
+  box.hidden=!show;if(show)box.textContent=t(k);el.setAttribute('aria-invalid',show?'true':'false')})}
+
+let ver=0,busy=false,dirty=false,res={};
 async function render(){if(busy){dirty=true;return}busy=true;try{await renderNow()}finally{busy=false;if(dirty){dirty=false;render()}}}
 async function renderNow(){
-  const v=++ver;link=buildLink();
-  $('urlOut').innerHTML=link?t('link')+' <b>'+esc(link)+'</b>':'';
-  if(link&&!/line\.me|lin\.ee/i.test(link))$('urlOut').innerHTML+='<br>'+esc(t('notLine'));
+  const v=++ver;let r;try{r=TY[tab].build()||{}}catch(e){r={errs:{}}}res=r;link=r.data||'';
+  showErrs(r.errs||{});
+  $('mpHint').textContent=tab==='maps'&&r.hint?t(r.hint):'';
+  let u='';if(link){u=esc(t('link'))+' <code>'+esc(link)+'</code>';if(tab==='line'&&!/line\.me|lin\.ee/i.test(link))u+='<br>'+esc(t('notLine'))}
+  $('urlOut').innerHTML=u;$('cap').textContent=link?r.cap||'':'';
   $('gradBox').hidden=!$('gradOn').checked;$('logoPct').textContent=$('logoSize').value+' %';
-  store.set({mode,id:$('lid').value,imgLink,skin:skin.k,border:$('border').checked,gradOn:$('gradOn').checked,c1:$('c1').value,c2:$('c2').value,bgc:$('bgc').value,dots:$('dots').value,corner:$('corner').value});
+  $('wfPassBox').hidden=$('wfSec').value==='nopass';
+  $('dl').setAttribute('aria-disabled',link?'false':'true');updDock();
+  store.set();
   const b=$('badge'),sp=b.lastElementChild;
-  try{await draw(1080)}catch(e){b.className='badge bad';sp.textContent=t('err')+' '+(e&&e.message||e)+'. '+t('errEnd');return}
-  if(v!==ver)return;b.className='badge';
-  if(!link){sp.textContent=t('enter');return}
-  sp.textContent=t('checking');
-  let out=null;try{out=await decodeBlob(await canvasBlob());if(out!==link&&lastBand){const c=$('out'),k=document.createElement('canvas'),z=c.width-2*lastBand;k.width=k.height=z;k.getContext('2d').drawImage(c,lastBand,lastBand,z,z,0,0,z,z);out=await decodeBlob(await new Promise(r=>k.toBlob(r,'image/png')))}}catch(e){}
-  if(v!==ver)return;
+  if(!link){b.className='badge';const e=r.errs&&Object.values(r.errs)[0];sp.textContent=t(e||TY[tab].empty)}
+  let d;try{d=await draw(1080)}catch(e){if(v!==ver)return;b.className='badge bad';sp.textContent=t('err')+' '+(e&&e.message||e)+'. '+t('errEnd');return}
+  if(v!==ver)return;paint(d.c);lastBand=d.band;b.className='badge';updDock();
+  if(!link){const e=r.errs&&Object.values(r.errs)[0];sp.textContent=t(e||TY[tab].empty);return}
+  b.classList.add('busy');sp.textContent=t('checking');
+  let out=null;try{out=await readBack(d.c,d.band)}catch(e){}
+  if(v!==ver)return;b.classList.remove('busy');
+  verdict={link,ok:out===link};
   if(out===link){b.classList.add('ok');sp.textContent=t('ok')}else{b.classList.add('bad');sp.textContent=t(photo?'badLogo':'badCt')}
 }
 let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(render,150)};
 
 function press(box,attr,val){document.querySelectorAll(`#${box} [data-${attr}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val))}
 function setMode(m){mode=m;press('modes','m',m);$('m_id').hidden=m!=='id';$('m_img').hidden=m!=='img';later()}
-function applySkin(k,keep){skin=SKINS.find(s=>s.k===k)||SKINS[0];if(skin.cat!==cat)showCat(skin.cat);press('skins','k',skin.k);if(!keep){const s=skin.qr;$('c1').value=s.c1;$('c2').value=s.c2;$('gradOn').checked=s.c1!==s.c2;$('bgc').value=s.bg;$('dots').value=s.dots;$('corner').value=s.corner}later()}
+function applySkin(k,keep){skin=SKINS.find(s=>s.k===k)||SKINS[0];if(skin.cat!==cat)showCat(skin.cat);press('skins','k',skin.k);if(!keep){const s=skin.qr;$('c1').value=s.c1;$('c2').value=s.c2;$('gradOn').checked=s.c1!==s.c2;$('bgc').value=s.bg;$('dots').value=s.dots;$('corner').value=s.corner}swap=true;later()}
+function applyAccent(){const T=TY[tab],dk=root.dataset.theme==='dark',s=root.style;s.setProperty('--acc',T.acc);s.setProperty('--accBtn',dk&&T.btnD||T.btn);s.setProperty('--onAcc',T.on);s.setProperty('--accTint',T.acc+'26')}
+function setTab(k,user){if(!TY[k])k='line';if(k!==tab)swap=true;tab=k;
+  document.querySelectorAll('#tabs .tab').forEach(b=>{const on=b.dataset.t===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  TABS.forEach(n=>{$('p-'+n).hidden=n!==k});
+  const p=$('p-'+k);p.classList.remove('enter');void p.offsetWidth;p.classList.add('enter');
+  $('formTitle').textContent=t(TY[k].title);$('formLead').textContent=t(TY[k].lead);$('copyL').textContent=t(TY[k].isLink?'copy':'copyTxt');
+  applyAccent();if(user&&location.hash!=='#'+k){try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}}
+  render()}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTab(b.dataset.t,true)});
+$('tabs').addEventListener('keydown',e=>{const i=TABS.indexOf(tab);let n=null;if(e.key==='ArrowRight')n=(i+1)%5;else if(e.key==='ArrowLeft')n=(i+4)%5;else if(e.key==='Home')n=0;else if(e.key==='End')n=4;if(n===null)return;e.preventDefault();setTab(TABS[n],true);$('tab-'+TABS[n]).focus()});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).toLowerCase();if(TY[h]&&h!==tab)setTab(h)});
 $('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)};
 $('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b)showCat(b.dataset.cat)};
 $('skins').onclick=e=>{const b=e.target.closest('[data-k]');if(b)applySkin(b.dataset.k)};
-['lid','c1','c2','bgc','dots','corner','border','gradOn'].forEach(id=>$(id).addEventListener('input',later));
+['lid','ppId','ppAmt','wfSsid','wfPass','wfSec','wfHid','mpQ','rvQ','c1','c2','bgc','dots','corner','border','gradOn'].forEach(id=>$(id).addEventListener('input',later));
+$('formCard').addEventListener('focusout',()=>setTimeout(later,0));
 $('logoSize').addEventListener('input',()=>{$('logoPct').textContent=$('logoSize').value+' %';later()});
+let peek=false;function setPeek(v){peek=v;$('wfPass').type=v?'text':'password';$('wfPeek').textContent=t(v?'hide':'show');$('wfPeek').setAttribute('aria-pressed',v)}
+$('wfPeek').onclick=()=>setPeek(!peek);
 
 $('limg').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('imgMsg').textContent=t('reading');let out=null;try{out=await decodeBlob(f)}catch(e){}
   if(!out){imgLink='';$('imgMsg').textContent=t('noQr')}
@@ -498,28 +923,60 @@ async function save(name,blob){
 /* téléphone : le lien <a download> est souvent bloqué (navigateur intégré de LINE, Instagram…, Safari après un calcul long).
    On affiche l'image : bouton Enregistrer/Partager (menu natif → Photos), appui long, ou fichier. */
 const isPhone=()=>matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-let sheetFile=null;
-function openSheet(name,blob,url){sheetFile=new File([blob],name,{type:'image/png'});$('sheetImg').src=url;const a=$('fileBtn');a.href=url;a.download=name;const can=!!(navigator.canShare&&navigator.canShare({files:[sheetFile]}));$('shareBtn').hidden=!can;a.classList.toggle('main',!can);$('sheet').hidden=false;$('closeBtn').focus()}
-function closeSheet(){$('sheet').hidden=true;$('sheetImg').removeAttribute('src');$('fileBtn').removeAttribute('href');sheetFile=null;$('dl').focus()}
+let sheetFile=null,sheetUrl=null;
+function openSheet(name,blob){sheetFile=new File([blob],name,{type:'image/png'});sheetUrl=URL.createObjectURL(blob);$('sheetImg').src=sheetUrl;const a=$('fileBtn');a.href=sheetUrl;a.download=name;const can=!!(navigator.canShare&&navigator.canShare({files:[sheetFile]}));$('shareBtn').hidden=!can;a.classList.toggle('main',!can);$('sheet').hidden=false;updDock();$('closeBtn').focus()}
+function closeSheet(){$('sheet').hidden=true;$('sheetImg').removeAttribute('src');$('fileBtn').removeAttribute('href');if(sheetUrl)URL.revokeObjectURL(sheetUrl);sheetUrl=null;sheetFile=null;updDock();$('dl').focus({preventScroll:true})}
 $('shareBtn').onclick=async()=>{if(!sheetFile)return;try{await navigator.share({files:[sheetFile]})}catch(e){if(e&&e.name!=='AbortError')toast(t('noDl'))}};
 $('closeBtn').onclick=closeSheet;
 $('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
-$('dl').onclick=async()=>{if(!link)return toast(t('first'));while(busy)await new Promise(r=>setTimeout(r,50));busy=true;try{await draw(2048);const name=`line-qr-${skin.k}.png`,blob=await canvasBlob();if(isPhone()&&!window.claude)openSheet(name,blob,$('out').toDataURL('image/png'));else save(name,blob)}catch(e){toast(t('err')+' '+(e&&e.message||e))}finally{busy=false}render()};
-$('copy').onclick=async()=>{if(!link)return;try{await navigator.clipboard.writeText(link);toast(t('copied'))}catch(e){toast(link)}};
+let dlBusy=false;
+$('dl').onclick=async()=>{if(!link){toast(t('first'));const f=$('p-'+tab).querySelector('input:not([type=file]):not([type=checkbox])');if(f)f.focus();return}
+  if(dlBusy)return;dlBusy=true;try{const d=await draw(2048),name=`asiaqr-${tab}-${skin.k}.png`,blob=await blobOf(d.c);if(isPhone()&&!window.claude)openSheet(name,blob);else save(name,blob)}catch(e){toast(t('err')+' '+(e&&e.message||e))}finally{dlBusy=false}};
+$('dockDl').onclick=()=>$('dl').click();
+$('copy').onclick=async()=>{if(!link)return toast(t('first'));try{await navigator.clipboard.writeText(link);toast(t('copied'))}catch(e){toast(link)}};
+$('tune').onclick=()=>{const d=$('adv');d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 
+/* barre de téléchargement mobile : visible quand le vrai bouton est hors écran */
+let dlSeen=true;
+function updDock(){$('dock').classList.toggle('on',!!link&&!dlSeen&&$('sheet').hidden)}
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{dlSeen=es[0].isIntersecting;updDock()}).observe($('dl'));
 
-function applyLang(l){lang=L[l]?l:'en';document.documentElement.lang=lang;try{localStorage.setItem('lineqr_lang',lang)}catch(e){}
+/* hauteur réelle de la barre du haut, pour coller les onglets juste dessous */
+const topH=()=>root.style.setProperty('--topH',document.querySelector('.top').offsetHeight+'px');topH();addEventListener('resize',topH);if(document.fonts)document.fonts.ready.then(topH);
+/* clair / sombre */
+function setTheme(th,keep){root.dataset.theme=th;$('themeBtn').setAttribute('aria-pressed',th==='dark');if(keep)try{localStorage.setItem('asiaqr_theme',th)}catch(e){}applyAccent()}
+$('themeBtn').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true);
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('asiaqr_theme')}catch(_){}if(!s)setTheme(e.matches?'dark':'light')})}catch(e){}
+
+function applyLang(l){lang=L[l]?l:'en';root.lang=lang;$('lang').value=lang;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(el.dataset.i==='h1')el.innerHTML=v;else el.textContent=v});
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
-  press('langs','l',lang);catChips();showCat(cat);press('skins','k',skin.k);later()}
-$('langs').onclick=e=>{const b=e.target.closest('[data-l]');if(b)applyLang(b.dataset.l)};
-$('tune').onclick=()=>{const d=$('adv');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})};
-let l0=null;try{l0=localStorage.getItem('lineqr_lang')}catch(e){}if(!l0){const n=(navigator.language||'en').slice(0,2);l0=L[n]?n:'en'}lang=L[l0]?l0:'en';catChips();
-const st=store.get();
-if(st){$('lid').value=st.id||'';imgLink=st.imgLink||'';$('border').checked=st.border!==false;applySkin(st.skin||'sakura',false);['c1','c2','bgc','dots','corner'].forEach(k=>{if(st[k])$(k).value=st[k]});$('gradOn').checked=!!st.gradOn;setMode(st.mode==='img'?'img':'id')}
-else{showCat('manga');applySkin('sakura');setMode('id')}
-applyLang(lang);
+  document.querySelectorAll('[data-al]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.al)));
+  setPeek(peek);catChips();showCat(cat);press('skins','k',skin.k);
+  $('formTitle').textContent=t(TY[tab].title);$('formLead').textContent=t(TY[tab].lead);$('copyL').textContent=t(TY[tab].isLink?'copy':'copyTxt');
+  later()}
+$('lang').onchange=e=>{applyLang(e.target.value);try{localStorage.setItem('asiaqr_lang',lang)}catch(_){}};
+
+/* ---------- démarrage ---------- */
+let l0=null;try{l0=localStorage.getItem('asiaqr_lang')||localStorage.getItem('lineqr_lang')}catch(e){}
+if(!L[l0]){l0='en';for(const n of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'])){const c=String(n).slice(0,2).toLowerCase();if(L[c]){l0=c;break}}}
+lang=l0;catChips();
+const st=store.get()||{};
+const S1=(id,v)=>{if(v!=null)$(id).value=v};
+if(st.line){S1('lid',st.line.id);imgLink=st.line.imgLink||''}
+if(st.pp){S1('ppId',st.pp.id);S1('ppAmt',st.pp.amt)}
+if(st.wifi){S1('wfSsid',st.wifi.ssid);S1('wfPass',st.wifi.pass);if(['WPA','WEP','nopass'].includes(st.wifi.sec))$('wfSec').value=st.wifi.sec;$('wfHid').checked=!!st.wifi.hid}
+if(st.maps)S1('mpQ',st.maps.q);
+if(st.rev)S1('rvQ',st.rev.q);
+const sy=st.style||{};
+$('border').checked=sy.border!==false;applySkin(sy.skin||'sakura',false);
+['c1','c2','bgc','dots','corner'].forEach(k=>{if(sy[k])$(k).value=sy[k]});if(sy.skin)$('gradOn').checked=!!sy.gradOn;
+setMode(st.line&&st.line.mode==='img'?'img':'id');
+setTheme(root.dataset.theme==='dark'?'dark':'light');
+const h0=location.hash.slice(1).toLowerCase();
+tab=TY[h0]?h0:(TY[st.tab]?st.tab:'line');
+applyLang(lang);setTab(tab);swap=false;
 }
 </script>
 </body>
