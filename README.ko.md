@@ -13,6 +13,8 @@
 ![100% in browser](https://img.shields.io/badge/runs-100%25%20in%20browser-orange)
 [![GitHub stars](https://img.shields.io/github/stars/balzocbear/asiaqr-studio?style=flat&logo=github)](https://github.com/balzocbear/asiaqr-studio/stargazers)
 
+![AsiaQR Studio](og-1280.png)
+
 ![AsiaQR Studio](preview.png)
 
 ![사용 모습](demo.gif)
@@ -28,7 +30,7 @@ AsiaQR Studio는 진짜 무료 대안입니다.
 - 광고 없음, 가입 없음, 체험 기간 없음
 - 정적 QR이라 영원히 작동합니다
 - 아시아를 위해 만들었습니다. LINE, 프롬프트페이, 그리고 작은 가게가 실제로 쓰는 기능들
-- 일러스트 테마 67종으로 메뉴판, 간판, 테이블 카드에서도 예쁘게
+- 일러스트 테마 144종으로 메뉴판, 간판, 테이블 카드에서도 예쁘게
 
 ![테마](themes.png)
 
@@ -44,7 +46,7 @@ AsiaQR Studio는 진짜 무료 대안입니다.
 
 모든 종류에서 가능한 것:
 
-- 10개 카테고리의 **테마 67종** (만화·애니, 동물, 나라, 귀여움, 사이버, 게임, 음식, 자동차, 스포츠, 여행, 클래식)
+- 11개 카테고리의 **테마 144종** (만화·애니, 동물, 나라, 귀여움, 사이버, 게임, 음식, 자동차, 스포츠, 여행, 축제, 클래식)
 - **태국의 오늘의 행운 색**(일요일 빨강, 월요일 노랑, 화요일 분홍…)을 누르면 QR이 그 색으로 바뀌고, 스캔도 그대로 잘 돼요.
 - 색상, 그라데이션, 점 모양, 모서리 모양 변경
 - 가운데에 로고나 사진 넣기 (선택 사항. 기본은 깔끔한 QR)

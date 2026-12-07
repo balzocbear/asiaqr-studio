@@ -13,6 +13,8 @@
 ![100% in browser](https://img.shields.io/badge/runs-100%25%20in%20browser-orange)
 [![GitHub stars](https://img.shields.io/github/stars/balzocbear/asiaqr-studio?style=flat&logo=github)](https://github.com/balzocbear/asiaqr-studio/stargazers)
 
+![AsiaQR Studio](og-1280.png)
+
 ![AsiaQR Studio](preview.png)
 
 ![See it in action](demo.gif)
@@ -28,7 +30,7 @@ AsiaQR Studio is the free alternative:
 - No ads. No account. No trial.
 - Your QR codes are static, so they work forever.
 - Made for Asia: LINE, PromptPay, and the tools small shops really use.
-- 67 illustrated themes, so your QR looks good on a menu, a sign or a table card.
+- 144 illustrated themes, so your QR looks good on a menu, a sign or a table card.
 
 ![Themes](themes.png)
 
@@ -44,7 +46,7 @@ AsiaQR Studio is the free alternative:
 
 On every type you can also:
 
-- Pick from **67 themes** in 10 categories (manga and anime, animals, countries, cute, cyber, video games, food, cars, sport, travel, plus classic).
+- Pick from **144 themes** in 11 categories (manga and anime, animals, countries, cute, cyber, video games, food, cars, sport, travel, holidays, plus classic).
 - Tap the **Thai lucky colour of the day** (สีมงคลประจำวัน): red on Sunday, yellow on Monday, pink on Tuesday… and your QR takes that colour, still scannable.
 - Change colours, gradient, dot shapes and corner shapes.
 - Add your own logo or photo in the centre (optional; the QR is clean by default).
